@@ -2,4 +2,22 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <!-- Academic Wireframe Clean (Stitch Design Tokens) -->
+    <color name="laurier_purple">#FF421269</color>
+    <color name="laurier_purple_container">#FF5A2D81</color>
+    <color name="laurier_purple_fixed">#FFF1DAFF</color>
+    <color name="laurier_on_purple_fixed">#FF2D004F</color>
+    <color name="laurier_gold">#FFFE932C</color>
+    <color name="laurier_gold_dark">#FF904D00</color>
+    <color name="laurier_gold_fixed">#FFFFDCC3</color>
+    <color name="surface_bg">#FFF7F9FB</color>
+    <color name="surface_card">#FFFFFFFF</color>
+    <color name="surface_container">#FFECEEF0</color>
+    <color name="surface_container_high">#FFE6E8EA</color>
+    <color name="on_surface">#FF191C1E</color>
+    <color name="on_surface_variant">#FF4B4450</color>
+    <color name="outline">#FF7D7481</color>
+    <color name="outline_variant">#FFCEC3D1</color>
+    <color name="error_red">#FFBA1A1A</color>
 </resources>

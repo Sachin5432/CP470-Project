@@ -1,8 +1,14 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.LaurierPathway" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+    <!-- Base application theme aligned with Academic Wireframe Clean -->
+    <style name="Base.Theme.LaurierPathway" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/laurier_purple</item>
+        <item name="colorPrimaryContainer">@color/laurier_purple_container</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorSecondary">@color/laurier_gold_dark</item>
+        <item name="colorSecondaryContainer">@color/laurier_gold</item>
+        <item name="android:windowBackground">@color/surface_bg</item>
+        <item name="android:statusBarColor">@color/surface_bg</item>
+        <item name="android:windowLightStatusBar">true</item>
     </style>
 
     <style name="Theme.LaurierPathway" parent="Base.Theme.LaurierPathway" />

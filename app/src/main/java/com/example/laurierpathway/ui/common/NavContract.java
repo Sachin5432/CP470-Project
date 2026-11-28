@@ -1,0 +1,10 @@
+package com.example.laurierpathway.ui.common;
+
+public final class NavContract {
+    private NavContract() {}
+
+    public static final String EXTRA_PROGRAM_ID   = "com.example.laurierpathway.EXTRA_PROGRAM_ID";
+    public static final String EXTRA_MATCH_IDS    = "com.example.laurierpathway.EXTRA_MATCH_IDS";
+    public static final String EXTRA_MATCH_SCORES = "com.example.laurierpathway.EXTRA_MATCH_SCORES";
+    public static final String EXTRA_INITIAL_TYPE = "com.example.laurierpathway.EXTRA_INITIAL_TYPE";
+}

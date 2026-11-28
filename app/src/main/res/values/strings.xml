@@ -1,3 +1,25 @@
 <resources>
-    <string name="app_name">Laurier Pathway</string>
+    <string name="app_name">Laurier Pathways</string>
+
+    <!-- Shared Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_explore">Explore</string>
+    <string name="nav_quiz">Quiz</string>
+
+    <!-- Welcome & Role Gate -->
+    <string name="welcome_kicker">WILFRID LAURIER UNIVERSITY</string>
+    <string name="welcome_title">Laurier Pathways</string>
+    <string name="welcome_subtitle">Discover minors, options, and concentrations aligned with your courses and career goals.</string>
+    <string name="welcome_student_btn">Continue as Student</string>
+    <string name="welcome_admin_title">Department Admin Portal</string>
+    <string name="welcome_admin_hint">Enter 4-digit Department PIN</string>
+    <string name="welcome_admin_btn">Enter Admin Dashboard</string>
+    <string name="welcome_invalid_pin">Invalid Department PIN. Please try again.</string>
+
+    <!-- Admin Analytics -->
+    <string name="admin_title">Department Interest Analytics</string>
+    <string name="admin_reset_demo">Reset Demo Data</string>
+    <string name="admin_reset_success">Demo data reset to baseline Laurier state.</string>
+    <string name="admin_unauthorized">Unauthorized: Admin access required.</string>
+    <string name="admin_logout">Switch Role</string>
 </resources>
