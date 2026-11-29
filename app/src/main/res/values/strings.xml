@@ -22,4 +22,32 @@
     <string name="admin_reset_success">Demo data reset to baseline Laurier state.</string>
     <string name="admin_unauthorized">Unauthorized: Admin access required.</string>
     <string name="admin_logout">Switch Role</string>
+    <!-- Program Discovery Quiz (Issue #4 / #5) -->
+    <string name="quiz_title">Program Discovery Quiz</string>
+    <string name="quiz_stem">How much would you like to do each of these?</string>
+    <string name="quiz_scale_low">Strongly dislike</string>
+    <string name="quiz_scale_high">Strongly like</string>
+    <string name="quiz_status_format">Page %1$d of %2$d &#183; %3$d of %4$d answered</string>
+    <string name="quiz_back">Back</string>
+    <string name="quiz_next">Next</string>
+    <string name="quiz_finish">See my matches</string>
+    <string name="quiz_answer_all">Answer every item on this page to continue.</string>
+    <string name="quiz_error_no_programs">No programs found, so the quiz cannot be scored. Try resetting the demo data.</string>
+    <string name="quiz_error_scoring">Could not score the quiz. Please try again.</string>
+
+    <string name="quiz_results_title">Your Matches</string>
+    <string name="quiz_results_subtitle">Based on the 56 activities you rated.</string>
+    <string name="quiz_results_strengths_heading">YOUR STRONGEST INTERESTS</string>
+    <string name="quiz_results_matches_heading">TOP PROGRAM MATCHES</string>
+    <string name="quiz_results_courses_heading">COURSES YOU MIGHT LIKE</string>
+    <string name="quiz_results_retake">Retake the quiz</string>
+    <string name="quiz_results_empty">Take the quiz to see your matches.</string>
+    <string name="quiz_results_no_courses">No course list available for this program yet.</string>
+    <string name="quiz_results_all_done">You have already completed every course in this program.</string>
+    <string name="quiz_match_percent">%1$d%%</string>
+    <string name="quiz_match_reason">Covers your interest in %1$s</string>
+    <string name="quiz_save">Save</string>
+    <string name="quiz_saved">Saved</string>
+    <string name="quiz_error_results">Could not load your matches. Please try again.</string>
+    <string name="quiz_error_bookmark">Could not save that program.</string>
 </resources>

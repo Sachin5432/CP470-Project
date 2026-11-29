@@ -7,28 +7,95 @@
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
+        android:layout_height="wrap_content"
+        android:background="@color/surface_card"
         android:orientation="vertical"
-        android:padding="20dp">
+        android:paddingStart="20dp"
+        android:paddingTop="18dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="14dp">
 
         <TextView
             android:id="@+id/tv_quiz_title"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Program Discovery Quiz"
+            android:text="@string/quiz_title"
             android:textColor="@color/on_surface"
             android:textSize="22sp"
             android:textStyle="bold" />
 
         <TextView
+            android:id="@+id/tv_quiz_stem"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="@string/quiz_stem"
+            android:textColor="@color/on_surface_variant"
+            android:textSize="14sp" />
+
+        <TextView
             android:id="@+id/tv_quiz_status"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="7-Question Likert quiz shell ready for Issue #4."
-            android:textColor="@color/on_surface_variant"
-            android:textSize="14sp" />
+            android:layout_marginTop="10dp"
+            android:textColor="@color/laurier_purple"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+
+        <ProgressBar
+            android:id="@+id/pb_quiz_progress"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:max="56"
+            android:progress="0"
+            android:progressTint="@color/laurier_gold" />
+
+    </LinearLayout>
+
+    <ScrollView
+        android:id="@+id/sv_quiz_items"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true"
+        android:padding="12dp">
+
+        <LinearLayout
+            android:id="@+id/ll_quiz_item_container"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:divider="@null"
+            android:orientation="vertical" />
+
+    </ScrollView>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/surface_card"
+        android:orientation="horizontal"
+        android:padding="12dp">
+
+        <Button
+            android:id="@+id/btn_quiz_back"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="8dp"
+            android:layout_weight="1"
+            android:backgroundTint="@color/surface_container_high"
+            android:text="@string/quiz_back"
+            android:textColor="@color/on_surface" />
+
+        <Button
+            android:id="@+id/btn_quiz_next"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="2"
+            android:backgroundTint="@color/laurier_purple"
+            android:text="@string/quiz_next"
+            android:textColor="@color/white" />
 
     </LinearLayout>
 
