@@ -6,7 +6,7 @@
     <string name="nav_explore">Explore</string>
     <string name="nav_quiz">Quiz</string>
 
-    <!-- Welcome & Role Gate -->
+    <!-- Welcome &amp; Role Gate -->
     <string name="welcome_kicker">WILFRID LAURIER UNIVERSITY</string>
     <string name="welcome_title">Laurier Pathways</string>
     <string name="welcome_subtitle">Discover minors, options, and concentrations aligned with your courses and career goals.</string>
@@ -22,4 +22,25 @@
     <string name="admin_reset_success">Demo data reset to baseline Laurier state.</string>
     <string name="admin_unauthorized">Unauthorized: Admin access required.</string>
     <string name="admin_logout">Switch Role</string>
+
+    <!-- Explore Catalog -->
+    <string name="explore_title">Explore Programs</string>
+    <string name="explore_type_minor">Minor</string>
+    <string name="explore_type_option">Option</string>
+    <string name="explore_type_concentration">Concentration</string>
+    <string name="explore_search_hint">Search programs, departments, or tags</string>
+    <string name="explore_filter_all">All</string>
+    <string name="explore_filter_minors">Minors</string>
+    <string name="explore_filter_options">Options</string>
+    <string name="explore_filter_concentrations">Concentrations</string>
+    <string name="explore_empty">No programs are available right now.</string>
+    <string name="explore_no_filter_matches">No programs match this filter.</string>
+    <string name="explore_no_search_matches">No programs match your search.</string>
+    <string name="explore_load_error">Could not load programs. Please try again.</string>
+    <string name="explore_untitled_program">Untitled program</string>
+    <string name="explore_department_format">Department: %1$s</string>
+    <string name="explore_unknown_department">Department not listed</string>
+    <string name="explore_credits_format">%1$s credits required</string>
+    <string name="explore_tags_format">Tags: %1$s</string>
+    <string name="explore_no_tags">None listed</string>
 </resources>
