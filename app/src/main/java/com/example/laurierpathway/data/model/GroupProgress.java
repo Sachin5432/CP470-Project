@@ -3,40 +3,42 @@ package com.example.laurierpathway.data.model;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Result of evaluating one RequirementGroup against a student's completed courses. */
+/** How far a student is through one requirement group. */
 public class GroupProgress {
 
     public String groupId;
     public String label;
     public String ruleType;
 
-    /** Credits this group demands. */
+    /** The credits this group needs. */
     public double creditsNeeded;
-    /** Credits allocated to this group. Never exceeds creditsNeeded. */
+    /** The credits counted toward this group. Never more than creditsNeeded. */
     public double creditsEarned;
 
-    /** Completed courses that were allocated to this group, in allocation order. */
+    /** The completed courses that counted toward this group. */
     public List<String> satisfiedBy = new ArrayList<>();
 
-    /**
-     * Courses that would still satisfy this group, for the "what's left" hint.
-     * For RULE_CREDITS_FROM_SUBJECT this is capped to a handful of suggestions.
-     */
+    /** A few courses that could still fill this group. */
     public List<String> remainingOptions = new ArrayList<>();
 
-    /** True when creditsEarned >= creditsNeeded. */
+    /** True when the group has all the credits it needs. */
     public boolean isComplete;
 
     public GroupProgress() {}
 
     public double creditsRemaining() {
-        double r = creditsNeeded - creditsEarned;
-        return r > 0 ? r : 0.0;
+        double remaining = creditsNeeded - creditsEarned;
+        if (remaining < 0) {
+            return 0.0;
+        }
+        return remaining;
     }
 
-    /** 0..100, rounded. */
+    /** Progress from 0 to 100. */
     public int percent() {
-        if (creditsNeeded <= 0) return 100;
+        if (creditsNeeded <= 0) {
+            return 100;
+        }
         return (int) Math.round(100.0 * creditsEarned / creditsNeeded);
     }
 }

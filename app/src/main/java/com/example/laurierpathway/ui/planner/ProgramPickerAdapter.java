@@ -17,108 +17,148 @@ import com.example.laurierpathway.data.model.ProgramProgress;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 
-/** Programs in the Degree Path Planner picker, with the student's progress in each. */
+/** The list of programs on the Planner tab, with the student's progress in each one. */
 public class ProgramPickerAdapter extends RecyclerView.Adapter<ProgramPickerAdapter.Holder> {
 
+    /** ProgramPickerActivity implements this to hear when a program is tapped. */
     public interface Listener {
         void onProgramPicked(Program program);
     }
 
     private final Listener listener;
-    private final List<Program> all = new ArrayList<>();
-    private final List<Program> shown = new ArrayList<>();
-    private Map<String, ProgramProgress> progress;
+
+    /** Every program. */
+    private final List<Program> allPrograms = new ArrayList<>();
+
+    /** The programs that match the current search. */
+    private final List<Program> shownPrograms = new ArrayList<>();
+
+    /** The student's progress, by program id. */
+    private Map<String, ProgramProgress> progressById;
 
     public ProgramPickerAdapter(Listener listener) {
         this.listener = listener;
     }
 
-    public void setData(List<Program> programs, Map<String, ProgramProgress> progress) {
-        all.clear();
-        if (programs != null) all.addAll(programs);
-        this.progress = progress;
+    public void setData(List<Program> programs, Map<String, ProgramProgress> progressById) {
+        allPrograms.clear();
+        if (programs != null) {
+            allPrograms.addAll(programs);
+        }
+        this.progressById = progressById;
     }
 
     /**
-     * Applies the search text and type filter.
+     * Shows only the programs that match.
      *
-     * @param query matched case-insensitively against title, department and id
-     * @param type  "MINOR", "OPTION", "CONCENTRATION", or null for all
-     * @return how many programs are shown
+     * @param searchText matched against the title, department and id (any case)
+     * @param type       "MAJOR", "MINOR", "OPTION", "CONCENTRATION", or null for all
+     * @return how many programs are showing
      */
-    public int filter(String query, String type) {
-        String q = query == null ? "" : query.trim().toLowerCase(Locale.ROOT);
-        shown.clear();
-        for (Program p : all) {
-            if (type != null && !type.equals(p.type)) continue;
-            if (!q.isEmpty() && !contains(p.title, q) && !contains(p.department, q)
-                    && !contains(p.programId, q)) {
+    public int filter(String searchText, String type) {
+        String search = "";
+        if (searchText != null) {
+            search = searchText.trim().toLowerCase();
+        }
+
+        shownPrograms.clear();
+        for (Program program : allPrograms) {
+            if (type != null && !type.equals(program.type)) {
                 continue;
             }
-            shown.add(p);
+            boolean matchesSearch = search.isEmpty()
+                    || containsText(program.title, search)
+                    || containsText(program.department, search)
+                    || containsText(program.programId, search);
+            if (matchesSearch) {
+                shownPrograms.add(program);
+            }
         }
         notifyDataSetChanged();
-        return shown.size();
+        return shownPrograms.size();
     }
 
-    private static boolean contains(String haystack, String needle) {
-        return haystack != null && haystack.toLowerCase(Locale.ROOT).contains(needle);
+    private static boolean containsText(String text, String search) {
+        if (text == null) {
+            return false;
+        }
+        return text.toLowerCase().contains(search);
     }
 
     @Override
     public int getItemCount() {
-        return shown.size();
+        return shownPrograms.size();
     }
 
     @NonNull
     @Override
     public Holder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        return new Holder(LayoutInflater.from(parent.getContext())
-                .inflate(R.layout.item_program_pick, parent, false));
+        View view = LayoutInflater.from(parent.getContext())
+                .inflate(R.layout.item_program_pick, parent, false);
+        return new Holder(view);
     }
 
     @Override
-    public void onBindViewHolder(@NonNull Holder h, int position) {
-        final Program p = shown.get(position);
-        Context ctx = h.itemView.getContext();
-        h.type.setText(ctx.getString(R.string.planner_detail_type,
-                p.type == null ? "" : p.type, RequirementText.credits(p.totalCreditsRequired)));
-        h.title.setText(p.title == null ? p.programId : p.title);
-        h.department.setText(p.department == null ? "" : p.department);
+    public void onBindViewHolder(@NonNull Holder holder, int position) {
+        final Program program = shownPrograms.get(position);
+        Context context = holder.itemView.getContext();
 
-        ProgramProgress pp = progress == null ? null : progress.get(p.programId);
-        if (pp == null || !pp.requirementsVerified) {
-            h.bar.setVisibility(View.GONE);
-            h.progress.setText(R.string.picker_no_checklist);
-        } else {
-            h.bar.setVisibility(View.VISIBLE);
-            h.bar.setProgress(pp.percent());
-            h.progress.setText(ctx.getString(R.string.picker_progress,
-                    RequirementText.credits(pp.creditsEarned), RequirementText.credits(pp.creditsRequired),
-                    pp.groupsComplete, pp.groupsTotal));
+        String type = "";
+        if (program.type != null) {
+            type = program.type;
         }
-        h.itemView.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                listener.onProgramPicked(p);
-            }
-        });
+        String credits = RequirementText.credits(program.totalCreditsRequired);
+        holder.type.setText(context.getString(R.string.planner_detail_type, type, credits));
+
+        if (program.title != null) {
+            holder.title.setText(program.title);
+        } else {
+            holder.title.setText(program.programId);
+        }
+
+        if (program.department != null) {
+            holder.department.setText(program.department);
+        } else {
+            holder.department.setText("");
+        }
+
+        ProgramProgress progress = null;
+        if (progressById != null) {
+            progress = progressById.get(program.programId);
+        }
+
+        if (progress == null || !progress.requirementsVerified) {
+            holder.progressBar.setVisibility(View.GONE);
+            holder.progress.setText(R.string.picker_no_checklist);
+        } else {
+            holder.progressBar.setVisibility(View.VISIBLE);
+            holder.progressBar.setProgress(progress.percent());
+            holder.progress.setText(context.getString(R.string.picker_progress,
+                    RequirementText.credits(progress.creditsEarned),
+                    RequirementText.credits(progress.creditsRequired),
+                    progress.groupsComplete, progress.groupsTotal));
+        }
+
+        holder.itemView.setOnClickListener(v -> listener.onProgramPicked(program));
     }
 
-    static final class Holder extends RecyclerView.ViewHolder {
-        final TextView type, title, department, progress;
-        final ProgressBar bar;
+    /** The views in one program card. */
+    static class Holder extends RecyclerView.ViewHolder {
+        final TextView type;
+        final TextView title;
+        final TextView department;
+        final TextView progress;
+        final ProgressBar progressBar;
 
-        Holder(View v) {
-            super(v);
-            type       = v.findViewById(R.id.tv_pick_type);
-            title      = v.findViewById(R.id.tv_pick_title);
-            department = v.findViewById(R.id.tv_pick_department);
-            progress   = v.findViewById(R.id.tv_pick_progress);
-            bar        = v.findViewById(R.id.pb_pick);
+        Holder(View view) {
+            super(view);
+            type = view.findViewById(R.id.tv_pick_type);
+            title = view.findViewById(R.id.tv_pick_title);
+            department = view.findViewById(R.id.tv_pick_department);
+            progress = view.findViewById(R.id.tv_pick_progress);
+            progressBar = view.findViewById(R.id.pb_pick);
         }
     }
 }

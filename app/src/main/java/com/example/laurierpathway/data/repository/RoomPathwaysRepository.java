@@ -3,11 +3,14 @@ package com.example.laurierpathway.data.repository;
 import android.os.Handler;
 import android.os.Looper;
 
+import com.example.laurierpathway.controller.ProgressCalculator;
+import com.example.laurierpathway.controller.QuizInsightsCalculator;
 import com.example.laurierpathway.data.db.AnalyticsDao;
 import com.example.laurierpathway.data.db.AppDatabase;
 import com.example.laurierpathway.data.db.CourseDao;
 import com.example.laurierpathway.data.db.DatabaseSeeder;
 import com.example.laurierpathway.data.db.ProgramDao;
+import com.example.laurierpathway.data.db.QuizAttemptDao;
 import com.example.laurierpathway.data.db.RequirementDao;
 import com.example.laurierpathway.data.model.AnalyticsSummary;
 import com.example.laurierpathway.data.model.CareerOutcome;
@@ -15,15 +18,17 @@ import com.example.laurierpathway.data.model.Course;
 import com.example.laurierpathway.data.model.CourseRequirements;
 import com.example.laurierpathway.data.model.PlannerData;
 import com.example.laurierpathway.data.model.Program;
+import com.example.laurierpathway.data.model.ProgramNote;
 import com.example.laurierpathway.data.model.ProgramProgress;
 import com.example.laurierpathway.data.model.ProgramWithDetails;
+import com.example.laurierpathway.data.model.QuizAttempt;
+import com.example.laurierpathway.data.model.QuizInsights;
 import com.example.laurierpathway.data.model.RequirementGroup;
 import com.example.laurierpathway.data.model.RequirementGroupCourse;
 import com.example.laurierpathway.data.model.StudentBookmark;
 import com.example.laurierpathway.data.model.StudentCourseProgress;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -34,6 +39,17 @@ import java.util.concurrent.Executors;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
+/**
+ * The app's single place for reading and saving data.
+ *
+ * Database work must not run on the main (UI) thread, or the screen would freeze.
+ * So every method here:
+ *   1. runs the database work on a background thread (ioExecutor),
+ *   2. then sends the result back to the main thread (mainExecutor)
+ *      through the DataCallback's onSuccess or onError.
+ *
+ * The first time any method runs, the database is filled from the CSV files if it is empty.
+ */
 public class RoomPathwaysRepository implements PathwaysRepository {
 
     private static final Logger LOG = Logger.getLogger(RoomPathwaysRepository.class.getName());
@@ -42,40 +58,60 @@ public class RoomPathwaysRepository implements PathwaysRepository {
     private final CourseDao courseDao;
     private final AnalyticsDao analyticsDao;
     private final RequirementDao requirementDao;
-    /** Set once the planner requirements are known to be loaded (or a load was tried). */
-    private volatile boolean requirementsChecked;
-    /** Calendar course requirements, read from assets once per process. */
-    private volatile Map<String, CourseRequirements> courseRequirements;
-    /** Calendar notes per program, read from assets once per process. */
-    private volatile Map<String, List<com.example.laurierpathway.data.model.ProgramNote>> programNotes;
-    private final Executor ioExecutor;
-    private final Executor mainExecutor;
+    private final QuizAttemptDao quizAttemptDao;   // null in some older tests
 
+    private final Executor ioExecutor;     // runs database work in the background
+    private final Executor mainExecutor;   // runs callbacks on the main thread
+
+    /** True once we have checked that the planner requirements are loaded. */
+    private volatile boolean requirementsChecked;
+
+    /** Prerequisites for every course. Read from assets the first time they are needed. */
+    private volatile Map<String, CourseRequirements> courseRequirements;
+
+    /** Extra calendar notes for every program. Read from assets the first time they are needed. */
+    private volatile Map<String, List<ProgramNote>> programNotes;
+
+    /** Used by the app. */
     public RoomPathwaysRepository(AppDatabase db) {
-        this(
-            db.programDao(),
-            db.courseDao(),
-            db.analyticsDao(),
-            db.requirementDao(),
-            Executors.newSingleThreadExecutor(),
-            new MainThreadExecutor()
-        );
+        this(db.programDao(),
+                db.courseDao(),
+                db.analyticsDao(),
+                db.requirementDao(),
+                db.quizAttemptDao(),
+                Executors.newSingleThreadExecutor(),
+                new MainThreadExecutor());
     }
 
+    /** Used by tests that do not need saved quiz attempts. */
     public RoomPathwaysRepository(ProgramDao programDao,
                                   CourseDao courseDao,
                                   AnalyticsDao analyticsDao,
                                   RequirementDao requirementDao,
                                   Executor ioExecutor,
                                   Executor mainExecutor) {
+        this(programDao, courseDao, analyticsDao, requirementDao, null, ioExecutor, mainExecutor);
+    }
+
+    public RoomPathwaysRepository(ProgramDao programDao,
+                                  CourseDao courseDao,
+                                  AnalyticsDao analyticsDao,
+                                  RequirementDao requirementDao,
+                                  QuizAttemptDao quizAttemptDao,
+                                  Executor ioExecutor,
+                                  Executor mainExecutor) {
         this.programDao = programDao;
         this.courseDao = courseDao;
         this.analyticsDao = analyticsDao;
         this.requirementDao = requirementDao;
+        this.quizAttemptDao = quizAttemptDao;
         this.ioExecutor = ioExecutor;
         this.mainExecutor = mainExecutor;
     }
 
+    // Helpers
+
+    /** Fills the database from the CSV files if it is empty. Runs on the background thread. */
     private void ensureSeededSync() {
         if (programDao.getProgramCount() == 0) {
             DatabaseSeeder.seedAll(programDao, courseDao, analyticsDao, requirementDao);
@@ -86,13 +122,14 @@ public class RoomPathwaysRepository implements PathwaysRepository {
     }
 
     /**
-     * An install upgraded from database v1 has the catalogue and the student's progress but
-     * empty requirement tables (the migration only creates them). Load the requirements
-     * without touching anything else. Checked once per process; a failure is logged and
-     * leaves the rest of the app working, with the planner showing "not in the app yet".
+     * After an upgrade from an old database version, the requirement tables can be empty
+     * while the rest of the data is there. This loads just the requirements.
+     * It only checks once each time the app runs. If it fails, the rest of the app still works.
      */
     private void ensureRequirementsSync() {
-        if (requirementsChecked) return;
+        if (requirementsChecked) {
+            return;
+        }
         requirementsChecked = true;
         try {
             if (requirementDao.countAllGroups() == 0) {
@@ -104,17 +141,23 @@ public class RoomPathwaysRepository implements PathwaysRepository {
         }
     }
 
-    private <T> void dispatchSuccess(DataCallback<T> callback, T result) {
-        if (callback != null) {
-            mainExecutor.execute(() -> callback.onSuccess(result));
+    /** Sends a result back to the main thread. */
+    private <T> void sendSuccess(final DataCallback<T> callback, final T result) {
+        if (callback == null) {
+            return;
         }
+        mainExecutor.execute(() -> callback.onSuccess(result));
     }
 
-    private <T> void dispatchError(DataCallback<T> callback, Exception e) {
-        if (callback != null) {
-            mainExecutor.execute(() -> callback.onError(e));
+    /** Sends an error back to the main thread. */
+    private <T> void sendError(final DataCallback<T> callback, final Exception error) {
+        if (callback == null) {
+            return;
         }
+        mainExecutor.execute(() -> callback.onError(error));
     }
+
+    // Programs
 
     @Override
     public void getAllPrograms(DataCallback<List<Program>> callback) {
@@ -122,9 +165,9 @@ public class RoomPathwaysRepository implements PathwaysRepository {
             try {
                 ensureSeededSync();
                 List<Program> programs = programDao.getAllProgramsSync();
-                dispatchSuccess(callback, programs);
+                sendSuccess(callback, programs);
             } catch (Exception e) {
-                dispatchError(callback, e);
+                sendError(callback, e);
             }
         });
     }
@@ -135,14 +178,14 @@ public class RoomPathwaysRepository implements PathwaysRepository {
             try {
                 ensureSeededSync();
                 List<Program> programs;
-                if (type == null || "ALL".equalsIgnoreCase(type)) {
+                if (type == null || type.equalsIgnoreCase("ALL")) {
                     programs = programDao.getAllProgramsSync();
                 } else {
                     programs = programDao.getProgramsByTypeSync(type);
                 }
-                dispatchSuccess(callback, programs);
+                sendSuccess(callback, programs);
             } catch (Exception e) {
-                dispatchError(callback, e);
+                sendError(callback, e);
             }
         });
     }
@@ -157,50 +200,52 @@ public class RoomPathwaysRepository implements PathwaysRepository {
                 List<CareerOutcome> outcomes = programDao.getCareerOutcomesForProgramSync(programId);
                 Set<String> completed = new HashSet<>(courseDao.getCompletedCourseCodesSync());
                 boolean bookmarked = programDao.isBookmarkedSync(programId);
-                ProgramWithDetails details = new ProgramWithDetails(
-                        program, courses, outcomes, completed, bookmarked
-                );
-                dispatchSuccess(callback, details);
+
+                ProgramWithDetails details =
+                        new ProgramWithDetails(program, courses, outcomes, completed, bookmarked);
+                sendSuccess(callback, details);
             } catch (Exception e) {
-                dispatchError(callback, e);
+                sendError(callback, e);
             }
         });
     }
 
+    // Student actions
+
     @Override
-    public void toggleCourseCompletion(String courseCode, boolean isCompleted, DataCallback<Void> callback) {
+    public void toggleCourseCompletion(String courseCode, boolean isCompleted,
+                                       DataCallback<Void> callback) {
         ioExecutor.execute(() -> {
             try {
                 ensureSeededSync();
-                courseDao.insertCourseProgress(
-                        new StudentCourseProgress(courseCode, isCompleted, System.currentTimeMillis())
-                );
-                dispatchSuccess(callback, null);
+                long now = System.currentTimeMillis();
+                courseDao.insertCourseProgress(new StudentCourseProgress(courseCode, isCompleted, now));
+                sendSuccess(callback, null);
             } catch (Exception e) {
-                dispatchError(callback, e);
+                sendError(callback, e);
             }
         });
     }
 
+    /** Adds the bookmark if it is not there, or removes it if it is. Returns the new state. */
     @Override
     public void toggleBookmark(String programId, DataCallback<Boolean> callback) {
         ioExecutor.execute(() -> {
             try {
                 ensureSeededSync();
-                boolean currentlyBookmarked = programDao.isBookmarkedSync(programId);
-                boolean newState;
-                if (currentlyBookmarked) {
+                boolean isBookmarked = programDao.isBookmarkedSync(programId);
+                if (isBookmarked) {
                     programDao.deleteBookmarkById(programId);
                     analyticsDao.decrementBookmarkCount(programId);
-                    newState = false;
+                    sendSuccess(callback, false);
                 } else {
-                    programDao.insertBookmark(new StudentBookmark(programId, System.currentTimeMillis()));
+                    long now = System.currentTimeMillis();
+                    programDao.insertBookmark(new StudentBookmark(programId, now));
                     analyticsDao.incrementBookmarkCount(programId);
-                    newState = true;
+                    sendSuccess(callback, true);
                 }
-                dispatchSuccess(callback, newState);
             } catch (Exception e) {
-                dispatchError(callback, e);
+                sendError(callback, e);
             }
         });
     }
@@ -211,12 +256,14 @@ public class RoomPathwaysRepository implements PathwaysRepository {
             try {
                 ensureSeededSync();
                 List<Program> bookmarked = programDao.getBookmarkedProgramsSync();
-                dispatchSuccess(callback, bookmarked);
+                sendSuccess(callback, bookmarked);
             } catch (Exception e) {
-                dispatchError(callback, e);
+                sendError(callback, e);
             }
         });
     }
+
+    // Admin analytics
 
     @Override
     public void incrementViewCount(String programId) {
@@ -228,7 +275,9 @@ public class RoomPathwaysRepository implements PathwaysRepository {
 
     @Override
     public void incrementRecommendCounts(List<String> programIds) {
-        if (programIds == null || programIds.isEmpty()) return;
+        if (programIds == null || programIds.isEmpty()) {
+            return;
+        }
         ioExecutor.execute(() -> {
             ensureSeededSync();
             analyticsDao.incrementRecommendCounts(programIds);
@@ -243,23 +292,69 @@ public class RoomPathwaysRepository implements PathwaysRepository {
                 AnalyticsSummary summary = new AnalyticsSummary(
                         analyticsDao.getMostViewedProgramsSync(),
                         analyticsDao.getMostRecommendedProgramsSync(),
-                        analyticsDao.getMostBookmarkedProgramsSync()
-                );
-                dispatchSuccess(callback, summary);
+                        analyticsDao.getMostBookmarkedProgramsSync());
+                sendSuccess(callback, summary);
             } catch (Exception e) {
-                dispatchError(callback, e);
+                sendError(callback, e);
             }
         });
     }
+
+    @Override
+    public void saveQuizAttempt(QuizAttempt attempt, DataCallback<Long> callback) {
+        ioExecutor.execute(() -> {
+            try {
+                if (quizAttemptDao == null) {
+                    throw new IllegalStateException("no quiz attempt table");
+                }
+                if (attempt == null) {
+                    throw new IllegalArgumentException("attempt must not be null");
+                }
+                long newId = quizAttemptDao.insert(attempt);
+                sendSuccess(callback, newId);
+            } catch (Exception e) {
+                sendError(callback, e);
+            }
+        });
+    }
+
+    @Override
+    public void getQuizInsights(DataCallback<QuizInsights> callback) {
+        ioExecutor.execute(() -> {
+            try {
+                if (quizAttemptDao == null) {
+                    throw new IllegalStateException("no quiz attempt table");
+                }
+                ensureSeededSync();
+
+                List<QuizAttempt> attempts = quizAttemptDao.getAllSync();
+                QuizInsights insights = QuizInsightsCalculator.calculate(attempts);
+
+                // Show the program's title instead of its id, if we can find it.
+                if (insights.mostCommonTopProgramId != null) {
+                    Program program = programDao.getProgramByIdSync(insights.mostCommonTopProgramId);
+                    if (program != null && program.title != null) {
+                        insights.mostCommonTopProgramTitle = program.title;
+                    }
+                }
+                sendSuccess(callback, insights);
+            } catch (Exception e) {
+                sendError(callback, e);
+            }
+        });
+    }
+
+    // Degree path planner
 
     @Override
     public void getPlannerData(String programId, DataCallback<PlannerData> callback) {
         ioExecutor.execute(() -> {
             try {
                 ensureSeededSync();
-                dispatchSuccess(callback, loadPlannerDataSync(programId));
+                PlannerData data = loadPlannerDataSync(programId);
+                sendSuccess(callback, data);
             } catch (Exception e) {
-                dispatchError(callback, e);
+                sendError(callback, e);
             }
         });
     }
@@ -269,147 +364,180 @@ public class RoomPathwaysRepository implements PathwaysRepository {
         ioExecutor.execute(() -> {
             try {
                 ensureSeededSync();
-                dispatchSuccess(callback, loadPlannerDataSync(programId).calculate());
+                PlannerData data = loadPlannerDataSync(programId);
+                sendSuccess(callback, data.calculate());
             } catch (Exception e) {
-                dispatchError(callback, e);
+                sendError(callback, e);
             }
         });
     }
 
+    /** The student's progress in every program, for the program picker screen. */
     @Override
     public void getAllProgramProgress(DataCallback<List<ProgramProgress>> callback) {
         ioExecutor.execute(() -> {
             try {
                 ensureSeededSync();
+
+                // Group the requirement groups by program.
                 Map<String, List<RequirementGroup>> groupsByProgram = new HashMap<>();
                 List<RequirementGroup> allGroups = requirementDao.getAllGroups();
                 if (allGroups != null) {
-                    for (RequirementGroup g : allGroups) {
-                        List<RequirementGroup> l = groupsByProgram.get(g.programId);
-                        if (l == null) {
-                            l = new ArrayList<>();
-                            groupsByProgram.put(g.programId, l);
+                    for (RequirementGroup group : allGroups) {
+                        List<RequirementGroup> list = groupsByProgram.get(group.programId);
+                        if (list == null) {
+                            list = new ArrayList<>();
+                            groupsByProgram.put(group.programId, list);
                         }
-                        l.add(g);
+                        list.add(group);
                     }
                 }
-                Map<String, List<String>> groupCourses = new HashMap<>();
-                List<RequirementGroupCourse> rows = requirementDao.getAllGroupCourses();
-                if (rows != null) {
-                    for (RequirementGroupCourse row : rows) {
-                        List<String> l = groupCourses.get(row.groupId);
-                        if (l == null) {
-                            l = new ArrayList<>();
-                            groupCourses.put(row.groupId, l);
-                        }
-                        l.add(row.courseCode);
-                    }
-                }
-                List<Course> courses = courseDao.getAllCourses();
-                List<String> doneList = courseDao.getCompletedCourseCodesSync();
-                java.util.Set<String> done = doneList == null
-                        ? new HashSet<String>() : new HashSet<>(doneList);
 
-                List<ProgramProgress> out = new ArrayList<>();
+                Map<String, List<String>> groupCourses =
+                        groupCoursesToMap(requirementDao.getAllGroupCourses());
+                List<Course> courses = courseDao.getAllCourses();
+
+                Set<String> completed = new HashSet<>();
+                List<String> completedList = courseDao.getCompletedCourseCodesSync();
+                if (completedList != null) {
+                    completed.addAll(completedList);
+                }
+
+                List<ProgramProgress> results = new ArrayList<>();
                 List<Program> programs = programDao.getAllProgramsSync();
                 if (programs != null) {
-                    for (Program p : programs) {
-                        List<RequirementGroup> groups = groupsByProgram.get(p.programId);
-                        if (groups == null) groups = Collections.emptyList();
-                        out.add(com.example.laurierpathway.controller.ProgressCalculator.calculate(
-                                p, groups, groupCourses, courses, done, !groups.isEmpty()));
+                    for (Program program : programs) {
+                        List<RequirementGroup> groups = groupsByProgram.get(program.programId);
+                        if (groups == null) {
+                            groups = new ArrayList<>();
+                        }
+                        boolean verified = !groups.isEmpty();
+                        results.add(ProgressCalculator.calculate(
+                                program, groups, groupCourses, courses, completed, verified));
                     }
                 }
-                dispatchSuccess(callback, out);
+                sendSuccess(callback, results);
             } catch (Exception e) {
-                dispatchError(callback, e);
+                sendError(callback, e);
             }
         });
     }
 
-    /**
-     * Calendar prerequisites for every course, loaded from assets on first use and kept.
-     * A missing or unreadable file degrades to "no requirement text", never to an error.
-     */
+    /** Turns the group to course rows into a map from group id to its course codes. */
+    private static Map<String, List<String>> groupCoursesToMap(List<RequirementGroupCourse> rows) {
+        Map<String, List<String>> map = new HashMap<>();
+        if (rows == null) {
+            return map;
+        }
+        for (RequirementGroupCourse row : rows) {
+            List<String> codes = map.get(row.groupId);
+            if (codes == null) {
+                codes = new ArrayList<>();
+                map.put(row.groupId, codes);
+            }
+            codes.add(row.courseCode);
+        }
+        return map;
+    }
+
+    /** Reads the course prerequisites file once and keeps it. Returns an empty map if it fails. */
     private Map<String, CourseRequirements> courseRequirementsSync() {
-        Map<String, CourseRequirements> map = courseRequirements;
-        if (map != null) return map;
+        if (courseRequirements != null) {
+            return courseRequirements;
+        }
+        Map<String, CourseRequirements> map = new HashMap<>();
         try {
             DatabaseSeeder.CatalogSource source = DatabaseSeeder.getCatalogSource();
-            map = source == null ? new HashMap<String, CourseRequirements>()
-                    : DatabaseSeeder.readCourseRequirements(source);
+            if (source != null) {
+                map = DatabaseSeeder.readCourseRequirements(source);
+            }
         } catch (Exception e) {
             LOG.log(Level.WARNING, "Could not load course requirements", e);
-            map = new HashMap<>();
         }
         courseRequirements = map;
         return map;
     }
 
-    private Map<String, List<com.example.laurierpathway.data.model.ProgramNote>> programNotesSync() {
-        Map<String, List<com.example.laurierpathway.data.model.ProgramNote>> map = programNotes;
-        if (map != null) return map;
+    /** Reads the program notes file once and keeps it. Returns an empty map if it fails. */
+    private Map<String, List<ProgramNote>> programNotesSync() {
+        if (programNotes != null) {
+            return programNotes;
+        }
+        Map<String, List<ProgramNote>> map = new HashMap<>();
         try {
             DatabaseSeeder.CatalogSource source = DatabaseSeeder.getCatalogSource();
-            map = source == null
-                    ? new HashMap<String, List<com.example.laurierpathway.data.model.ProgramNote>>()
-                    : DatabaseSeeder.readProgramNotes(source);
+            if (source != null) {
+                map = DatabaseSeeder.readProgramNotes(source);
+            }
         } catch (Exception e) {
             LOG.log(Level.WARNING, "Could not load program notes", e);
-            map = new HashMap<>();
         }
         programNotes = map;
         return map;
     }
 
-    /** All the planner's database reads for one program. Call on the IO executor. */
+    /** Loads everything the planner screen needs for one program. Runs on the background thread. */
     private PlannerData loadPlannerDataSync(String programId) {
         PlannerData data = new PlannerData();
+
         data.program = programDao.getProgramByIdSync(programId);
         if (data.program == null) {
             throw new IllegalArgumentException("No program with id " + programId);
         }
-        List<RequirementGroup> groups = requirementDao.getGroupsForProgram(programId);
-        if (groups != null) data.groups.addAll(groups);
 
-        List<String> ids = new ArrayList<>();
-        for (RequirementGroup g : data.groups) ids.add(g.groupId);
-        if (!ids.isEmpty()) {
-            List<RequirementGroupCourse> rows = requirementDao.getCoursesForGroups(ids);
-            if (rows != null) {
-                for (RequirementGroupCourse row : rows) {
-                    List<String> list = data.groupCourses.get(row.groupId);
-                    if (list == null) {
-                        list = new ArrayList<>();
-                        data.groupCourses.put(row.groupId, list);
-                    }
-                    list.add(row.courseCode);
-                }
-            }
+        List<RequirementGroup> groups = requirementDao.getGroupsForProgram(programId);
+        if (groups != null) {
+            data.groups.addAll(groups);
         }
-        List<Course> all = courseDao.getAllCourses();
-        if (all != null) data.allCourses.addAll(all);
-        List<String> done = courseDao.getCompletedCourseCodesSync();
-        if (done != null) data.completed.addAll(done);
+
+        List<String> groupIds = new ArrayList<>();
+        for (RequirementGroup group : data.groups) {
+            groupIds.add(group.groupId);
+        }
+        if (!groupIds.isEmpty()) {
+            List<RequirementGroupCourse> rows = requirementDao.getCoursesForGroups(groupIds);
+            data.groupCourses.putAll(groupCoursesToMap(rows));
+        }
+
+        List<Course> allCourses = courseDao.getAllCourses();
+        if (allCourses != null) {
+            data.allCourses.addAll(allCourses);
+        }
+
+        List<String> completed = courseDao.getCompletedCourseCodesSync();
+        if (completed != null) {
+            data.completed.addAll(completed);
+        }
+
         data.courseRequirements.putAll(courseRequirementsSync());
-        List<com.example.laurierpathway.data.model.ProgramNote> notes = programNotesSync().get(programId);
-        if (notes != null) data.programNotes.addAll(notes);
+
+        List<ProgramNote> notes = programNotesSync().get(programId);
+        if (notes != null) {
+            data.programNotes.addAll(notes);
+        }
         return data;
     }
 
+    // Reset
+
+    /** Loads the catalogue again, puts the demo student back, and deletes saved quizzes. */
     @Override
     public void resetDemoData(DataCallback<Void> callback) {
         ioExecutor.execute(() -> {
             try {
                 DatabaseSeeder.seedAll(programDao, courseDao, analyticsDao, requirementDao);
                 requirementsChecked = true;
-                dispatchSuccess(callback, null);
+                if (quizAttemptDao != null) {
+                    quizAttemptDao.deleteAll();
+                }
+                sendSuccess(callback, null);
             } catch (Exception e) {
-                dispatchError(callback, e);
+                sendError(callback, e);
             }
         });
     }
 
+    /** Runs code on Android's main thread. */
     private static class MainThreadExecutor implements Executor {
         private final Handler mainHandler = new Handler(Looper.getMainLooper());
 

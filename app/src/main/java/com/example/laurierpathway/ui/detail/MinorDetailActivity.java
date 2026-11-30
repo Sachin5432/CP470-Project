@@ -4,6 +4,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
+import android.widget.Button;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -24,11 +25,11 @@ import com.example.laurierpathway.ui.common.NavContract;
 import com.example.laurierpathway.ui.planner.PlannerActivity;
 
 /**
- * Program detail: what the program is, how far the student is through it, and the way into
- * the full Degree Path Planner checklist ({@link PlannerActivity}).
+ * The detail screen for one program: what it is, how far the student is through it,
+ * and a button that opens the full checklist (PlannerActivity).
  *
- * <p>The progress summary reloads in {@code onResume}, so it reflects ticks made in the
- * checklist as soon as the student comes back.
+ * The progress is loaded again in onResume, so it is up to date when the student
+ * comes back from the checklist.
  */
 public class MinorDetailActivity extends AppCompatActivity {
 
@@ -45,25 +46,24 @@ public class MinorDetailActivity extends AppCompatActivity {
         BottomNavHelper.applySystemBarInsets(this);
 
         repository = PathwaysApp.getRepository(this);
-        programId  = getIntent().getStringExtra(NavContract.EXTRA_PROGRAM_ID);
+        programId = getIntent().getStringExtra(NavContract.EXTRA_PROGRAM_ID);
 
         if (programId == null) {
-            Log.w(TAG, "Launched without a program id");
+            Log.w(TAG, "Opened without a program id");
             Toast.makeText(this, R.string.planner_error_load, Toast.LENGTH_LONG).show();
             finish();
             return;
         }
 
-        findViewById(R.id.btn_view_checklist).setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Intent intent = new Intent(MinorDetailActivity.this, PlannerActivity.class);
-                intent.putExtra(NavContract.EXTRA_PROGRAM_ID, programId);
-                startActivity(intent);
-            }
+        Button checklistButton = findViewById(R.id.btn_view_checklist);
+        checklistButton.setOnClickListener(v -> {
+            Intent intent = new Intent(this, PlannerActivity.class);
+            intent.putExtra(NavContract.EXTRA_PROGRAM_ID, programId);
+            startActivity(intent);
         });
 
-        // Count a view once per visit, not once per rotation.
+        // Count one view per visit. savedInstanceState is only set after a rotation,
+        // so this stops a rotation from counting as a second view.
         if (savedInstanceState == null) {
             repository.incrementViewCount(programId);
         }
@@ -73,25 +73,31 @@ public class MinorDetailActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
-        if (programId != null) loadProgress();
+        if (programId != null) {
+            loadProgress();
+        }
     }
 
     private void loadProgram() {
         repository.getProgramWithDetails(programId, new DataCallback<ProgramWithDetails>() {
             @Override
             public void onSuccess(ProgramWithDetails details) {
-                if (isFinishing() || isDestroyed()) return;
+                if (isFinishing() || isDestroyed()) {
+                    return;
+                }
                 if (details == null || details.program == null) {
                     Toast.makeText(MinorDetailActivity.this, R.string.planner_error_load,
                             Toast.LENGTH_LONG).show();
                     return;
                 }
-                renderHeader(details.program);
+                showProgram(details.program);
             }
 
             @Override
             public void onError(Exception e) {
-                if (isFinishing() || isDestroyed()) return;
+                if (isFinishing() || isDestroyed()) {
+                    return;
+                }
                 Log.e(TAG, "Failed to load program " + programId, e);
                 Toast.makeText(MinorDetailActivity.this, R.string.planner_error_load,
                         Toast.LENGTH_LONG).show();
@@ -103,52 +109,85 @@ public class MinorDetailActivity extends AppCompatActivity {
         repository.getProgramProgress(programId, new DataCallback<ProgramProgress>() {
             @Override
             public void onSuccess(ProgramProgress progress) {
-                if (isFinishing() || isDestroyed()) return;
-                renderProgress(progress);
+                if (isFinishing() || isDestroyed()) {
+                    return;
+                }
+                showProgress(progress);
             }
 
             @Override
             public void onError(Exception e) {
-                if (isFinishing() || isDestroyed()) return;
+                if (isFinishing() || isDestroyed()) {
+                    return;
+                }
                 Log.e(TAG, "Failed to load progress for " + programId, e);
             }
         });
     }
 
-    private void renderHeader(Program program) {
-        String type = program.type == null ? "" : program.type;
-        ((TextView) findViewById(R.id.tv_detail_type)).setText(getString(
-                R.string.planner_detail_type, type, RequirementText.credits(program.totalCreditsRequired)));
-        ((TextView) findViewById(R.id.tv_detail_title))
-                .setText(program.title == null ? program.programId : program.title);
-        ((TextView) findViewById(R.id.tv_detail_department))
-                .setText(program.department == null ? "" : program.department);
-        TextView description = findViewById(R.id.tv_detail_description);
-        boolean has = program.description != null && !program.description.isEmpty();
-        description.setText(has ? program.description : "");
-        description.setVisibility(has ? View.VISIBLE : View.GONE);
+    /** Shows the program's type, title, department and description. */
+    private void showProgram(Program program) {
+        TextView typeText = findViewById(R.id.tv_detail_type);
+        TextView titleText = findViewById(R.id.tv_detail_title);
+        TextView departmentText = findViewById(R.id.tv_detail_department);
+        TextView descriptionText = findViewById(R.id.tv_detail_description);
+
+        String type = "";
+        if (program.type != null) {
+            type = program.type;
+        }
+        String credits = RequirementText.credits(program.totalCreditsRequired);
+        typeText.setText(getString(R.string.planner_detail_type, type, credits));
+
+        if (program.title != null) {
+            titleText.setText(program.title);
+        } else {
+            titleText.setText(program.programId);
+        }
+
+        if (program.department != null) {
+            departmentText.setText(program.department);
+        } else {
+            departmentText.setText("");
+        }
+
+        boolean hasDescription = program.description != null && !program.description.isEmpty();
+        if (hasDescription) {
+            descriptionText.setText(program.description);
+            descriptionText.setVisibility(View.VISIBLE);
+        } else {
+            descriptionText.setText("");
+            descriptionText.setVisibility(View.GONE);
+        }
     }
 
-    private void renderProgress(ProgramProgress p) {
-        TextView summary = findViewById(R.id.tv_detail_progress);
-        ProgressBar bar = findViewById(R.id.pb_detail_progress);
-        TextView groups = findViewById(R.id.tv_detail_groups);
+    /** Shows how far the student is through the program. */
+    private void showProgress(ProgramProgress progress) {
+        TextView summaryText = findViewById(R.id.tv_detail_progress);
+        ProgressBar progressBar = findViewById(R.id.pb_detail_progress);
+        TextView groupsText = findViewById(R.id.tv_detail_groups);
 
-        if (!p.requirementsVerified) {
-            summary.setVisibility(View.GONE);
-            bar.setVisibility(View.GONE);
-            groups.setText(R.string.planner_unverified);
+        if (!progress.requirementsVerified) {
+            summaryText.setVisibility(View.GONE);
+            progressBar.setVisibility(View.GONE);
+            groupsText.setText(R.string.planner_unverified);
             return;
         }
-        summary.setVisibility(View.VISIBLE);
-        bar.setVisibility(View.VISIBLE);
-        summary.setText(getString(R.string.planner_detail_summary,
-                RequirementText.credits(p.creditsEarned), RequirementText.credits(p.creditsRequired),
-                p.percent()));
-        bar.setProgress(p.percent());
-        groups.setText(p.isComplete()
-                ? getString(R.string.planner_complete)
-                : getString(R.string.planner_groups_format, p.groupsComplete, p.groupsTotal,
-                        RequirementText.credits(p.creditsRemaining())));
+
+        summaryText.setVisibility(View.VISIBLE);
+        progressBar.setVisibility(View.VISIBLE);
+
+        String earned = RequirementText.credits(progress.creditsEarned);
+        String required = RequirementText.credits(progress.creditsRequired);
+        summaryText.setText(getString(R.string.planner_detail_summary, earned, required, progress.percent()));
+        progressBar.setProgress(progress.percent());
+
+        if (progress.isComplete()) {
+            groupsText.setText(getString(R.string.planner_complete));
+        } else {
+            String remaining = RequirementText.credits(progress.creditsRemaining());
+            groupsText.setText(getString(R.string.planner_groups_format,
+                    progress.groupsComplete, progress.groupsTotal, remaining));
+        }
     }
 }

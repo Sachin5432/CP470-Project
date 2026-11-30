@@ -18,6 +18,7 @@ import com.example.laurierpathway.data.db.AnalyticsDao;
 import com.example.laurierpathway.data.db.CourseDao;
 import com.example.laurierpathway.data.db.DatabaseSeeder;
 import com.example.laurierpathway.data.db.ProgramDao;
+import com.example.laurierpathway.data.db.QuizAttemptDao;
 import com.example.laurierpathway.data.db.RequirementDao;
 import com.example.laurierpathway.data.model.AnalyticsSummary;
 import com.example.laurierpathway.data.model.CareerOutcome;
@@ -26,6 +27,9 @@ import com.example.laurierpathway.data.model.Program;
 import com.example.laurierpathway.data.model.ProgramProgress;
 import com.example.laurierpathway.data.model.ProgramTag;
 import com.example.laurierpathway.data.model.ProgramWithDetails;
+import com.example.laurierpathway.data.model.ProgramMatch;
+import com.example.laurierpathway.data.model.QuizAttempt;
+import com.example.laurierpathway.data.model.QuizInsights;
 import com.example.laurierpathway.data.model.RequirementGroup;
 import com.example.laurierpathway.data.model.RequirementGroupCourse;
 import com.example.laurierpathway.data.model.StudentBookmark;
@@ -269,7 +273,7 @@ public class RoomPathwaysRepositoryTest {
         assertEquals("CONC_AI_ML", summaryRef.get().mostViewed.get(0).programId);
     }
 
-    // ------------------------------------------------------------ Degree Path Planner
+    // Degree Path Planner
 
     private static DataCallback<List<Program>> ignorePrograms() {
         return new DataCallback<List<Program>>() {
@@ -400,5 +404,78 @@ public class RoomPathwaysRepositoryTest {
         verify(requirementDao).insertGroups(anyList());
         verify(requirementDao).insertGroupCourses(anyList());
         verify(requirementDao, never()).countAllGroups();   // a full seed needs no top-up check
+    }
+
+    // Quiz attempts
+
+    private RoomPathwaysRepository repositoryWith(QuizAttemptDao quizAttemptDao) {
+        Executor direct = Runnable::run;
+        return new RoomPathwaysRepository(programDao, courseDao, analyticsDao, requirementDao,
+                quizAttemptDao, direct, direct);
+    }
+
+    private static QuizAttempt sampleAttempt(String topProgramId) {
+        java.util.Map<String, Integer> scores = new java.util.LinkedHashMap<>();
+        scores.put(ProgramTag.TECH, 90);
+        scores.put(ProgramTag.DATA, 60);
+        return new QuizAttempt(1234L, new int[] {4, 4}, scores,
+                Collections.singletonList(new ProgramMatch(topProgramId, 80)), null);
+    }
+
+    @Test
+    public void saveQuizAttempt_insertsTheAttemptAndReturnsItsId() {
+        QuizAttemptDao dao = mock(QuizAttemptDao.class);
+        QuizAttempt attempt = sampleAttempt("OPT_DATA_ANALYTICS");
+        when(dao.insert(attempt)).thenReturn(7L);
+
+        AtomicReference<Long> saved = new AtomicReference<>();
+        repositoryWith(dao).saveQuizAttempt(attempt, new DataCallback<Long>() {
+            @Override public void onSuccess(Long id) { saved.set(id); }
+            @Override public void onError(Exception e) { throw new AssertionError(e); }
+        });
+        verify(dao).insert(attempt);
+        assertEquals(Long.valueOf(7L), saved.get());
+    }
+
+    @Test
+    public void getQuizInsights_summarisesSavedAttemptsAndResolvesTheProgramTitle() {
+        QuizAttemptDao dao = mock(QuizAttemptDao.class);
+        when(programDao.getProgramCount()).thenReturn(8);
+        when(requirementDao.countAllGroups()).thenReturn(1);
+        when(dao.getAllSync()).thenReturn(Arrays.asList(
+                sampleAttempt("OPT_DATA_ANALYTICS"), sampleAttempt("OPT_DATA_ANALYTICS")));
+        when(programDao.getProgramByIdSync("OPT_DATA_ANALYTICS")).thenReturn(new Program(
+                "OPT_DATA_ANALYTICS", "Data Analytics Option", "OPTION", "D", "", "DATA,TECH",
+                2.0, 0, 0, 0));
+
+        AtomicReference<QuizInsights> result = new AtomicReference<>();
+        repositoryWith(dao).getQuizInsights(new DataCallback<QuizInsights>() {
+            @Override public void onSuccess(QuizInsights insights) { result.set(insights); }
+            @Override public void onError(Exception e) { throw new AssertionError(e); }
+        });
+        assertEquals(2, result.get().totalAttempts);
+        assertEquals("TECH", result.get().mostCommonStrongestTag);
+        assertEquals("Data Analytics Option", result.get().mostCommonTopProgramTitle);
+        assertEquals(90, (int) result.get().averageTagScores.get(ProgramTag.TECH));
+    }
+
+    @Test
+    public void resetDemoData_alsoClearsSavedQuizAttempts() {
+        QuizAttemptDao dao = mock(QuizAttemptDao.class);
+        repositoryWith(dao).resetDemoData(new DataCallback<Void>() {
+            @Override public void onSuccess(Void result) {}
+            @Override public void onError(Exception e) { throw new AssertionError(e); }
+        });
+        verify(dao).deleteAll();
+    }
+
+    @Test
+    public void quizAttemptCallsReportAnErrorWhenNoStoreIsConfigured() {
+        AtomicReference<Exception> error = new AtomicReference<>();
+        repository.saveQuizAttempt(sampleAttempt("X"), new DataCallback<Long>() {
+            @Override public void onSuccess(Long id) { throw new AssertionError("should fail"); }
+            @Override public void onError(Exception e) { error.set(e); }
+        });
+        assertNotNull(error.get());
     }
 }

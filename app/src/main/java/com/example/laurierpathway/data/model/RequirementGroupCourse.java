@@ -7,11 +7,11 @@ import androidx.room.Ignore;
 import androidx.room.Index;
 
 /**
- * Join row: an explicit course that can satisfy a requirement group.
+ * Links a requirement group to one course that counts toward it.
  *
- * Only RULE_REQUIRED, RULE_ONE_OF and RULE_CREDITS_FROM_LIST have rows here.
- * RULE_CREDITS_FROM_SUBJECT has none - its pool is derived at runtime from the
- * courses table by subject prefix and level, which keeps the asset small.
+ * Only REQUIRED, ONE_OF and CREDITS_FROM_LIST groups have rows here.
+ * A CREDITS_FROM_SUBJECT group has none, because its courses are found
+ * from the subject code and level instead.
  */
 @Entity(
     tableName = "requirement_group_courses",

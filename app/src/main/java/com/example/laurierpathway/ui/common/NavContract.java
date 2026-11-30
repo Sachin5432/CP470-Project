@@ -1,7 +1,11 @@
 package com.example.laurierpathway.ui.common;
 
+/** The names of the extras that screens pass to each other in an Intent. */
 public final class NavContract {
-    private NavContract() {}
+
+    private NavContract() {
+        // Only constants, so no objects are needed.
+    }
 
     public static final String EXTRA_PROGRAM_ID   = "com.example.laurierpathway.EXTRA_PROGRAM_ID";
     public static final String EXTRA_MATCH_IDS    = "com.example.laurierpathway.EXTRA_MATCH_IDS";

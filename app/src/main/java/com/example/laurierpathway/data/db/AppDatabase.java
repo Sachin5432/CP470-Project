@@ -13,6 +13,7 @@ import com.example.laurierpathway.data.model.CareerOutcome;
 import com.example.laurierpathway.data.model.Course;
 import com.example.laurierpathway.data.model.Program;
 import com.example.laurierpathway.data.model.ProgramCourseCrossRef;
+import com.example.laurierpathway.data.model.QuizAttempt;
 import com.example.laurierpathway.data.model.RequirementGroup;
 import com.example.laurierpathway.data.model.RequirementGroupCourse;
 import com.example.laurierpathway.data.model.StudentBookmark;
@@ -27,9 +28,10 @@ import com.example.laurierpathway.data.model.StudentCourseProgress;
         StudentCourseProgress.class,
         StudentBookmark.class,
         RequirementGroup.class,
-        RequirementGroupCourse.class
+        RequirementGroupCourse.class,
+        QuizAttempt.class
     },
-    version = 3,
+    version = 4,
     exportSchema = false
 )
 public abstract class AppDatabase extends RoomDatabase {
@@ -41,17 +43,14 @@ public abstract class AppDatabase extends RoomDatabase {
     public abstract CourseDao courseDao();
     public abstract AnalyticsDao analyticsDao();
     public abstract RequirementDao requirementDao();
+    public abstract QuizAttemptDao quizAttemptDao();
 
     /**
-     * v1 to v2: adds the Degree Path Planner tables. Purely additive - nothing existing
-     * changes shape, so the student's progress and bookmarks survive the upgrade.
-     *
-     * <p>The SQL matches what Room generates for {@link RequirementGroup} and
-     * {@link RequirementGroupCourse} exactly, foreign keys included; Room validates the
-     * migrated tables against the entities on open and would reject a mismatch.
-     *
-     * <p>The new tables start empty. The repository notices that on first use and loads
-     * the requirement data without touching the rest of the database.
+     * Upgrade from version 1 to 2: adds the two Degree Path Planner tables.
+     * Nothing else changes, so the student's progress and bookmarks are kept.
+     * The SQL must match the RequirementGroup and RequirementGroupCourse classes exactly,
+     * because Room checks the tables when the database opens.
+     * The new tables start empty. The repository fills them the first time it is used.
      */
     public static final Migration MIGRATION_1_2 = new Migration(1, 2) {
         @Override
@@ -79,10 +78,9 @@ public abstract class AppDatabase extends RoomDatabase {
     };
 
     /**
-     * v2 to v3: requirement groups gain a {@code year} (honours majors are laid out year by
-     * year). Additive, then the requirement tables are emptied so the repository's top-up
-     * reloads them - now including the majors - on first use. Student progress, bookmarks
-     * and analytics are untouched.
+     * Upgrade from version 2 to 3: requirement groups get a "year" column, because honours
+     * majors are laid out year by year. The requirement tables are then emptied so the
+     * repository loads them again (now with the majors). Student data is kept.
      */
     public static final Migration MIGRATION_2_3 = new Migration(2, 3) {
         @Override
@@ -90,6 +88,22 @@ public abstract class AppDatabase extends RoomDatabase {
             db.execSQL("ALTER TABLE `requirement_groups` ADD COLUMN `year` INTEGER NOT NULL DEFAULT 0");
             db.execSQL("DELETE FROM `requirement_group_courses`");
             db.execSQL("DELETE FROM `requirement_groups`");
+        }
+    };
+
+    /**
+     * Upgrade from version 3 to 4: adds the quiz_attempts table, where every finished quiz
+     * is saved for the admin dashboard. Nothing else changes, so all student data is kept.
+     * Without this, the fallback below would delete the whole database on upgrade.
+     */
+    public static final Migration MIGRATION_3_4 = new Migration(3, 4) {
+        @Override
+        public void migrate(@NonNull SupportSQLiteDatabase db) {
+            db.execSQL("CREATE TABLE IF NOT EXISTS `quiz_attempts` ("
+                    + "`attemptId` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, "
+                    + "`takenAt` INTEGER NOT NULL, `responses` TEXT NOT NULL, "
+                    + "`tagScores` TEXT NOT NULL, `topProgramIds` TEXT NOT NULL, "
+                    + "`topScores` TEXT NOT NULL, `source` TEXT NOT NULL)");
         }
     };
 
@@ -102,9 +116,9 @@ public abstract class AppDatabase extends RoomDatabase {
                             AppDatabase.class,
                             DB_NAME
                     )
-                    .addMigrations(MIGRATION_1_2, MIGRATION_2_3)
-                    // Safety net for any future version without a written migration; the
-                    // seeder rebuilds the catalogue from assets either way.
+                    .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4)
+                    // If a future version has no upgrade step, start a fresh database.
+                    // The seeder loads the catalogue again from assets.
                     .fallbackToDestructiveMigration(true)
                     .build();
                 }

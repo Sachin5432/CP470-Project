@@ -29,9 +29,8 @@ public interface ProgramDao {
     Program getProgramByIdSync(String programId);
 
     /**
-     * Updates one program's credit total in place. Used by the requirements top-up on an
-     * upgraded install; an UPDATE (not a REPLACE insert) so the cascade from programs does
-     * not delete the student's bookmarks and the program's cross-refs.
+     * Changes one program's total credits. This uses UPDATE instead of replacing the row,
+     * because replacing a program would also delete its bookmarks and course links.
      */
     @Query("UPDATE programs SET totalCreditsRequired = :total WHERE programId = :programId")
     void updateTotalCredits(String programId, double total);
@@ -61,11 +60,11 @@ public interface ProgramDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     void insertPrograms(List<Program> programs);
 
-    /** Adds programs not already present. IGNORE, so existing rows (and their cascades) are kept. */
+    /** Adds programs that are not in the database yet. Existing programs are left alone. */
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     void insertProgramsIfAbsent(List<Program> programs);
 
-    /** Adds program-course links not already present. */
+    /** Adds program and course links that are not in the database yet. */
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     void insertCrossRefsIfAbsent(List<ProgramCourseCrossRef> crossRefs);
 

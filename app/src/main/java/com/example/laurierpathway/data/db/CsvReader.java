@@ -4,112 +4,126 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
-import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 
 /**
- * A small quote-aware CSV reader for the seed files in {@code assets/}.
+ * Reads the CSV files in assets/.
  *
- * <p>{@code String.split(",")} is not good enough here: program descriptions and the tag
- * column both contain commas inside double quotes, e.g.
- * <pre>MINOR_UX,UX Minor,MINOR,Dept,"Offered through X, built around UX.","DESIGN,TECH",3.0</pre>
- * so the parser has to track whether it is inside quotes. Doubled quotes ("") are an
- * escaped quote character, as in the usual CSV convention.
- *
- * <p>Pure Java - no Android imports - so it is unit-testable on the JVM.
+ * We cannot just use line.split(",") because some fields have commas inside quotes:
+ *   MINOR_UX,UX Minor,MINOR,Dept,"Offered through X, built around UX.","DESIGN,TECH",3.0
+ * So the reader keeps track of whether it is inside quotes.
+ * Two quotes in a row ("") inside a quoted field mean one quote character.
  */
 public final class CsvReader {
 
-    private CsvReader() {}
+    private CsvReader() {
+        // Only static methods, so no objects are needed.
+    }
 
-    /**
-     * Splits one CSV line into fields. Never returns null. Handles quoted fields,
-     * doubled quotes, and empty fields.
-     */
+    /** Splits one CSV line into its fields. Never returns null. */
     public static List<String> splitCsvLine(String line) {
         List<String> fields = new ArrayList<>();
-        if (line == null) return fields;
+        if (line == null) {
+            return fields;
+        }
 
-        StringBuilder current = new StringBuilder();
-        boolean inQuotes = false;
+        String current = "";
+        boolean insideQuotes = false;
 
-        for (int i = 0; i < line.length(); i++) {
+        int i = 0;
+        while (i < line.length()) {
             char c = line.charAt(i);
-            if (inQuotes) {
+
+            if (insideQuotes) {
                 if (c == '"') {
-                    if (i + 1 < line.length() && line.charAt(i + 1) == '"') {
-                        current.append('"');   // escaped quote
-                        i++;
+                    boolean nextIsQuote = i + 1 < line.length() && line.charAt(i + 1) == '"';
+                    if (nextIsQuote) {
+                        current = current + '"';   // "" means one quote character
+                        i++;                       // skip the second quote
                     } else {
-                        inQuotes = false;      // closing quote
+                        insideQuotes = false;      // the closing quote
                     }
                 } else {
-                    current.append(c);
+                    current = current + c;
                 }
             } else {
                 if (c == '"') {
-                    inQuotes = true;
+                    insideQuotes = true;           // the opening quote
                 } else if (c == ',') {
-                    fields.add(current.toString().trim());
-                    current.setLength(0);
+                    fields.add(current.trim());    // end of a field
+                    current = "";
                 } else {
-                    current.append(c);
+                    current = current + c;
                 }
             }
+            i++;
         }
-        fields.add(current.toString().trim());
+
+        fields.add(current.trim());   // the last field
         return fields;
     }
 
     /**
-     * Reads a whole CSV stream, skipping the header row and any blank lines.
-     * The stream is closed before returning.
+     * Reads a whole CSV file. The first line (the header) and blank lines are skipped.
+     * The file is closed at the end.
      *
-     * @return one list of fields per data row
+     * @return one list of fields for each row
      */
     public static List<List<String>> readRows(InputStream in) throws IOException {
         List<List<String>> rows = new ArrayList<>();
-        if (in == null) return rows;
+        if (in == null) {
+            return rows;
+        }
 
-        BufferedReader reader =
-                new BufferedReader(new InputStreamReader(in, Charset.forName("UTF-8")));
+        BufferedReader reader = new BufferedReader(new InputStreamReader(in, StandardCharsets.UTF_8));
         try {
-            String line = reader.readLine();   // discard the header
-            while ((line = reader.readLine()) != null) {
-                if (line.trim().isEmpty()) continue;
-                rows.add(splitCsvLine(line));
+            reader.readLine();   // skip the header line
+
+            String line = reader.readLine();
+            while (line != null) {
+                if (!line.trim().isEmpty()) {
+                    rows.add(splitCsvLine(line));
+                }
+                line = reader.readLine();
             }
         } finally {
-            try {
-                reader.close();
-            } catch (IOException ignored) {
-                // nothing useful to do on a failed close
-            }
+            reader.close();
         }
         return rows;
     }
 
-    /** Field at {@code index}, or "" when the row is short. Keeps callers free of guards. */
+    /** The field at a position in a row, or "" if the row is too short. */
     public static String field(List<String> row, int index) {
-        if (row == null || index < 0 || index >= row.size()) return "";
-        String v = row.get(index);
-        return v == null ? "" : v;
+        if (row == null || index < 0 || index >= row.size()) {
+            return "";
+        }
+        String value = row.get(index);
+        if (value == null) {
+            return "";
+        }
+        return value;
     }
 
-    /** Parses a double, falling back to {@code fallback} on anything unparseable. */
+    /** Turns text into a number, or returns fallback if it is not a number. */
     public static double toDouble(String value, double fallback) {
+        if (value == null) {
+            return fallback;
+        }
         try {
             return Double.parseDouble(value.trim());
-        } catch (NumberFormatException | NullPointerException e) {
+        } catch (NumberFormatException e) {
             return fallback;
         }
     }
 
-    /** Treats "1", "true" and "yes" (any case) as true. */
+    /** True for "1", "true" or "yes" (any case). */
     public static boolean toBoolean(String value) {
-        if (value == null) return false;
-        String v = value.trim();
-        return v.equals("1") || v.equalsIgnoreCase("true") || v.equalsIgnoreCase("yes");
+        if (value == null) {
+            return false;
+        }
+        String text = value.trim();
+        return text.equals("1") || text.equalsIgnoreCase("true") || text.equalsIgnoreCase("yes");
     }
 }

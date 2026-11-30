@@ -9,7 +9,6 @@ import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -26,7 +25,6 @@ import com.example.laurierpathway.ui.common.NavContract;
 import com.google.android.material.chip.ChipGroup;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashMap;
@@ -34,27 +32,23 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Degree Path Planner entry point, reachable from the bottom bar without taking the quiz:
- * pick a minor, option or concentration and open its checklist.
+ * The Planner tab: a searchable list of every program with the student's progress in each.
+ * Tapping a program opens its checklist (PlannerActivity).
  *
- * <p>Each program shows the student's progress in it, so the list doubles as an overview.
- * Progress reloads in {@code onResume}, so ticks made in a checklist show up on return.
- *
- * <p>Rotation: the search box and the type chip keep their state through the framework
- * (both have ids); the list is re-filtered from them once the data reloads.
+ * The progress is loaded again in onResume, so ticks made in a checklist show up
+ * when the student comes back to this list.
  */
 public class ProgramPickerActivity extends AppCompatActivity implements ProgramPickerAdapter.Listener {
 
     private static final String TAG = ProgramPickerActivity.class.getSimpleName();
-    private static final List<String> TYPE_ORDER =
-            Arrays.asList("MAJOR", "MINOR", "OPTION", "CONCENTRATION");
 
     private PathwaysRepository repository;
     private ProgramPickerAdapter adapter;
-    private EditText search;
-    private ChipGroup types;
-    private TextView count;
+    private EditText searchBox;
+    private ChipGroup typeChips;
+    private TextView countText;
 
+    /** Every program, sorted. Null until loaded. */
     private List<Program> programs;
 
     @Override
@@ -65,41 +59,51 @@ public class ProgramPickerActivity extends AppCompatActivity implements ProgramP
         BottomNavHelper.setup(this, BottomNavHelper.TAB_PLANNER);
 
         repository = PathwaysApp.getRepository(this);
-        search = findViewById(R.id.et_picker_search);
-        types = findViewById(R.id.cg_picker_types);
-        count = findViewById(R.id.tv_picker_count);
+        searchBox = findViewById(R.id.et_picker_search);
+        typeChips = findViewById(R.id.cg_picker_types);
+        countText = findViewById(R.id.tv_picker_count);
 
         RecyclerView list = findViewById(R.id.rv_programs);
         list.setLayoutManager(new LinearLayoutManager(this));
         adapter = new ProgramPickerAdapter(this);
         list.setAdapter(adapter);
 
-        search.addTextChangedListener(new TextWatcher() {
-            @Override public void beforeTextChanged(CharSequence s, int a, int b, int c) {}
-            @Override public void onTextChanged(CharSequence s, int a, int b, int c) {}
-            @Override public void afterTextChanged(Editable s) { applyFilter(); }
-        });
-        types.setOnCheckedStateChangeListener(new ChipGroup.OnCheckedStateChangeListener() {
+        // Filter the list every time the search text changes.
+        searchBox.addTextChangedListener(new TextWatcher() {
             @Override
-            public void onCheckedChanged(@NonNull ChipGroup group, @NonNull List<Integer> ids) {
+            public void beforeTextChanged(CharSequence text, int start, int count, int after) {
+            }
+
+            @Override
+            public void onTextChanged(CharSequence text, int start, int before, int count) {
+            }
+
+            @Override
+            public void afterTextChanged(Editable text) {
                 applyFilter();
             }
         });
+
+        // Filter the list every time a type chip is picked.
+        typeChips.setOnCheckedStateChangeListener((group, checkedIds) -> applyFilter());
     }
 
     @Override
     protected void onResume() {
         super.onResume();
         BottomNavHelper.setup(this, BottomNavHelper.TAB_PLANNER);
-        load();
+        loadPrograms();
     }
 
-    private void load() {
+    /** Step 1: load the programs. */
+    private void loadPrograms() {
         repository.getAllPrograms(new DataCallback<List<Program>>() {
             @Override
             public void onSuccess(List<Program> result) {
-                if (isFinishing() || isDestroyed()) return;
-                programs = sorted(result);
+                if (isFinishing() || isDestroyed()) {
+                    return;
+                }
+                programs = sortPrograms(result);
                 loadProgress();
             }
 
@@ -110,16 +114,21 @@ public class ProgramPickerActivity extends AppCompatActivity implements ProgramP
         });
     }
 
+    /** Step 2: load the student's progress in every program, then show the list. */
     private void loadProgress() {
         repository.getAllProgramProgress(new DataCallback<List<ProgramProgress>>() {
             @Override
             public void onSuccess(List<ProgramProgress> result) {
-                if (isFinishing() || isDestroyed()) return;
-                Map<String, ProgramProgress> byId = new HashMap<>();
-                if (result != null) {
-                    for (ProgramProgress p : result) byId.put(p.programId, p);
+                if (isFinishing() || isDestroyed()) {
+                    return;
                 }
-                adapter.setData(programs, byId);
+                Map<String, ProgramProgress> progressById = new HashMap<>();
+                if (result != null) {
+                    for (ProgramProgress progress : result) {
+                        progressById.put(progress.programId, progress);
+                    }
+                }
+                adapter.setData(programs, progressById);
                 applyFilter();
             }
 
@@ -131,40 +140,74 @@ public class ProgramPickerActivity extends AppCompatActivity implements ProgramP
     }
 
     private void showError(Exception e) {
-        if (isFinishing() || isDestroyed()) return;
+        if (isFinishing() || isDestroyed()) {
+            return;
+        }
         Log.e(TAG, "Failed to load programs", e);
         Toast.makeText(this, R.string.planner_error_load, Toast.LENGTH_LONG).show();
     }
 
-    /** Majors, then minors, options and concentrations; alphabetical within each. */
-    private static List<Program> sorted(List<Program> in) {
-        List<Program> out = in == null ? new ArrayList<Program>() : new ArrayList<>(in);
-        Collections.sort(out, new Comparator<Program>() {
+    /** Majors first, then minors, options and concentrations. A to Z inside each type. */
+    private static List<Program> sortPrograms(List<Program> unsorted) {
+        List<Program> sorted = new ArrayList<>();
+        if (unsorted != null) {
+            sorted.addAll(unsorted);
+        }
+
+        Collections.sort(sorted, new Comparator<Program>() {
             @Override
             public int compare(Program a, Program b) {
-                int ta = rank(a.type), tb = rank(b.type);
-                if (ta != tb) return ta - tb;
-                return String.valueOf(a.title).compareToIgnoreCase(String.valueOf(b.title));
+                int typeA = typeRank(a.type);
+                int typeB = typeRank(b.type);
+                if (typeA != typeB) {
+                    return typeA - typeB;
+                }
+                String titleA = String.valueOf(a.title);
+                String titleB = String.valueOf(b.title);
+                return titleA.compareToIgnoreCase(titleB);
             }
         });
-        return out;
+        return sorted;
     }
 
-    private static int rank(String type) {
-        int i = TYPE_ORDER.indexOf(type);
-        return i < 0 ? TYPE_ORDER.size() : i;
+    /** The order types are listed in. Unknown types go last. */
+    private static int typeRank(String type) {
+        if ("MAJOR".equals(type)) {
+            return 0;
+        }
+        if ("MINOR".equals(type)) {
+            return 1;
+        }
+        if ("OPTION".equals(type)) {
+            return 2;
+        }
+        if ("CONCENTRATION".equals(type)) {
+            return 3;
+        }
+        return 4;
     }
 
+    /** Shows only the programs that match the search text and the chosen type. */
     private void applyFilter() {
-        if (programs == null) return;
-        String type = null;
-        int checked = types.getCheckedChipId();
-        if (checked == R.id.chip_type_major) type = "MAJOR";
-        else if (checked == R.id.chip_type_minor) type = "MINOR";
-        else if (checked == R.id.chip_type_option) type = "OPTION";
-        else if (checked == R.id.chip_type_concentration) type = "CONCENTRATION";
-        int shown = adapter.filter(search.getText().toString(), type);
-        count.setText(getResources().getQuantityString(R.plurals.picker_count, shown, shown));
+        if (programs == null) {
+            return;
+        }
+
+        String type = null;   // null means every type
+        int checkedChip = typeChips.getCheckedChipId();
+        if (checkedChip == R.id.chip_type_major) {
+            type = "MAJOR";
+        } else if (checkedChip == R.id.chip_type_minor) {
+            type = "MINOR";
+        } else if (checkedChip == R.id.chip_type_option) {
+            type = "OPTION";
+        } else if (checkedChip == R.id.chip_type_concentration) {
+            type = "CONCENTRATION";
+        }
+
+        String searchText = searchBox.getText().toString();
+        int shownCount = adapter.filter(searchText, type);
+        countText.setText(getResources().getQuantityString(R.plurals.picker_count, shownCount, shownCount));
     }
 
     @Override

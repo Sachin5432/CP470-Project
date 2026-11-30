@@ -120,7 +120,7 @@ public class RequirementSeedingTest {
         return c.getValue();
     }
 
-    // ------------------------------------------------------------ full seed
+    // Full seed
 
     @Test
     public void seedAllParsesEveryColumnOfAGroup() {
@@ -183,7 +183,7 @@ public class RequirementSeedingTest {
         verify(programDao).insertPrograms(anyList());
     }
 
-    // ------------------------------------------------------------ upgrade top-up
+    // Upgrade top-up
 
     private void databaseHolds(String... programIds) {
         List<Program> rows = new java.util.ArrayList<>();
@@ -241,7 +241,7 @@ public class RequirementSeedingTest {
         verify(requirementDao, never()).clearGroups();
     }
 
-    // ------------------------------------------------------------ course requirements
+    // Course requirements
 
     @Test
     public void courseRequirementsAreReadByCodeAndBlankRowsDropped() throws IOException {
@@ -260,7 +260,7 @@ public class RequirementSeedingTest {
         assertTrue("a course with nothing listed is left out", !map.containsKey("EN101"));
     }
 
-    // ------------------------------------------------------------ invariant
+    // Group credits must add up to the program total
 
     @Test
     public void totalsCheckFlagsAProgramWhoseGroupsDoNotAddUp() {
@@ -277,7 +277,7 @@ public class RequirementSeedingTest {
         assertTrue(problems.get(0).contains("BAD"));
     }
 
-    // ------------------------------------------------------------ the real assets
+    // The real assets
 
     @Test
     public void realRequirementAssetsLoadAndAddUp() {

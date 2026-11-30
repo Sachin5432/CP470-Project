@@ -8,91 +8,101 @@ import com.example.laurierpathway.data.model.ProgramMatch;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
+import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
 /**
- * Scores the Program Discovery Quiz and ranks programs and courses (Issue #4).
+ * Scores the Program Discovery Quiz and ranks programs and courses.
  *
- * <p><b>How the matching works, in three steps.</b>
+ * How it works:
  *
- * <ol>
- *   <li><b>Score each tag 0-100.</b> Every one of the 25 items feeds one interest tag and is
- *       answered 0-4 (subject strength: struggled .. one of my best; activity: strongly
- *       dislike .. strongly like). A tag's score is the points it earned as a percentage of
- *       the points it could have earned:
- *       <pre>tag% = round(100 * sum(responses for the tag) / (scoredItems * 4))</pre>
- *       A subject marked "didn't take it" is left out of both sums, so not having taken
- *       Philosophy neither helps nor hurts ARTS. Tags have different item counts (ARTS has
- *       five, TECH three), which is why this step works in percentages.</li>
- *   <li><b>Score each program.</b> A program lists the tags it covers, e.g. "TECH,DATA".
- *       Its match is the average of those tag scores:
- *       <pre>match% = round(sum(tag% for the program's tags) / tagCount)</pre>
- *       Averaging is what makes a one-tag program comparable with a three-tag one.</li>
- *   <li><b>Sort.</b> Highest match first. Ties break on the student's score for the
- *       program's <i>first</i> tag, then alphabetically by programId - so the ordering is
- *       fully deterministic and the unit tests can rely on it.</li>
- * </ol>
+ * Step 1. Give each interest tag a score from 0 to 100.
+ *   Every question belongs to one tag and is answered from 0 to 4.
+ *   tag score = points earned / points possible * 100
+ *   A subject marked "didn't take it" is skipped, so it does not count against the student.
  *
- * <p>Courses are scored with the identical formula, using tags looked up from the course's
- * subject prefix by {@link CourseTagMap}.
+ * Step 2. Give each program a match score.
+ *   A program has one or more tags, for example "TECH,DATA".
+ *   match score = the average of the student's scores for those tags
  *
- * <p><b>Known limitation</b> (documented rather than worked around): programs that list the
- * same set of tags score identically and are separated only by the alphabetical tie-break.
- * The quiz identifies the <i>field</i> a student fits, not the single best program inside
- * that field.
+ * Step 3. Sort the programs from best match to worst.
+ *   If two programs have the same score, the one whose first tag the student
+ *   scored higher on comes first. If they are still tied, sort by program id.
  *
- * <p>All rounding is integer half-up, so results are exact and platform-independent.
- *
- * <p>Pure Java - no Android imports - so this whole class runs under plain JUnit.
+ * Courses are scored the same way. A course gets its tags from its subject code
+ * (see CourseTagMap), for example every CP course is TECH and DATA.
  */
 public final class QuizScorer {
 
-    public static final int ITEM_COUNT = QuizQuestionBank.TOTAL_ITEMS;   // 25
+    /** How many answers a finished quiz has (one per question). */
+    public static final int ITEM_COUNT = QuizQuestionBank.TOTAL_ITEMS;
 
-    private QuizScorer() {}
-
-    /** round(100 * num / den), half-up, for non-negative ints. den must be positive. */
-    private static int percent(int num, int den) {
-        return (200 * num + den) / (2 * den);
+    private QuizScorer() {
+        // Only static methods, so no objects are needed.
     }
 
-    // ---------------------------------------------------------------- step 1
+    // Step 1
 
     /**
-     * Step 1: score each tag 0..100 from the student's responses.
+     * Step 1: works out the student's score (0 to 100) for every tag.
      *
-     * @param responses length-25 array indexed by {@code Item.id}. Each value is 0..4, or
-     *                  {@link QuizQuestionBank#NOT_TAKEN} on a subject item
-     * @return tag to score (0..100), iteration order matching {@link QuizQuestionBank#TAG_ORDER}
-     * @throws IllegalArgumentException if responses is null, the wrong length, or holds a
-     *         value the item does not accept (including UNANSWERED)
+     * @param responses one answer per question, indexed by question id.
+     *                  Each answer is 0 to 4, or NOT_TAKEN for a skipped subject.
+     * @return a map from tag name to score, in the same order as TAG_ORDER
      */
     public static Map<String, Integer> toInterest(int[] responses) {
-        validate(responses);
-        Map<String, Integer> points = new LinkedHashMap<>();
-        Map<String, Integer> possible = new LinkedHashMap<>();
+        checkResponses(responses);
+
+        // Start every tag at zero.
+        Map<String, Integer> pointsEarned = new HashMap<>();
+        Map<String, Integer> pointsPossible = new HashMap<>();
         for (String tag : QuizQuestionBank.TAG_ORDER) {
-            points.put(tag, 0);
-            possible.put(tag, 0);
+            pointsEarned.put(tag, 0);
+            pointsPossible.put(tag, 0);
         }
+
+        // Add up the points for each tag.
         for (QuizQuestionBank.Item item : QuizQuestionBank.allItems()) {
-            int r = responses[item.id];
-            if (r == QuizQuestionBank.NOT_TAKEN) continue;     // not scored at all
-            points.put(item.tag, points.get(item.tag) + r);
-            possible.put(item.tag, possible.get(item.tag) + QuizQuestionBank.MAX_RESPONSE);
+            int answer = responses[item.id];
+
+            if (answer == QuizQuestionBank.NOT_TAKEN) {
+                continue; // a subject the student never took is not counted at all
+            }
+
+            int earned = pointsEarned.get(item.tag) + answer;
+            int possible = pointsPossible.get(item.tag) + QuizQuestionBank.MAX_RESPONSE;
+            pointsEarned.put(item.tag, earned);
+            pointsPossible.put(item.tag, possible);
         }
-        Map<String, Integer> interest = new LinkedHashMap<>();
+
+        // Turn the points into a percentage for each tag.
+        Map<String, Integer> scores = new LinkedHashMap<>();
         for (String tag : QuizQuestionBank.TAG_ORDER) {
-            int max = possible.get(tag);
-            interest.put(tag, max == 0 ? 0 : percent(points.get(tag), max));
+            int earned = pointsEarned.get(tag);
+            int possible = pointsPossible.get(tag);
+
+            int score;
+            if (possible == 0) {
+                score = 0;
+            } else {
+                score = percent(earned, possible);
+            }
+            scores.put(tag, score);
         }
-        return interest;
+        return scores;
     }
 
-    private static void validate(int[] responses) {
+    /** Returns part / whole as a whole-number percentage, rounding .5 up. */
+    private static int percent(int part, int whole) {
+        double exact = 100.0 * part / whole;
+        return (int) Math.round(exact);
+    }
+
+    /** Throws an exception if the answers are missing, the wrong length, or out of range. */
+    private static void checkResponses(int[] responses) {
         if (responses == null) {
             throw new IllegalArgumentException("responses must not be null");
         }
@@ -101,211 +111,275 @@ public final class QuizScorer {
                     "responses must have length " + ITEM_COUNT + " but was " + responses.length);
         }
         for (QuizQuestionBank.Item item : QuizQuestionBank.allItems()) {
-            int r = responses[item.id];
-            if (!item.accepts(r)) {
-                throw new IllegalArgumentException("response for item " + item.id + " ("
-                        + item.kind + ") was " + r);
+            int answer = responses[item.id];
+            if (!item.accepts(answer)) {
+                throw new IllegalArgumentException(
+                        "response for item " + item.id + " (" + item.kind + ") was " + answer);
             }
         }
     }
 
-    // ---------------------------------------------------------------- step 2
+    // Step 2
 
     /**
-     * Splits a tag string into clean tag names. Accepts commas or semicolons as separators,
-     * trims whitespace, upper-cases, drops blanks and anything not a known tag.
+     * Splits a tag string such as "TECH,DATA" into a list of tag names.
+     * Commas or semicolons can separate the tags. Spaces, blanks, duplicates
+     * and unknown tags are ignored, and everything is made upper case.
      */
     public static List<String> parseTags(String tagString) {
-        List<String> out = new ArrayList<>();
-        if (tagString == null) return out;
-        for (String raw : tagString.split("[,;]")) {
-            String tag = raw.trim().toUpperCase();
-            if (tag.isEmpty()) continue;
-            if (QuizQuestionBank.tagIndex(tag) < 0) continue;   // unknown tag: ignore
-            if (!out.contains(tag)) out.add(tag);               // ignore duplicates
+        List<String> tags = new ArrayList<>();
+        if (tagString == null) {
+            return tags;
         }
-        return out;
+
+        String[] parts = tagString.split("[,;]");
+        for (String part : parts) {
+            String tag = part.trim().toUpperCase();
+
+            boolean isBlank = tag.isEmpty();
+            boolean isKnownTag = QuizQuestionBank.tagIndex(tag) >= 0;
+            boolean alreadyAdded = tags.contains(tag);
+
+            if (!isBlank && isKnownTag && !alreadyAdded) {
+                tags.add(tag);
+            }
+        }
+        return tags;
     }
 
     /**
-     * Step 2 for one tag string, given an already-computed interest map.
-     * Returns 0..100; returns 0 when the tag string is empty or holds no recognised tag.
+     * Step 2: the match score (0 to 100) for a program or course with these tags.
+     * It is the average of the student's tag scores, rounding .5 up.
+     * Returns 0 if there are no usable tags.
      */
-    public static int matchPercent(Map<String, Integer> interest, String tagString) {
-        if (interest == null) return 0;
+    public static int matchPercent(Map<String, Integer> tagScores, String tagString) {
+        if (tagScores == null) {
+            return 0;
+        }
+
         List<String> tags = parseTags(tagString);
-        if (tags.isEmpty()) return 0;
-        int sum = 0;
+        if (tags.isEmpty()) {
+            return 0;
+        }
+
+        int total = 0;
         for (String tag : tags) {
-            Integer v = interest.get(tag);
-            if (v != null) sum += v;
+            Integer score = tagScores.get(tag);
+            if (score != null) {
+                total = total + score;
+            }
         }
-        return (2 * sum + tags.size()) / (2 * tags.size());   // round(sum / n), half-up
+
+        double average = (double) total / tags.size();
+        return (int) Math.round(average);
     }
 
-    /** Step 2 straight from raw responses. */
+    /** Step 2 starting from the raw quiz answers. */
     public static int matchPercent(int[] responses, String tagString) {
-        return matchPercent(toInterest(responses), tagString);
+        Map<String, Integer> tagScores = toInterest(responses);
+        return matchPercent(tagScores, tagString);
     }
 
-    // ---------------------------------------------------------------- step 3
+    // Step 3
 
-    /** Interest in a tag string's first recognised tag. Used only for tie-breaking. */
-    private static int primaryInterest(Map<String, Integer> interest, String tagString) {
+    /** The student's score for the first tag in the string, or -1 if there is none. */
+    private static int firstTagScore(Map<String, Integer> tagScores, String tagString) {
         List<String> tags = parseTags(tagString);
-        if (tags.isEmpty()) return -1;
-        Integer v = interest.get(tags.get(0));
-        return v == null ? -1 : v;
-    }
-
-    /**
-     * Every program, best match first. Never returns null. Programs with an empty or
-     * unrecognised tag string score 0 and sort last.
-     */
-    public static List<ProgramMatch> rankPrograms(int[] responses, List<Program> programs) {
-        final Map<String, Integer> interest = toInterest(responses);
-        List<ProgramMatch> out = new ArrayList<>();
-        if (programs == null) return out;
-
-        // Keep the data needed for the tie-break alongside each result.
-        final Map<String, Integer> primary = new LinkedHashMap<>();
-        for (Program p : programs) {
-            if (p == null || p.programId == null) continue;
-            out.add(new ProgramMatch(p.programId, matchPercent(interest, p.tags)));
-            primary.put(p.programId, primaryInterest(interest, p.tags));
+        if (tags.isEmpty()) {
+            return -1;
         }
 
-        Collections.sort(out, new Comparator<ProgramMatch>() {
+        Integer score = tagScores.get(tags.get(0));
+        if (score == null) {
+            return -1;
+        }
+        return score;
+    }
+
+    /** Step 3: every program, best match first. Never returns null. */
+    public static List<ProgramMatch> rankPrograms(int[] responses, List<Program> programs) {
+        Map<String, Integer> tagScores = toInterest(responses);
+        List<ProgramMatch> results = new ArrayList<>();
+        if (programs == null) {
+            return results;
+        }
+
+        // Remember each program's first-tag score, used to break ties.
+        final Map<String, Integer> firstTagScores = new HashMap<>();
+
+        for (Program program : programs) {
+            if (program == null || program.programId == null) {
+                continue;
+            }
+            int score = matchPercent(tagScores, program.tags);
+            results.add(new ProgramMatch(program.programId, score));
+            firstTagScores.put(program.programId, firstTagScore(tagScores, program.tags));
+        }
+
+        Collections.sort(results, new Comparator<ProgramMatch>() {
             @Override
             public int compare(ProgramMatch a, ProgramMatch b) {
+                // 1. Higher match score first.
                 if (a.matchPercent != b.matchPercent) {
-                    return Integer.compare(b.matchPercent, a.matchPercent);  // match desc
+                    return Integer.compare(b.matchPercent, a.matchPercent);
                 }
-                int pa = primary.get(a.programId), pb = primary.get(b.programId);
-                if (pa != pb) {
-                    return Integer.compare(pb, pa);                          // primary desc
+                // 2. Higher score on the program's first tag first.
+                int firstA = firstTagScores.get(a.programId);
+                int firstB = firstTagScores.get(b.programId);
+                if (firstA != firstB) {
+                    return Integer.compare(firstB, firstA);
                 }
-                return a.programId.compareTo(b.programId);                   // id asc
+                // 3. Alphabetical by program id.
+                return a.programId.compareTo(b.programId);
             }
         });
-        return out;
+        return results;
     }
 
-    /** {@link #rankPrograms} truncated to topN. topN &lt;= 0 gives an empty list. */
-    public static List<ProgramMatch> topPrograms(int[] responses, List<Program> programs, int topN) {
-        List<ProgramMatch> all = rankPrograms(responses, programs);
-        if (topN <= 0) return new ArrayList<>();
-        if (topN >= all.size()) return all;
-        return new ArrayList<>(all.subList(0, topN));
+    /** The best count programs. Returns an empty list if count is 0 or less. */
+    public static List<ProgramMatch> topPrograms(int[] responses, List<Program> programs, int count) {
+        List<ProgramMatch> ranked = rankPrograms(responses, programs);
+        return firstFew(ranked, count);
     }
 
-    // ---------------------------------------------------------------- courses
+    // Courses
 
-    /**
-     * Every course, best match first. Course tags come from the subject prefix via
-     * {@link CourseTagMap}, so courses need no tag column of their own.
-     */
+    /** Every course, best match first. A course's tags come from its subject code. */
     public static List<CourseMatch> rankCourses(int[] responses, List<Course> courses) {
-        final Map<String, Integer> interest = toInterest(responses);
-        List<CourseMatch> out = new ArrayList<>();
-        if (courses == null) return out;
-
-        for (Course c : courses) {
-            if (c == null || c.courseCode == null) continue;
-            String tags = CourseTagMap.tagsForCourse(c.courseCode);
-            out.add(new CourseMatch(c.courseCode, c.title, matchPercent(interest, tags)));
+        Map<String, Integer> tagScores = toInterest(responses);
+        List<CourseMatch> results = new ArrayList<>();
+        if (courses == null) {
+            return results;
         }
 
-        Collections.sort(out, new Comparator<CourseMatch>() {
+        for (Course course : courses) {
+            if (course == null || course.courseCode == null) {
+                continue;
+            }
+            String tags = CourseTagMap.tagsForCourse(course.courseCode);
+            int score = matchPercent(tagScores, tags);
+            results.add(new CourseMatch(course.courseCode, course.title, score));
+        }
+
+        Collections.sort(results, new Comparator<CourseMatch>() {
             @Override
             public int compare(CourseMatch a, CourseMatch b) {
+                // Higher score first, then alphabetical by course code.
                 if (a.matchPercent != b.matchPercent) {
                     return Integer.compare(b.matchPercent, a.matchPercent);
                 }
                 return a.courseCode.compareTo(b.courseCode);
             }
         });
-        return out;
+        return results;
     }
 
-    /** {@link #rankCourses} truncated to topN. */
-    public static List<CourseMatch> topCourses(int[] responses, List<Course> courses, int topN) {
-        List<CourseMatch> all = rankCourses(responses, courses);
-        if (topN <= 0) return new ArrayList<>();
-        if (topN >= all.size()) return all;
-        return new ArrayList<>(all.subList(0, topN));
+    /** The best count courses. */
+    public static List<CourseMatch> topCourses(int[] responses, List<Course> courses, int count) {
+        List<CourseMatch> ranked = rankCourses(responses, courses);
+        return firstFew(ranked, count);
     }
 
     /**
-     * Courses inside one program that the student has not finished yet, best match first.
-     * Used for the "take these next" strip on the program detail screen.
+     * Courses in a program that the student has not finished yet, best match first.
+     * Used for the "courses you might like" list on the results screen.
      *
-     * @param completed course codes already ticked off; null is treated as empty
-     * @param limit     maximum results; &lt;= 0 gives an empty list
+     * @param completed course codes already finished (null means none)
+     * @param limit     the most courses to return
      */
     public static List<CourseMatch> suggestNextCourses(int[] responses,
                                                        List<Course> programCourses,
                                                        Set<String> completed,
                                                        int limit) {
-        if (limit <= 0) return new ArrayList<>();
-        List<Course> remaining = new ArrayList<>();
+        if (limit <= 0) {
+            return new ArrayList<>();
+        }
+
+        List<Course> notDoneYet = new ArrayList<>();
         if (programCourses != null) {
-            for (Course c : programCourses) {
-                if (c == null || c.courseCode == null) continue;
-                if (completed != null && completed.contains(c.courseCode)) continue;
-                remaining.add(c);
+            for (Course course : programCourses) {
+                if (course == null || course.courseCode == null) {
+                    continue;
+                }
+                if (completed != null && completed.contains(course.courseCode)) {
+                    continue;
+                }
+                notDoneYet.add(course);
             }
         }
-        return topCourses(responses, remaining, limit);
+        return topCourses(responses, notDoneYet, limit);
     }
 
-    // ---------------------------------------------------------------- reporting
+    /** Returns the first count items of a list (or all of them if the list is shorter). */
+    private static <T> List<T> firstFew(List<T> list, int count) {
+        List<T> result = new ArrayList<>();
+        for (int i = 0; i < list.size() && i < count; i++) {
+            result.add(list.get(i));
+        }
+        return result;
+    }
+
+    // Results screen
 
     /**
-     * The student's tags ordered strongest first, for the "your strongest interests" strip
-     * on the results screen. Ties break on {@link QuizQuestionBank#TAG_ORDER} position so
-     * the output is deterministic.
+     * The student's tags from strongest to weakest, for the "your strongest interests" line.
+     * Ties keep the order of TAG_ORDER.
      */
     public static List<String> strongestTags(int[] responses, int limit) {
-        final Map<String, Integer> interest = toInterest(responses);
-        List<String> tags = new ArrayList<>(interest.keySet());
+        final Map<String, Integer> tagScores = toInterest(responses);
+
+        List<String> tags = new ArrayList<>(tagScores.keySet());
         Collections.sort(tags, new Comparator<String>() {
             @Override
             public int compare(String a, String b) {
-                int cmp = Integer.compare(interest.get(b), interest.get(a));
-                if (cmp != 0) return cmp;
+                int scoreA = tagScores.get(a);
+                int scoreB = tagScores.get(b);
+                if (scoreA != scoreB) {
+                    return Integer.compare(scoreB, scoreA);
+                }
                 return Integer.compare(QuizQuestionBank.tagIndex(a), QuizQuestionBank.tagIndex(b));
             }
         });
-        if (limit <= 0) return new ArrayList<>();
-        if (limit >= tags.size()) return tags;
-        return new ArrayList<>(tags.subList(0, limit));
+        return firstFew(tags, limit);
     }
 
-    /** Convenience for the UI: a tag's 0..100 score from an interest map. */
-    public static int tagPercent(Map<String, Integer> interest, String tag) {
-        if (interest == null) return 0;
-        Integer v = interest.get(tag);
-        return v == null ? 0 : v;
+    /** A single tag's score from a score map, or 0 if it is missing. */
+    public static int tagPercent(Map<String, Integer> tagScores, String tag) {
+        if (tagScores == null) {
+            return 0;
+        }
+        Integer score = tagScores.get(tag);
+        if (score == null) {
+            return 0;
+        }
+        return score;
     }
 
     /**
-     * The subjects the student rated Strong (3) or better, strongest first, ties in quiz
-     * order. Shown on the results screen so the student sees their own record reflected.
+     * The subjects the student rated Strong (3) or One of my best (4).
+     * The 4s come first, then the 3s, each in quiz order.
      */
     public static List<String> strongSubjects(int[] responses, int limit) {
-        validate(responses);
-        List<String> out = new ArrayList<>();
-        if (limit <= 0) return out;
-        for (int level = QuizQuestionBank.MAX_RESPONSE; level >= 3; level--) {
-            for (QuizQuestionBank.Item item
-                    : QuizQuestionBank.itemsOfKind(QuizQuestionBank.Kind.SUBJECT)) {
-                if (responses[item.id] == level) {
-                    out.add(item.text);
-                    if (out.size() == limit) return out;
+        checkResponses(responses);
+        List<String> subjects = new ArrayList<>();
+        if (limit <= 0) {
+            return subjects;
+        }
+
+        List<QuizQuestionBank.Item> subjectItems =
+                QuizQuestionBank.itemsOfKind(QuizQuestionBank.Kind.SUBJECT);
+
+        // First every subject rated 4, then every subject rated 3.
+        for (int rating = 4; rating >= 3; rating--) {
+            for (QuizQuestionBank.Item item : subjectItems) {
+                if (responses[item.id] == rating) {
+                    subjects.add(item.text);
+                    if (subjects.size() == limit) {
+                        return subjects;
+                    }
                 }
             }
         }
-        return out;
+        return subjects;
     }
 }

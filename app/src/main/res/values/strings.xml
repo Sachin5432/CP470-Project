@@ -23,6 +23,16 @@
     <string name="admin_reset_demo">Reset Demo Data</string>
     <string name="admin_reset_success">Demo data reset to baseline Laurier state.</string>
     <string name="admin_unauthorized">Unauthorized: Admin access required.</string>
+    <string name="admin_quiz_heading">QUIZ INSIGHTS</string>
+    <string name="admin_quiz_loading">Loading quiz results…</string>
+    <string name="admin_quiz_empty">No quizzes taken yet. Results appear here once a student finishes the quiz.</string>
+    <string name="admin_quiz_total">Quizzes taken: %1$d (%2$d used Demo fill)</string>
+    <string name="admin_quiz_last">Last quiz: %1$s</string>
+    <string name="admin_quiz_top_interest">Most common top interest: %1$s (%2$d of %3$d)</string>
+    <string name="admin_quiz_top_program">Most often matched #1: %1$s (%2$d of %3$d)</string>
+    <string name="admin_quiz_averages_heading">Average interest score across all quizzes</string>
+    <string name="admin_quiz_error">Could not load quiz results.</string>
+    <string name="admin_percent">%1$d%%</string>
     <string name="admin_logout">Switch Role</string>
     <!-- Program Discovery Quiz (Issue #4 / #5) -->
     <string name="quiz_title">Program Discovery Quiz</string>
@@ -39,6 +49,10 @@
     <string name="quiz_finish">See my matches</string>
     <string name="quiz_answer_all">Answer every item on this page to continue.</string>
     <string name="quiz_error_no_programs">No programs found, so the quiz cannot be scored. Try resetting the demo data.</string>
+    <string name="quiz_demo_fill">Demo fill</string>
+    <string name="quiz_demo_fill_description">Fill the quiz automatically from an interest preset, for demos and testing</string>
+    <string name="quiz_demo_title">Fill the quiz as a student interested in…</string>
+    <string name="quiz_demo_filled">Filled as \"%1$s\". Tap See my matches, or go Back to review the answers.</string>
     <string name="quiz_error_scoring">Could not score the quiz. Please try again.</string>
 
     <string name="quiz_results_title">Your Matches</string>
@@ -114,7 +128,7 @@
 
     <!-- Degree Path Planner: program picker -->
     <string name="picker_title">Degree Path Planner</string>
-    <string name="picker_subtitle">Choose an honours major, minor, option or concentration to see its credit requirements and courses by year.</string>
+    <string name="picker_subtitle">Choose an honours major, minor or option to see its credit requirements and courses by year.</string>
     <string name="picker_search_hint">Search programs or departments</string>
     <string name="picker_type_all">All</string>
     <string name="picker_type_major">Majors</string>

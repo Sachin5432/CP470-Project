@@ -3,48 +3,46 @@ package com.example.laurierpathway.data.model;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Result of evaluating every RequirementGroup of one program. */
+/** How far a student is through one program. Made by ProgressCalculator. */
 public class ProgramProgress {
 
     public String programId;
     public String programTitle;
 
-    /** The program's official total, from Program.totalCreditsRequired. */
+    /** The credits the program needs in total. */
     public double creditsRequired;
-    /** Sum of every group's creditsEarned. Never exceeds creditsRequired. */
+    /** The credits earned so far. Never more than creditsRequired. */
     public double creditsEarned;
 
-    /** Number of groups fully satisfied. */
+    /** How many groups are finished. */
     public int groupsComplete;
-    /** Total number of groups. */
+    /** How many groups the program has. */
     public int groupsTotal;
 
-    /** Per-requirement rows, in sortOrder - this is the checklist the UI renders. */
+    /** One entry per requirement group, in display order. This is the checklist. */
     public List<GroupProgress> groups = new ArrayList<>();
 
-    /**
-     * Completed courses that counted toward nothing in this program.
-     * Shown as "not counted toward this program" so the number always adds up
-     * from the student's point of view.
-     */
+    /** Completed courses that did not count toward this program. */
     public List<String> unusedCompleted = new ArrayList<>();
 
-    /**
-     * False when this program's requirements are placeholders rather than
-     * scraped from the calendar. The UI shows a caution strip when false.
-     */
+    /** False if the program has no requirements from the calendar yet. */
     public boolean requirementsVerified;
 
     public ProgramProgress() {}
 
     public double creditsRemaining() {
-        double r = creditsRequired - creditsEarned;
-        return r > 0 ? r : 0.0;
+        double remaining = creditsRequired - creditsEarned;
+        if (remaining < 0) {
+            return 0.0;
+        }
+        return remaining;
     }
 
-    /** 0..100, rounded. Drives the progress bar. */
+    /** Progress from 0 to 100, for the progress bar. */
     public int percent() {
-        if (creditsRequired <= 0) return 0;
+        if (creditsRequired <= 0) {
+            return 0;
+        }
         return (int) Math.round(100.0 * creditsEarned / creditsRequired);
     }
 

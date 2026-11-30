@@ -40,12 +40,11 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * Tests for the CSV-backed seeder.
+ * Tests for DatabaseSeeder.
  *
- * <p>Most tests run against a small in-memory catalogue so they stay fast and independent of
- * the asset files. One test reads the real {@code app/src/main/assets/} CSVs off disk and
- * checks the whole catalogue is consistent - that one is the guard against a bad scrape or a
- * hand-edit that breaks referential integrity.
+ * Most tests use a small sample catalogue so they run fast. One test reads the real
+ * CSV files in app/src/main/assets/ and checks that they all fit together, which catches
+ * a mistake in the data files.
  */
 public class DatabaseSeederTest {
 
@@ -71,11 +70,9 @@ public class DatabaseSeederTest {
     }
 
     /**
-     * A CatalogSource reading the project's real asset files off disk.
-     *
-     * <p>Gradle runs unit tests with the module directory as the working directory, so
-     * {@code src/main/assets/} is the normal path; the repo-root fallback covers running the
-     * tests from elsewhere.
+     * A CatalogSource that reads the real CSV files from the project folder.
+     * Gradle runs the tests from the app folder, so src/main/assets/ is the usual path.
+     * The second path is used if the tests are run from the project's top folder.
      */
     private static class AssetSource implements DatabaseSeeder.CatalogSource {
         @Override
@@ -135,7 +132,7 @@ public class DatabaseSeederTest {
         DatabaseSeeder.setCatalogSource(null);
     }
 
-    // ------------------------------------------------------------ wiring
+    // Wiring
 
     @Test
     public void seedingWithoutAnInstalledSourceFailsLoudly() {
@@ -159,7 +156,7 @@ public class DatabaseSeederTest {
         return org.mockito.ArgumentMatchers.anyList();
     }
 
-    // ------------------------------------------------------------ parsing
+    // Parsing
 
     @Test
     public void programsAreParsedIncludingQuotedDescriptionsAndTags() {
@@ -266,7 +263,7 @@ public class DatabaseSeederTest {
         verify(courseDao).clearAllCourses();
     }
 
-    // ------------------------------------------------------------ failure handling
+    // Failure handling
 
     @Test
     public void anUnreadableCatalogueLeavesTheDatabaseAlone() {
@@ -306,10 +303,10 @@ public class DatabaseSeederTest {
         DatabaseSeeder.seed(programDao, courseDao, analyticsDao, null);
     }
 
-    // ------------------------------------------------------------ the real assets
+    // The real assets
 
     /**
-     * Reads the actual CSVs in {@code app/src/main/assets/} and checks the catalogue holds
+     * Reads the actual CSVs in app/src/main/assets/ and checks the catalogue holds
      * together: every cross-ref and career outcome points at a real program and a real
      * course, every program's tags are tags the quiz knows, and every course's subject
      * prefix is one CourseTagMap can score.

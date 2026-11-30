@@ -9,7 +9,6 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.CheckBox;
-import android.widget.CompoundButton;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
@@ -30,199 +29,294 @@ import com.example.laurierpathway.data.model.RequirementGroup;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
 /**
- * RecyclerView adapter for the Degree Path Planner.
+ * Shows the Degree Path Planner checklist in a RecyclerView.
  *
- * <p>Items are requirement rows, section headers, a calendar-notes footer and a "not counted
- * toward this program" footer. A row's own checkbox is read-only - a requirement is satisfied
- * by courses, not ticked. Tapping a row expands it into one checkbox per course; under each
- * course the calendar's prerequisites, co-requisites and exclusions are shown.
+ * The list can hold four kinds of item:
+ *   a requirement row (one requirement group),
+ *   a heading (for example "Year 2"),
+ *   the calendar notes for the program,
+ *   a footer listing completed courses that do not count toward this program.
  *
- * <p><b>Majors.</b> An honours major is laid out year by year, so the all-years view is
- * split under Year 1..4 headings. Choosing a year shows that year's major requirements first,
- * then its electives (related courses in the major's subjects that the major does not
- * require), then any-year requirements that a course of that year can help with.
+ * Tapping a requirement row opens it to show one checkbox per course.
+ * Ticking a checkbox tells the PlannerActivity, which saves it and refreshes the list.
  *
- * <p><b>Within any course list</b> the courses the program names (its required courses) come
- * before the rest, after the ones already counting here.
+ * Honours majors are laid out by year. With "All years" chosen, the rows are grouped
+ * under Year 1 to Year 4 headings. With one year chosen, the list shows that year's
+ * requirements, then its electives, then any year requirements that a course from
+ * that year could help with.
  */
 public class RequirementAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
 
-    /** Receives taps on the per-course checkboxes and on row headers. */
+    /** The PlannerActivity implements this to hear about taps. */
     public interface Listener {
         void onCourseToggled(String courseCode, boolean completed);
         void onRowToggled(String groupId);
     }
 
+    // The four kinds of item in the list.
     private static final int TYPE_ROW = 0;
     private static final int TYPE_FOOTER = 1;
     private static final int TYPE_HEADER = 2;
     private static final int TYPE_NOTES = 3;
 
-    /** A section heading in the list. */
-    private static final class Header {
+    /** A heading in the list. */
+    private static class Heading {
         final String text;
-        Header(String text) { this.text = text; }
+
+        Heading(String text) {
+            this.text = text;
+        }
     }
 
-    /** The calendar-notes footer. */
-    private static final class Notes {
+    /** The calendar notes shown near the bottom of the list. */
+    private static class NotesItem {
         final List<ProgramNote> notes;
-        Notes(List<ProgramNote> notes) { this.notes = notes; }
+
+        NotesItem(List<ProgramNote> notes) {
+            this.notes = notes;
+        }
     }
 
-    private static final Object UNUSED_FOOTER = new Object();
+    /** Marks the place of the "not counted toward this program" footer. */
+    private static final Object FOOTER = new Object();
 
+    private final Context context;
     private final Listener listener;
 
     private PlannerData data;
     private ProgramProgress progress;
     private String expandedGroupId;
-    /** 0 = all years, otherwise 1..4. */
-    private int year;
-    /** Everything shown, in order: GroupProgress rows, Headers, Notes, UNUSED_FOOTER. */
-    private final List<Object> items = new ArrayList<>();
-    private int rowCount;
-    /** courseCode to the label of the group it was allocated to. */
-    private final Map<String, String> allocatedTo = new HashMap<>();
-    private Set<String> named;
 
-    public RequirementAdapter(Listener listener) {
+    /** 0 means "All years", otherwise the chosen year (1 to 4). */
+    private int year;
+
+    /** Everything shown in the list, in order. Each entry is a GroupProgress, Heading, NotesItem or FOOTER. */
+    private final List<Object> items = new ArrayList<>();
+
+    /** How many requirement rows are showing. */
+    private int rowCount;
+
+    /** For each completed course, the label of the group it counted toward. */
+    private final Map<String, String> countedToward = new HashMap<>();
+
+    /** Every course the program names in one of its groups. */
+    private Set<String> namedCourses = new HashSet<>();
+
+    public RequirementAdapter(Context context, Listener listener) {
+        this.context = context;
         this.listener = listener;
     }
 
-    /** Replaces the displayed state. Every row is rebound: one tick can move courses between groups. */
+    /** Shows new data. Every row is redrawn because one tick can move courses between groups. */
     public void submit(PlannerData data, ProgramProgress progress, String expandedGroupId, int year) {
         this.data = data;
         this.progress = progress;
         this.expandedGroupId = expandedGroupId;
         this.year = year;
-        this.named = data == null ? new java.util.HashSet<String>() : data.namedCourses();
-        allocatedTo.clear();
+
+        namedCourses = new HashSet<>();
+        if (data != null) {
+            namedCourses = data.namedCourses();
+        }
+
+        countedToward.clear();
         items.clear();
         rowCount = 0;
+
         if (progress != null) {
-            for (GroupProgress gp : progress.groups) {
-                for (String code : gp.satisfiedBy) allocatedTo.put(code, gp.label);
+            for (GroupProgress group : progress.groups) {
+                for (String code : group.satisfiedBy) {
+                    countedToward.put(code, group.label);
+                }
             }
             buildItems();
         }
         notifyDataSetChanged();
     }
 
-    private void buildItems() {
-        // Header text is formatted in onBind; only the structure is built here.
-        boolean years = data.hasYears();
-        if (year == 0) {
-            int lastYear = -1;
-            for (GroupProgress gp : progress.groups) {
-                RequirementGroup g = data.group(gp.groupId);
-                if (years && g.year != lastYear) {
-                    items.add(new Header(g.year == 0 ? "" : String.valueOf(g.year)));
-                    lastYear = g.year;
-                }
-                addRow(gp);
-            }
-        } else if (years) {
-            // This year's major requirements first (electives last within them) ...
-            List<GroupProgress> required = new ArrayList<>(), electives = new ArrayList<>(),
-                    anyYear = new ArrayList<>();
-            boolean yearHasElective = false;
-            for (GroupProgress gp : progress.groups) {
-                RequirementGroup g = data.group(gp.groupId);
-                if (g.year == year) {
-                    if (ProgressCalculator.isElective(g)) {
-                        electives.add(gp);
-                        yearHasElective = true;
-                    } else {
-                        required.add(gp);
-                    }
-                }
-            }
-            // ... then any-year rules a course of this year can help with.
-            for (GroupProgress gp : progress.groups) {
-                RequirementGroup g = data.group(gp.groupId);
-                if (g.year != 0) continue;
-                if (yearHasElective && ProgressCalculator.isElective(g)) continue;
-                if (!courses(gp).isEmpty()) anyYear.add(gp);
-            }
-            if (!required.isEmpty()) {
-                items.add(new Header("Y" + year));
-                for (GroupProgress gp : required) addRow(gp);
-            }
-            if (!electives.isEmpty()) {
-                items.add(new Header("E" + year));
-                for (GroupProgress gp : electives) addRow(gp);
-            }
-            if (!anyYear.isEmpty()) {
-                items.add(new Header("A" + year));
-                for (GroupProgress gp : anyYear) addRow(gp);
-            }
-        } else {
-            for (GroupProgress gp : progress.groups) {
-                if (!courses(gp).isEmpty()) addRow(gp);
-            }
-        }
-
-        List<ProgramNote> notes = new ArrayList<>();
-        for (ProgramNote n : data.programNotes) {
-            if (year == 0 || n.year == 0 || n.year == year) notes.add(n);
-        }
-        if (!notes.isEmpty()) items.add(new Notes(notes));
-        if (year == 0 && progress.requirementsVerified && !progress.unusedCompleted.isEmpty()) {
-            items.add(UNUSED_FOOTER);
-        }
-    }
-
-    private void addRow(GroupProgress gp) {
-        items.add(gp);
-        rowCount++;
-    }
-
-    /** How many requirement rows the current filter shows. */
+    /** How many requirement rows are showing with the current year filter. */
     public int visibleRowCount() {
         return rowCount;
-    }
-
-    public void setExpandedGroupId(String groupId) {
-        int before = indexOf(expandedGroupId);
-        int after = indexOf(groupId);
-        expandedGroupId = groupId;
-        if (before >= 0) notifyItemChanged(before);
-        if (after >= 0 && after != before) notifyItemChanged(after);
     }
 
     public String getExpandedGroupId() {
         return expandedGroupId;
     }
 
-    private int indexOf(String groupId) {
-        if (groupId == null) return -1;
+    /** Opens one row (and closes the one that was open). */
+    public void setExpandedGroupId(String groupId) {
+        int oldPosition = positionOf(expandedGroupId);
+        int newPosition = positionOf(groupId);
+        expandedGroupId = groupId;
+
+        if (oldPosition >= 0) {
+            notifyItemChanged(oldPosition);
+        }
+        if (newPosition >= 0 && newPosition != oldPosition) {
+            notifyItemChanged(newPosition);
+        }
+    }
+
+    /** The list position of a group's row, or -1. */
+    private int positionOf(String groupId) {
+        if (groupId == null) {
+            return -1;
+        }
         for (int i = 0; i < items.size(); i++) {
-            Object o = items.get(i);
-            if (o instanceof GroupProgress && groupId.equals(((GroupProgress) o).groupId)) return i;
+            Object item = items.get(i);
+            if (item instanceof GroupProgress) {
+                GroupProgress group = (GroupProgress) item;
+                if (groupId.equals(group.groupId)) {
+                    return i;
+                }
+            }
         }
         return -1;
     }
 
-    /**
-     * The courses a row lists under the current filter. A row that belongs to the selected
-     * year lists all its courses; an any-year row lists only that year's courses.
-     */
-    private List<String> courses(GroupProgress gp) {
-        RequirementGroup g = data.group(gp.groupId);
-        List<String> all = data.displayCourses(g);
-        if (year == 0 || g.year == year) return all;
-        List<String> out = new ArrayList<>();
-        for (String code : all) {
-            if (RequirementText.yearOf(code) == year) out.add(code);
+    // Building the list
+
+    private void buildItems() {
+        if (year == 0) {
+            buildAllYearsList();
+        } else if (data.hasYears()) {
+            buildOneYearList();
+        } else {
+            // A minor has no years. Show the rows that have a course from the chosen year.
+            for (GroupProgress group : progress.groups) {
+                if (!coursesToShow(group).isEmpty()) {
+                    addRow(group);
+                }
+            }
         }
-        return out;
+
+        // The calendar notes for this year (or all of them for "All years").
+        List<ProgramNote> notes = new ArrayList<>();
+        for (ProgramNote note : data.programNotes) {
+            if (year == 0 || note.year == 0 || note.year == year) {
+                notes.add(note);
+            }
+        }
+        if (!notes.isEmpty()) {
+            items.add(new NotesItem(notes));
+        }
+
+        // The "not counted toward this program" footer, only in the "All years" view.
+        boolean hasUnused = !progress.unusedCompleted.isEmpty();
+        if (year == 0 && progress.requirementsVerified && hasUnused) {
+            items.add(FOOTER);
+        }
     }
+
+    /** Every row in order. For a major, a heading is added each time the year changes. */
+    private void buildAllYearsList() {
+        boolean hasYears = data.hasYears();
+        int lastYear = -1;
+
+        for (GroupProgress group : progress.groups) {
+            RequirementGroup rule = data.group(group.groupId);
+            if (hasYears && rule.year != lastYear) {
+                if (rule.year == 0) {
+                    items.add(new Heading(context.getString(R.string.planner_section_any_year)));
+                } else {
+                    items.add(new Heading(context.getString(R.string.planner_year_n, rule.year)));
+                }
+                lastYear = rule.year;
+            }
+            addRow(group);
+        }
+    }
+
+    /**
+     * For a major with one year chosen, three sections:
+     *   1. that year's required courses
+     *   2. that year's electives
+     *   3. any year requirements that a course from this year could help with
+     */
+    private void buildOneYearList() {
+        List<GroupProgress> required = new ArrayList<>();
+        List<GroupProgress> electives = new ArrayList<>();
+        List<GroupProgress> anyYear = new ArrayList<>();
+
+        for (GroupProgress group : progress.groups) {
+            RequirementGroup rule = data.group(group.groupId);
+            if (rule.year != year) {
+                continue;
+            }
+            if (ProgressCalculator.isElective(rule)) {
+                electives.add(group);
+            } else {
+                required.add(group);
+            }
+        }
+
+        boolean yearHasElectives = !electives.isEmpty();
+        for (GroupProgress group : progress.groups) {
+            RequirementGroup rule = data.group(group.groupId);
+            if (rule.year != 0) {
+                continue;
+            }
+            // If this year already has its own electives, skip the general electives.
+            if (yearHasElectives && ProgressCalculator.isElective(rule)) {
+                continue;
+            }
+            if (!coursesToShow(group).isEmpty()) {
+                anyYear.add(group);
+            }
+        }
+
+        if (!required.isEmpty()) {
+            items.add(new Heading(context.getString(R.string.planner_section_year_required, year)));
+            for (GroupProgress group : required) {
+                addRow(group);
+            }
+        }
+        if (!electives.isEmpty()) {
+            items.add(new Heading(context.getString(R.string.planner_section_year_electives, year)));
+            for (GroupProgress group : electives) {
+                addRow(group);
+            }
+        }
+        if (!anyYear.isEmpty()) {
+            items.add(new Heading(context.getString(R.string.planner_section_year_any, year)));
+            for (GroupProgress group : anyYear) {
+                addRow(group);
+            }
+        }
+    }
+
+    private void addRow(GroupProgress group) {
+        items.add(group);
+        rowCount++;
+    }
+
+    /**
+     * The courses a row lists. With a year chosen, a row from a different year
+     * (an "any year" row) only lists courses from the chosen year.
+     */
+    private List<String> coursesToShow(GroupProgress group) {
+        RequirementGroup rule = data.group(group.groupId);
+        List<String> allCourses = data.displayCourses(rule);
+
+        if (year == 0 || rule.year == year) {
+            return allCourses;
+        }
+        List<String> thisYearOnly = new ArrayList<>();
+        for (String code : allCourses) {
+            if (RequirementText.yearOf(code) == year) {
+                thisYearOnly.add(code);
+            }
+        }
+        return thisYearOnly;
+    }
+
+    // RecyclerView methods
 
     @Override
     public int getItemCount() {
@@ -231,10 +325,16 @@ public class RequirementAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
 
     @Override
     public int getItemViewType(int position) {
-        Object o = items.get(position);
-        if (o instanceof GroupProgress) return TYPE_ROW;
-        if (o instanceof Header) return TYPE_HEADER;
-        if (o instanceof Notes) return TYPE_NOTES;
+        Object item = items.get(position);
+        if (item instanceof GroupProgress) {
+            return TYPE_ROW;
+        }
+        if (item instanceof Heading) {
+            return TYPE_HEADER;
+        }
+        if (item instanceof NotesItem) {
+            return TYPE_NOTES;
+        }
         return TYPE_FOOTER;
     }
 
@@ -242,255 +342,348 @@ public class RequirementAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
     @Override
     public RecyclerView.ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
         LayoutInflater inflater = LayoutInflater.from(parent.getContext());
-        switch (viewType) {
-            case TYPE_FOOTER:
-                return new FooterHolder(inflater.inflate(R.layout.item_requirement_footer, parent, false));
-            case TYPE_HEADER:
-                return new TextHolder(inflater.inflate(R.layout.item_requirement_header, parent, false));
-            case TYPE_NOTES:
-                return new TextHolder(inflater.inflate(R.layout.item_requirement_notes, parent, false));
-            default:
-                return new RowHolder(inflater.inflate(R.layout.item_requirement_row, parent, false));
+        if (viewType == TYPE_FOOTER) {
+            View view = inflater.inflate(R.layout.item_requirement_footer, parent, false);
+            return new FooterHolder(view);
         }
+        if (viewType == TYPE_HEADER) {
+            View view = inflater.inflate(R.layout.item_requirement_header, parent, false);
+            return new TextHolder(view);
+        }
+        if (viewType == TYPE_NOTES) {
+            View view = inflater.inflate(R.layout.item_requirement_notes, parent, false);
+            return new TextHolder(view);
+        }
+        View view = inflater.inflate(R.layout.item_requirement_row, parent, false);
+        return new RowHolder(view);
     }
 
     @Override
     public void onBindViewHolder(@NonNull RecyclerView.ViewHolder holder, int position) {
-        Object o = items.get(position);
-        Context ctx = holder.itemView.getContext();
-        if (holder instanceof FooterHolder) {
-            ((FooterHolder) holder).unused.setText(join(progress.unusedCompleted, ", "));
-        } else if (o instanceof Header) {
-            ((TextHolder) holder).text.setText(headerText(ctx, ((Header) o).text));
-        } else if (o instanceof Notes) {
-            StringBuilder sb = new StringBuilder();
-            for (ProgramNote n : ((Notes) o).notes) {
-                if (sb.length() > 0) sb.append("\n\n");
-                sb.append("• ");
-                if (n.year > 0 && year == 0) sb.append(ctx.getString(R.string.planner_year_n, n.year)).append(": ");
-                sb.append(n.text);
+        Object item = items.get(position);
+
+        if (item instanceof GroupProgress) {
+            showRow((RowHolder) holder, (GroupProgress) item);
+        } else if (item instanceof Heading) {
+            ((TextHolder) holder).text.setText(((Heading) item).text);
+        } else if (item instanceof NotesItem) {
+            ((TextHolder) holder).text.setText(notesText((NotesItem) item));
+        } else {
+            ((FooterHolder) holder).unused.setText(joinWithCommas(progress.unusedCompleted));
+        }
+    }
+
+    /** The notes as bullet points, for example "• Year 2: A minimum GPA of 5.0". */
+    private String notesText(NotesItem item) {
+        String text = "";
+        for (ProgramNote note : item.notes) {
+            if (!text.isEmpty()) {
+                text = text + "\n\n";
             }
-            ((TextHolder) holder).text.setText(sb.toString());
-        } else {
-            bindRow((RowHolder) holder, (GroupProgress) o);
+            text = text + "• ";
+            if (note.year > 0 && year == 0) {
+                text = text + context.getString(R.string.planner_year_n, note.year) + ": ";
+            }
+            text = text + note.text;
         }
+        return text;
     }
 
-    private String headerText(Context ctx, String key) {
-        if (key.isEmpty()) return ctx.getString(R.string.planner_section_any_year);
-        char kind = key.charAt(0);
-        if (Character.isDigit(kind)) return ctx.getString(R.string.planner_year_n, Integer.parseInt(key));
-        int y = Integer.parseInt(key.substring(1));
-        if (kind == 'Y') return ctx.getString(R.string.planner_section_year_required, y);
-        if (kind == 'E') return ctx.getString(R.string.planner_section_year_electives, y);
-        return ctx.getString(R.string.planner_section_year_any, y);
-    }
+    // A requirement row
 
-    // ------------------------------------------------------------ rows
+    private void showRow(RowHolder row, final GroupProgress group) {
+        RequirementGroup rule = data.group(group.groupId);
+        List<String> eligible = data.eligibleCourses(rule);
+        List<String> shownCourses = coursesToShow(group);
+        boolean isElective = ProgressCalculator.isElective(rule);
 
-    private void bindRow(RowHolder h, final GroupProgress gp) {
-        Context ctx = h.itemView.getContext();
-        RequirementGroup group = data.group(gp.groupId);
-        List<String> eligible = data.eligibleCourses(group);
-        List<String> shown = courses(gp);
-        boolean elective = ProgressCalculator.isElective(group);
-        // A year filter opens every row on that year's courses; otherwise one row at a time.
-        boolean expanded = year != 0 || gp.groupId.equals(expandedGroupId);
+        // With a year chosen, every row is open. Otherwise only the tapped row is open.
+        boolean isOpen = year != 0 || group.groupId.equals(expandedGroupId);
 
-        h.met.setChecked(gp.isComplete);
-        h.label.setText(gp.label);
-        h.credits.setText(ctx.getString(R.string.planner_group_credits,
-                RequirementText.credits(gp.creditsEarned), RequirementText.credits(gp.creditsNeeded)));
-        h.rule.setText(RequirementText.describe(group, eligible));
+        String earned = RequirementText.credits(group.creditsEarned);
+        String needed = RequirementText.credits(group.creditsNeeded);
 
-        if (gp.satisfiedBy.isEmpty()) {
-            h.done.setVisibility(View.GONE);
+        row.metBox.setChecked(group.isComplete);
+        row.label.setText(group.label);
+        row.credits.setText(context.getString(R.string.planner_group_credits, earned, needed));
+        row.rule.setText(RequirementText.describe(rule, eligible));
+
+        // "Done: CP104, CP164"
+        if (group.satisfiedBy.isEmpty()) {
+            row.done.setVisibility(View.GONE);
         } else {
-            h.done.setVisibility(View.VISIBLE);
-            h.done.setText(ctx.getString(R.string.planner_group_done, join(gp.satisfiedBy, ", ")));
+            row.done.setVisibility(View.VISIBLE);
+            row.done.setText(context.getString(R.string.planner_group_done,
+                    joinWithCommas(group.satisfiedBy)));
         }
 
-        if (gp.isComplete) {
-            h.remaining.setVisibility(View.GONE);
+        // "Still need 0.5 credits: CP213, CP216..."
+        if (group.isComplete) {
+            row.remaining.setVisibility(View.GONE);
         } else {
-            h.remaining.setVisibility(View.VISIBLE);
-            String options = join(gp.remainingOptions, ", ");
-            List<String> pool = elective ? data.displayCourses(group) : eligible;
-            int notYetDone = 0;
-            for (String code : pool) if (!data.completed.contains(code)) notYetDone++;
-            if (notYetDone > gp.remainingOptions.size()) options += "…";
-            h.remaining.setText(options.isEmpty()
-                    ? ctx.getString(R.string.planner_group_need_only,
-                            RequirementText.credits(gp.creditsRemaining()))
-                    : ctx.getString(R.string.planner_group_need,
-                            RequirementText.credits(gp.creditsRemaining()), options));
+            row.remaining.setVisibility(View.VISIBLE);
+            row.remaining.setText(remainingText(group, rule, eligible, isElective));
         }
 
-        if (year != 0) {
-            h.expand.setText(ctx.getString(elective ? R.string.planner_year_electives_count
-                    : R.string.planner_year_courses, year, shown.size()));
-            h.header.setOnClickListener(null);
-            h.header.setClickable(false);
-        } else {
-            h.expand.setText(ctx.getString(expanded ? R.string.planner_hide_courses
-                    : R.string.planner_show_courses, shown.size()));
-            h.header.setOnClickListener(new View.OnClickListener() {
-                @Override
-                public void onClick(View v) {
-                    listener.onRowToggled(gp.groupId);
-                }
-            });
-        }
-        h.expand.setVisibility(shown.isEmpty() && year == 0 ? View.GONE : View.VISIBLE);
-        h.header.setContentDescription(gp.label + ", "
-                + ctx.getString(gp.isComplete ? R.string.planner_a11y_met : R.string.planner_a11y_open)
-                + ", " + h.credits.getText());
+        showOpenButton(row, group, shownCourses, isElective, isOpen);
 
-        h.courses.removeAllViews();
-        if (!expanded) {
-            h.courses.setVisibility(View.GONE);
+        // What a screen reader says for the row.
+        int statusText = R.string.planner_a11y_open;
+        if (group.isComplete) {
+            statusText = R.string.planner_a11y_met;
+        }
+        row.header.setContentDescription(group.label + ", "
+                + context.getString(statusText) + ", " + row.credits.getText());
+
+        // The course checkboxes, only when the row is open.
+        row.courseList.removeAllViews();
+        if (!isOpen) {
+            row.courseList.setVisibility(View.GONE);
             return;
         }
-        h.courses.setVisibility(View.VISIBLE);
-        for (String code : orderForDisplay(shown, gp)) {
-            h.courses.addView(courseCheckBox(ctx, code, gp));
+        row.courseList.setVisibility(View.VISIBLE);
+        for (String code : sortForDisplay(shownCourses, group)) {
+            row.courseList.addView(makeCourseCheckBox(code, group));
+        }
+    }
+
+    /** The "Still need ..." line for an unfinished row. */
+    private String remainingText(GroupProgress group, RequirementGroup rule,
+                                 List<String> eligible, boolean isElective) {
+        String creditsLeft = RequirementText.credits(group.creditsRemaining());
+        String options = joinWithCommas(group.remainingOptions);
+
+        // Add "…" if there are more possible courses than the ones listed.
+        List<String> allOptions = eligible;
+        if (isElective) {
+            allOptions = data.displayCourses(rule);
+        }
+        int notDoneCount = 0;
+        for (String code : allOptions) {
+            if (!data.completed.contains(code)) {
+                notDoneCount++;
+            }
+        }
+        if (notDoneCount > group.remainingOptions.size()) {
+            options = options + "…";
+        }
+
+        if (options.isEmpty()) {
+            return context.getString(R.string.planner_group_need_only, creditsLeft);
+        }
+        return context.getString(R.string.planner_group_need, creditsLeft, options);
+    }
+
+    /** Sets the "Show 5 courses" / "Hide courses" text and what tapping the row does. */
+    private void showOpenButton(RowHolder row, final GroupProgress group,
+                                List<String> shownCourses, boolean isElective, boolean isOpen) {
+        int count = shownCourses.size();
+
+        if (year != 0) {
+            // With a year chosen, rows are always open, so tapping does nothing.
+            if (isElective) {
+                row.openButton.setText(context.getString(R.string.planner_year_electives_count, year, count));
+            } else {
+                row.openButton.setText(context.getString(R.string.planner_year_courses, year, count));
+            }
+            row.header.setOnClickListener(null);
+            row.header.setClickable(false);
+        } else {
+            if (isOpen) {
+                row.openButton.setText(context.getString(R.string.planner_hide_courses, count));
+            } else {
+                row.openButton.setText(context.getString(R.string.planner_show_courses, count));
+            }
+            row.header.setOnClickListener(v -> listener.onRowToggled(group.groupId));
+        }
+
+        if (count == 0 && year == 0) {
+            row.openButton.setVisibility(View.GONE);
+        } else {
+            row.openButton.setVisibility(View.VISIBLE);
         }
     }
 
     /**
-     * Courses counting here first, then other completed ones, then courses the program names
-     * (its major/required courses), then the rest - each part in code order.
+     * Puts a row's courses in a helpful order:
+     *   1. courses counting toward this row
+     *   2. other completed courses
+     *   3. courses the program names
+     *   4. everything else
      */
-    private List<String> orderForDisplay(List<String> shown, GroupProgress gp) {
-        List<String> out = new ArrayList<>();
-        for (String code : gp.satisfiedBy) {
-            boolean electiveHere = ProgressCalculator.isElective(data.group(gp.groupId));
-            if (electiveHere || shown.contains(code)) out.add(code);
+    private List<String> sortForDisplay(List<String> shownCourses, GroupProgress group) {
+        boolean isElective = ProgressCalculator.isElective(data.group(group.groupId));
+        List<String> sorted = new ArrayList<>();
+
+        for (String code : group.satisfiedBy) {
+            if (isElective || shownCourses.contains(code)) {
+                sorted.add(code);
+            }
         }
-        for (String code : shown) {
-            if (!out.contains(code) && data.completed.contains(code)) out.add(code);
+        for (String code : shownCourses) {
+            if (!sorted.contains(code) && data.completed.contains(code)) {
+                sorted.add(code);
+            }
         }
-        for (String code : shown) {
-            if (!out.contains(code) && named.contains(code)) out.add(code);
+        for (String code : shownCourses) {
+            if (!sorted.contains(code) && namedCourses.contains(code)) {
+                sorted.add(code);
+            }
         }
-        for (String code : shown) {
-            if (!out.contains(code)) out.add(code);
+        for (String code : shownCourses) {
+            if (!sorted.contains(code)) {
+                sorted.add(code);
+            }
         }
-        return out;
+        return sorted;
     }
 
-    private View courseCheckBox(Context ctx, final String code, GroupProgress gp) {
+    // A course checkbox
+
+    /** One course checkbox, with notes and prerequisites in smaller text underneath. */
+    private CheckBox makeCourseCheckBox(final String code, GroupProgress group) {
         Course course = data.coursesByCode().get(code);
-        String title = course == null || course.title == null ? "" : course.title;
-        String credits = RequirementText.credits(course == null ? 0 : course.credits);
+        String title = "";
+        double creditValue = 0;
+        if (course != null) {
+            creditValue = course.credits;
+            if (course.title != null) {
+                title = course.title;
+            }
+        }
+        String credits = RequirementText.credits(creditValue);
 
         SpannableStringBuilder text = new SpannableStringBuilder(
-                ctx.getString(R.string.planner_course_format, code, title, credits));
+                context.getString(R.string.planner_course_format, code, title, credits));
 
-        String elsewhere = allocatedTo.get(code);
-        if (elsewhere != null && !gp.satisfiedBy.contains(code)) {
-            appendNote(ctx, text, ctx.getString(R.string.planner_counted_elsewhere, elsewhere), true);
-        } else if (data.completed.contains(code) && !gp.satisfiedBy.contains(code)) {
-            appendNote(ctx, text, ctx.getString(R.string.planner_not_needed_here), true);
-        } else if (named.contains(code) && ProgressCalculator.isElective(data.group(gp.groupId))) {
-            appendNote(ctx, text, ctx.getString(R.string.planner_required_by_program), true);
+        // A purple note explaining how this course is being used.
+        boolean countsHere = group.satisfiedBy.contains(code);
+        String countedFor = countedToward.get(code);
+        boolean isElectiveRow = ProgressCalculator.isElective(data.group(group.groupId));
+
+        if (countedFor != null && !countsHere) {
+            addNoteLine(text, context.getString(R.string.planner_counted_elsewhere, countedFor), true);
+        } else if (data.completed.contains(code) && !countsHere) {
+            addNoteLine(text, context.getString(R.string.planner_not_needed_here), true);
+        } else if (namedCourses.contains(code) && isElectiveRow) {
+            addNoteLine(text, context.getString(R.string.planner_required_by_program), true);
         }
 
-        CourseRequirements req = data.requirementsFor(code);
-        if (req == null) {
-            appendNote(ctx, text, ctx.getString(R.string.planner_req_none), false);
+        // Grey lines with the prerequisites, co-requisites and exclusions.
+        CourseRequirements requirements = data.requirementsFor(code);
+        if (requirements == null) {
+            addNoteLine(text, context.getString(R.string.planner_req_none), false);
         } else {
-            if (!req.prerequisites.isEmpty()) {
-                appendNote(ctx, text, ctx.getString(R.string.planner_req_prereq, req.prerequisites), false);
+            if (!requirements.prerequisites.isEmpty()) {
+                addNoteLine(text, context.getString(R.string.planner_req_prereq,
+                        requirements.prerequisites), false);
             }
-            if (!req.corequisites.isEmpty()) {
-                appendNote(ctx, text, ctx.getString(R.string.planner_req_coreq, req.corequisites), false);
+            if (!requirements.corequisites.isEmpty()) {
+                addNoteLine(text, context.getString(R.string.planner_req_coreq,
+                        requirements.corequisites), false);
             }
-            if (!req.exclusions.isEmpty()) {
-                appendNote(ctx, text, ctx.getString(R.string.planner_req_exclusions, req.exclusions), false);
+            if (!requirements.exclusions.isEmpty()) {
+                addNoteLine(text, context.getString(R.string.planner_req_exclusions,
+                        requirements.exclusions), false);
             }
         }
 
-        CheckBox box = new CheckBox(ctx);
+        float density = context.getResources().getDisplayMetrics().density;
+        int padding = (int) (4 * density);
+
+        CheckBox box = new CheckBox(context);
         box.setText(text);
         box.setTextSize(13);
-        box.setTextColor(ContextCompat.getColor(ctx, R.color.on_surface));
-        box.setButtonTintList(ContextCompat.getColorStateList(ctx, R.color.laurier_purple));
-        box.setMinHeight((int) (44 * ctx.getResources().getDisplayMetrics().density));
-        int pad = (int) (4 * ctx.getResources().getDisplayMetrics().density);
-        box.setPadding(box.getPaddingLeft(), pad, box.getPaddingRight(), pad);
-        // No id and no saved state: the database is the source of truth, and duplicate ids
-        // across rows would cross-wire the framework's view-state restore on rotation.
-        box.setSaveEnabled(false);
-        box.setChecked(data.completed.contains(code));
-        box.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
-            @Override
-            public void onCheckedChanged(CompoundButton button, boolean checked) {
-                listener.onCourseToggled(code, checked);
-            }
-        });
+        box.setTextColor(ContextCompat.getColor(context, R.color.on_surface));
+        box.setButtonTintList(ContextCompat.getColorStateList(context, R.color.laurier_purple));
+        box.setMinHeight((int) (44 * density));
+        box.setPadding(box.getPaddingLeft(), padding, box.getPaddingRight(), padding);
         box.setLayoutParams(new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
+
+        // The database remembers the ticks, so Android does not need to save the checkbox
+        // itself. (If it did, rows with the same ids could get each other's ticks on rotation.)
+        box.setSaveEnabled(false);
+
+        box.setChecked(data.completed.contains(code));
+        box.setOnCheckedChangeListener((button, isChecked) -> listener.onCourseToggled(code, isChecked));
         return box;
     }
 
-    /** Adds a smaller second line; accent colour for allocation notes, grey for calendar text. */
-    private static void appendNote(Context ctx, SpannableStringBuilder sb, String line, boolean accent) {
-        sb.append('\n');
-        int start = sb.length();
-        sb.append(line);
-        int color = ContextCompat.getColor(ctx, accent ? R.color.laurier_purple : R.color.on_surface_variant);
-        sb.setSpan(new ForegroundColorSpan(color), start, sb.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-        sb.setSpan(new RelativeSizeSpan(0.9f), start, sb.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-    }
+    /** Adds a second, smaller line of text. Purple for notes, grey for calendar text. */
+    private void addNoteLine(SpannableStringBuilder text, String line, boolean purple) {
+        text.append('\n');
+        int start = text.length();
+        text.append(line);
+        int end = text.length();
 
-    private static String join(List<String> values, String sep) {
-        StringBuilder sb = new StringBuilder();
-        for (String v : values) {
-            if (sb.length() > 0) sb.append(sep);
-            sb.append(v);
+        int colorId = R.color.on_surface_variant;
+        if (purple) {
+            colorId = R.color.laurier_purple;
         }
-        return sb.toString();
+        int color = ContextCompat.getColor(context, colorId);
+
+        text.setSpan(new ForegroundColorSpan(color), start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        text.setSpan(new RelativeSizeSpan(0.9f), start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
     }
 
-    // ------------------------------------------------------------ holders
+    private static String joinWithCommas(List<String> words) {
+        String text = "";
+        for (String word : words) {
+            if (!text.isEmpty()) {
+                text = text + ", ";
+            }
+            text = text + word;
+        }
+        return text;
+    }
 
-    static final class RowHolder extends RecyclerView.ViewHolder {
+    // View holders
+
+    /** The views in one requirement row. */
+    static class RowHolder extends RecyclerView.ViewHolder {
         final View header;
-        final CheckBox met;
-        final TextView label, credits, rule, done, remaining, expand;
-        final LinearLayout courses;
+        final CheckBox metBox;
+        final TextView label;
+        final TextView credits;
+        final TextView rule;
+        final TextView done;
+        final TextView remaining;
+        final TextView openButton;
+        final LinearLayout courseList;
 
-        RowHolder(View v) {
-            super(v);
-            header    = v.findViewById(R.id.ll_requirement_header);
-            met       = v.findViewById(R.id.cb_requirement_met);
-            label     = v.findViewById(R.id.tv_requirement_label);
-            credits   = v.findViewById(R.id.tv_requirement_credits);
-            rule      = v.findViewById(R.id.tv_requirement_rule);
-            done      = v.findViewById(R.id.tv_requirement_done);
-            remaining = v.findViewById(R.id.tv_requirement_remaining);
-            expand    = v.findViewById(R.id.tv_requirement_expand);
-            courses   = v.findViewById(R.id.ll_requirement_courses);
-            met.setSaveEnabled(false);
+        RowHolder(View view) {
+            super(view);
+            header = view.findViewById(R.id.ll_requirement_header);
+            metBox = view.findViewById(R.id.cb_requirement_met);
+            label = view.findViewById(R.id.tv_requirement_label);
+            credits = view.findViewById(R.id.tv_requirement_credits);
+            rule = view.findViewById(R.id.tv_requirement_rule);
+            done = view.findViewById(R.id.tv_requirement_done);
+            remaining = view.findViewById(R.id.tv_requirement_remaining);
+            openButton = view.findViewById(R.id.tv_requirement_expand);
+            courseList = view.findViewById(R.id.ll_requirement_courses);
+            metBox.setSaveEnabled(false);
         }
     }
 
-    static final class TextHolder extends RecyclerView.ViewHolder {
+    /** A view holder with just one TextView (headings and notes). */
+    static class TextHolder extends RecyclerView.ViewHolder {
         final TextView text;
 
-        TextHolder(View v) {
-            super(v);
-            text = v.findViewById(R.id.tv_item_text_block);
+        TextHolder(View view) {
+            super(view);
+            text = view.findViewById(R.id.tv_item_text_block);
         }
     }
 
-    static final class FooterHolder extends RecyclerView.ViewHolder {
+    /** The "not counted toward this program" footer. */
+    static class FooterHolder extends RecyclerView.ViewHolder {
         final TextView unused;
 
-        FooterHolder(View v) {
-            super(v);
-            unused = v.findViewById(R.id.tv_unused_courses);
+        FooterHolder(View view) {
+            super(view);
+            unused = view.findViewById(R.id.tv_unused_courses);
         }
     }
 }

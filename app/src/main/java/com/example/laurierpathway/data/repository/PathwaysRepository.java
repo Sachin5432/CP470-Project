@@ -5,6 +5,8 @@ import com.example.laurierpathway.data.model.PlannerData;
 import com.example.laurierpathway.data.model.Program;
 import com.example.laurierpathway.data.model.ProgramProgress;
 import com.example.laurierpathway.data.model.ProgramWithDetails;
+import com.example.laurierpathway.data.model.QuizAttempt;
+import com.example.laurierpathway.data.model.QuizInsights;
 
 import java.util.List;
 
@@ -21,6 +23,12 @@ public interface PathwaysRepository {
     void incrementRecommendCounts(List<String> programIds);
     void getAnalyticsSummary(DataCallback<AnalyticsSummary> callback);
 
+    /** Saves one completed quiz so it survives restarts; returns the new attempt id. */
+    void saveQuizAttempt(QuizAttempt attempt, DataCallback<Long> callback);
+
+    /** Admin dashboard: totals and averages over every saved quiz attempt. */
+    void getQuizInsights(DataCallback<QuizInsights> callback);
+
     /** Degree Path Planner: the computed checklist for one program. */
     void getProgramProgress(String programId, DataCallback<ProgramProgress> callback);
 
@@ -33,5 +41,6 @@ public interface PathwaysRepository {
     /** Degree Path Planner: progress in every program, for the program picker. */
     void getAllProgramProgress(DataCallback<List<ProgramProgress>> callback);
 
+    /** Reloads the catalogue and demo state, and clears saved quiz attempts. */
     void resetDemoData(DataCallback<Void> callback);
 }

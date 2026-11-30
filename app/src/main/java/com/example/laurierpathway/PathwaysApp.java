@@ -11,6 +11,10 @@ import com.example.laurierpathway.data.repository.RoomPathwaysRepository;
 import java.io.IOException;
 import java.io.InputStream;
 
+/**
+ * Runs once when the app starts, before any screen.
+ * It creates the one repository that every screen shares.
+ */
 public class PathwaysApp extends Application {
 
     private static volatile PathwaysRepository repositoryInstance;
@@ -23,11 +27,9 @@ public class PathwaysApp extends Application {
     }
 
     /**
-     * Points the seeder at the CSV catalogue in {@code assets/}.
-     *
-     * <p>Done here rather than inside DatabaseSeeder so the data layer stays free of
-     * Android imports and remains unit-testable. Must run before the repository is built,
-     * because the repository seeds on its first read.
+     * Tells DatabaseSeeder how to open the CSV files in assets/.
+     * This is done here so DatabaseSeeder does not need Android code and can be tested
+     * with JUnit. It must run before the repository is first used.
      */
     public static void installCatalogSource(final Context context) {
         final Context appContext = context.getApplicationContext();
@@ -43,8 +45,8 @@ public class PathwaysApp extends Application {
         if (repositoryInstance == null) {
             synchronized (PathwaysApp.class) {
                 if (repositoryInstance == null) {
-                    // Defensive: if an Activity is reached before onCreate ran (process
-                    // restart edge cases, instrumentation), make sure the seeder has a source.
+                    // In rare cases a screen can start before onCreate above has run,
+                    // so make sure the seeder knows where the files are.
                     if (DatabaseSeeder.getCatalogSource() == null) {
                         installCatalogSource(context);
                     }

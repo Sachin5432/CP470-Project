@@ -3,35 +3,28 @@ package com.example.laurierpathway.controller;
 import com.example.laurierpathway.data.model.ProgramTag;
 
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
 import java.util.List;
 
 /**
- * The Program Discovery Quiz item bank (Issue #4): 25 items in two parts.
+ * All the questions in the Program Discovery Quiz (35 in total).
  *
- * <ol>
- *   <li><b>Subject strengths (11 items).</b> "How strong were you in Chemistry?" on a
- *       five-point scale from <i>Struggled</i> to <i>One of my best</i>, plus a
- *       <i>Didn't take it</i> option. Past performance in a subject is the strongest single
- *       signal of whether a student will cope with a minor built on it, so the quiz asks
- *       directly. A subject the student never took is left out of the scoring entirely
- *       rather than counted as weak.</li>
- *   <li><b>Activity interests (14 items).</b> Two work-activity statements per interest tag,
- *       on a five-point <i>Strongly dislike</i> to <i>Strongly like</i> scale. Activity
- *       statements follow the O*NET Interest Profiler / UNIACT item rules: no job titles,
- *       nothing a first-year can't picture, plain reading level.</li>
- * </ol>
+ * There are two kinds of question:
  *
- * <p>Every item feeds exactly one of the seven interest tags. Tags do not all have the same
- * number of items (ARTS has three school subjects behind it, TECH has one), so
- * {@link QuizScorer} scores each tag as a percentage of the points it could have earned.
+ * 1. Subject questions (14). "How strong were you in Chemistry?"
+ *    Answers go from Struggled (0) to One of my best (4).
+ *    The student can also tick "I didn't take this subject", which is not scored.
  *
- * <p>Pure Java: no Android imports, so this is unit-testable on the JVM.
+ * 2. Activity questions (21, three for each interest).
+ *    "Write a program that solves a problem you keep running into"
+ *    Answers go from Strongly dislike (0) to Strongly like (4).
+ *    These follow the style of career interest tests such as the O*NET Interest
+ *    Profiler: a short, concrete activity with no job titles.
+ *
+ * Every question belongs to one of the seven interest tags (TECH, DESIGN, ...).
  */
 public final class QuizQuestionBank {
 
-    /** Canonical tag order. Used for tie-breaks and display, so never reorder this array. */
+    /** The seven interest tags. This order is used for display and to break ties. */
     public static final String[] TAG_ORDER = {
             ProgramTag.TECH,
             ProgramTag.DESIGN,
@@ -42,45 +35,51 @@ public final class QuizQuestionBank {
             ProgramTag.HEALTH
     };
 
-    public static final int TAG_COUNT = TAG_ORDER.length;        // 7
+    public static final int TAG_COUNT = 7;
 
-    /** The two kinds of item. They use different response scales. */
+    /** The two kinds of question. Each kind uses its own answer labels. */
     public enum Kind { SUBJECT, ACTIVITY }
 
-    public static final int SUBJECT_ITEM_COUNT     = 11;
-    public static final int ACTIVITIES_PER_TAG     = 2;
-    public static final int ACTIVITY_ITEM_COUNT    = TAG_COUNT * ACTIVITIES_PER_TAG;     // 14
-    public static final int TOTAL_ITEMS            = SUBJECT_ITEM_COUNT + ACTIVITY_ITEM_COUNT; // 25
-    public static final int PAGE_COUNT             = 4;   // 2 subject pages + 2 activity pages
+    public static final int SUBJECT_ITEM_COUNT = 14;
+    public static final int ACTIVITIES_PER_TAG = 3;
+    public static final int ACTIVITY_ITEM_COUNT = 21;   // 7 tags x 3 activities
+    public static final int TOTAL_ITEMS = 35;           // 14 subjects + 21 activities
 
-    /** Lowest and highest scored response codes on both scales. */
+    /** The quiz is shown 7 questions per page. */
+    public static final int SUBJECTS_PER_PAGE = 7;
+    public static final int SUBJECT_PAGE_COUNT = 2;     // 14 subjects / 7 per page
+    public static final int PAGE_COUNT = 5;             // 2 subject pages + 3 activity pages
+
+    /** The lowest and highest answer a question can have. */
     public static final int MIN_RESPONSE = 0;
     public static final int MAX_RESPONSE = 4;
 
-    /** Sentinel for an item the student has not answered yet. */
+    /** Stored for a question the student has not answered yet. */
     public static final int UNANSWERED = -1;
 
-    /** "Didn't take it". Valid for SUBJECT items only; excluded from scoring. */
+    /** Stored when the student ticks "I didn't take this subject". Not scored. */
     public static final int NOT_TAKEN = -2;
 
-    /** Activity scale labels, indexed by response code 0..4. */
+    /** Labels for activity answers 0 to 4. */
     public static final String[] RESPONSE_LABELS = {
             "Strongly dislike", "Dislike", "Unsure", "Like", "Strongly like"
     };
 
-    /** Subject-strength scale labels, indexed by response code 0..4. */
+    /** Labels for subject answers 0 to 4. */
     public static final String[] STRENGTH_LABELS = {
             "Struggled", "Below average", "Average", "Strong", "One of my best"
     };
 
-    private QuizQuestionBank() {}
+    private QuizQuestionBank() {
+        // Only static methods, so no objects are needed.
+    }
 
-    /** One quiz item. Immutable. */
+    /** One quiz question. */
     public static final class Item {
-        public final int id;        // 0..24, stable
+        public final int id;        // 0 to 34, also the index into the answers array
         public final Kind kind;
-        public final String tag;    // one of TAG_ORDER
-        public final String text;   // subject name, or the activity statement
+        public final String tag;    // which interest this question counts toward
+        public final String text;   // the subject name or the activity sentence
 
         Item(int id, Kind kind, String tag, String text) {
             this.id = id;
@@ -93,15 +92,24 @@ public final class QuizQuestionBank {
             return kind == Kind.SUBJECT;
         }
 
-        /** The five labels for this item's scale, indexed 0..4. */
+        /** The five answer labels for this question. */
         public String[] labels() {
-            return isSubject() ? STRENGTH_LABELS : RESPONSE_LABELS;
+            if (isSubject()) {
+                return STRENGTH_LABELS;
+            }
+            return RESPONSE_LABELS;
         }
 
-        /** Whether {@code response} is a legal final answer for this item. */
-        public boolean accepts(int response) {
-            if (response >= MIN_RESPONSE && response <= MAX_RESPONSE) return true;
-            return isSubject() && response == NOT_TAKEN;
+        /** True if answer is a valid final answer for this question. */
+        public boolean accepts(int answer) {
+            if (answer >= MIN_RESPONSE && answer <= MAX_RESPONSE) {
+                return true;
+            }
+            // Only subject questions can be skipped with "I didn't take this subject".
+            if (isSubject() && answer == NOT_TAKEN) {
+                return true;
+            }
+            return false;
         }
 
         @Override
@@ -111,8 +119,8 @@ public final class QuizQuestionBank {
     }
 
     /**
-     * Subject items, ids 0..10, in the order they are shown. Sciences and humanities
-     * alternate so no page is a run of one kind of subject.
+     * The subject questions, ids 0 to 13, in the order they are shown.
+     * Each row is {subject name, tag}.
      */
     private static final String[][] SUBJECTS = {
             {"Mathematics",                      ProgramTag.DATA},
@@ -126,117 +134,161 @@ public final class QuizQuestionBank {
             {"Biology",                          ProgramTag.HEALTH},
             {"Business or Economics",            ProgramTag.BUSINESS},
             {"Health and Physical Education",    ProgramTag.HEALTH},
+            {"Data Management or Statistics",    ProgramTag.DATA},
+            {"Engineering or Technology",        ProgramTag.TECH},
+            {"Accounting",                       ProgramTag.BUSINESS},
     };
 
-    /** Two activity statements per tag, in TAG_ORDER order. Ids 11..24. */
+    /**
+     * The activity questions, three per tag, in TAG_ORDER order.
+     * They get ids 14 to 34.
+     */
     private static final String[][] ACTIVITIES = {
             { // TECH
                 "Write a program that solves a problem you keep running into",
-                "Build a small website from scratch and put it online"
+                "Build a small website from scratch and put it online",
+                "Figure out why an app keeps crashing and fix it"
             },
             { // DESIGN
                 "Redraw a confusing form so people stop making mistakes on it",
-                "Sketch several versions of a screen before picking one"
+                "Sketch several versions of a screen before picking one",
+                "Watch people use an app and note where they get stuck"
             },
             { // DATA
                 "Clean up a messy spreadsheet so the numbers can be trusted",
-                "Work out whether a gap between two groups is real or just luck"
+                "Work out whether a gap between two groups is real or just luck",
+                "Turn a big table of numbers into a chart that tells a clear story"
             },
             { // BUSINESS
                 "Pitch an idea to people who could pay for it",
-                "Start something small of your own and run it"
+                "Start something small of your own and run it",
+                "Lead a team and keep a project on time and on budget"
             },
             { // SCIENCE
                 "Design a test that would settle a disagreement about how something works",
-                "Examine samples under a microscope and note how they differ"
+                "Examine samples under a microscope and note how they differ",
+                "Collect water or soil samples outdoors and test them"
             },
             { // ARTS
                 "Read a long book closely and argue for your reading of it",
-                "Argue an ethical question where both sides have a real case"
+                "Argue an ethical question where both sides have a real case",
+                "Interview people about their lives and write up what you learned"
             },
             { // HEALTH
                 "Explain a treatment plan to someone who is anxious about it",
-                "Measure how a body responds to exercise and interpret the results"
+                "Measure how a body responds to exercise and interpret the results",
+                "Teach a group how to eat or live more healthily"
             }
     };
 
+    /** Every question, built once when the class loads. */
     private static final List<Item> ALL_ITEMS = buildAllItems();
 
     private static List<Item> buildAllItems() {
-        List<Item> items = new ArrayList<>(TOTAL_ITEMS);
-        for (int s = 0; s < SUBJECTS.length; s++) {
-            items.add(new Item(s, Kind.SUBJECT, SUBJECTS[s][1], SUBJECTS[s][0]));
+        List<Item> items = new ArrayList<>();
+
+        // Subjects first: ids 0 to 13.
+        int id = 0;
+        for (String[] subject : SUBJECTS) {
+            String name = subject[0];
+            String tag = subject[1];
+            items.add(new Item(id, Kind.SUBJECT, tag, name));
+            id++;
         }
-        for (int t = 0; t < TAG_COUNT; t++) {
-            for (int i = 0; i < ACTIVITIES_PER_TAG; i++) {
-                int id = SUBJECT_ITEM_COUNT + t * ACTIVITIES_PER_TAG + i;
-                items.add(new Item(id, Kind.ACTIVITY, TAG_ORDER[t], ACTIVITIES[t][i]));
+
+        // Then activities: ids 14 to 34, three for each tag.
+        for (int t = 0; t < TAG_ORDER.length; t++) {
+            String tag = TAG_ORDER[t];
+            for (String sentence : ACTIVITIES[t]) {
+                items.add(new Item(id, Kind.ACTIVITY, tag, sentence));
+                id++;
             }
         }
-        return Collections.unmodifiableList(items);
+        return items;
     }
 
-    /** All 25 items in id order. */
+    /** All 35 questions in id order. */
     public static List<Item> allItems() {
-        return ALL_ITEMS;
+        return new ArrayList<>(ALL_ITEMS);
     }
 
-    /** The item with this id, or null if the id is out of range. */
+    /** The question with this id, or null if there is none. */
     public static Item itemById(int id) {
-        if (id < 0 || id >= TOTAL_ITEMS) return null;
+        if (id < 0 || id >= TOTAL_ITEMS) {
+            return null;
+        }
         return ALL_ITEMS.get(id);
     }
 
-    /** Every item (both kinds) that feeds one tag. Empty list for an unknown tag. */
+    /** Every question (both kinds) that counts toward one tag. */
     public static List<Item> itemsForTag(String tag) {
-        List<Item> out = new ArrayList<>();
-        if (tag == null) return out;
-        for (Item item : ALL_ITEMS) {
-            if (item.tag.equals(tag)) out.add(item);
+        List<Item> result = new ArrayList<>();
+        if (tag == null) {
+            return result;
         }
-        return out;
+        for (Item item : ALL_ITEMS) {
+            if (item.tag.equals(tag)) {
+                result.add(item);
+            }
+        }
+        return result;
     }
 
-    /** Every item of one kind, in id order. */
+    /** Every question of one kind, in id order. */
     public static List<Item> itemsOfKind(Kind kind) {
-        List<Item> out = new ArrayList<>();
+        List<Item> result = new ArrayList<>();
         for (Item item : ALL_ITEMS) {
-            if (item.kind == kind) out.add(item);
+            if (item.kind == kind) {
+                result.add(item);
+            }
         }
-        return out;
+        return result;
     }
 
-    /** The index of a tag in TAG_ORDER, or -1. */
+    /** The position of a tag in TAG_ORDER, or -1 if it is not a tag. */
     public static int tagIndex(String tag) {
-        if (tag == null) return -1;
-        return Arrays.asList(TAG_ORDER).indexOf(tag);
+        if (tag == null) {
+            return -1;
+        }
+        for (int i = 0; i < TAG_ORDER.length; i++) {
+            if (TAG_ORDER[i].equals(tag)) {
+                return i;
+            }
+        }
+        return -1;
     }
 
     /**
-     * The quiz as 4 pages, each holding a single kind of item so one question stem and one
-     * scale fit the whole page:
+     * Splits the quiz into 5 pages of 7 questions.
      *
-     * <ul>
-     *   <li>pages 1-2: subject strengths (6, then 5)</li>
-     *   <li>pages 3-4: activities, one per tag on each page (7 and 7); page 4 rotates the
-     *       tag order by one so consecutive pages don't start on the same tag</li>
-     * </ul>
+     * Pages 1 and 2 hold the subjects.
+     * Pages 3 to 5 hold the activities, one for each tag per page.
+     * Each activity page starts on a different tag so the pages do not all look the same.
      */
     public static List<List<Item>> pages() {
-        List<List<Item>> pages = new ArrayList<>(PAGE_COUNT);
+        List<List<Item>> pages = new ArrayList<>();
 
+        // Subject pages.
         List<Item> subjects = itemsOfKind(Kind.SUBJECT);
-        pages.add(Collections.unmodifiableList(new ArrayList<>(subjects.subList(0, 6))));
-        pages.add(Collections.unmodifiableList(new ArrayList<>(subjects.subList(6, SUBJECT_ITEM_COUNT))));
-
-        for (int p = 0; p < ACTIVITIES_PER_TAG; p++) {
-            List<Item> page = new ArrayList<>(TAG_COUNT);
-            for (int k = 0; k < TAG_COUNT; k++) {
-                int t = (p + k) % TAG_COUNT;
-                page.add(ALL_ITEMS.get(SUBJECT_ITEM_COUNT + t * ACTIVITIES_PER_TAG + p));
+        for (int page = 0; page < SUBJECT_PAGE_COUNT; page++) {
+            List<Item> items = new ArrayList<>();
+            int start = page * SUBJECTS_PER_PAGE;
+            for (int i = start; i < start + SUBJECTS_PER_PAGE; i++) {
+                items.add(subjects.get(i));
             }
-            pages.add(Collections.unmodifiableList(page));
+            pages.add(items);
         }
-        return Collections.unmodifiableList(pages);
+
+        // Activity pages. Page p uses activity number p of every tag.
+        for (int p = 0; p < ACTIVITIES_PER_TAG; p++) {
+            List<Item> items = new ArrayList<>();
+            for (int k = 0; k < TAG_COUNT; k++) {
+                int tagNumber = (p + k) % TAG_COUNT;   // shift the starting tag on each page
+                int id = SUBJECT_ITEM_COUNT + tagNumber * ACTIVITIES_PER_TAG + p;
+                items.add(ALL_ITEMS.get(id));
+            }
+            pages.add(items);
+        }
+        return pages;
     }
 }

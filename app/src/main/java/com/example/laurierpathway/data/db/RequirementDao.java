@@ -10,7 +10,7 @@ import com.example.laurierpathway.data.model.RequirementGroupCourse;
 
 import java.util.List;
 
-/** Degree Path Planner requirement rules (requirement_groups + requirement_group_courses). */
+/** Reads and writes the Degree Path Planner requirement tables. */
 @Dao
 public interface RequirementDao {
 
@@ -29,7 +29,7 @@ public interface RequirementDao {
     @Query("SELECT COUNT(*) FROM requirement_groups WHERE programId = :programId")
     int countGroups(String programId);
 
-    /** Total rows; 0 means the planner data has never been loaded on this install. */
+    /** How many groups there are. 0 means the planner data has not been loaded yet. */
     @Query("SELECT COUNT(*) FROM requirement_groups")
     int countAllGroups();
 

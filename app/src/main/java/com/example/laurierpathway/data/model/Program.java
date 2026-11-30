@@ -11,11 +11,11 @@ public class Program {
     @NonNull
     public String programId;
     public String title;
-    public String type;                  // "MINOR" | "OPTION" | "CONCENTRATION"
+    public String type;                  // MINOR, OPTION, CONCENTRATION or MAJOR
     public String department;
     public String description;
-    public String tags;                  // CSV built from ProgramTag constants
-    public double totalCreditsRequired;  // e.g., 3.0 (6 half-credit courses)
+    public String tags;                  // for example "TECH,DATA"
+    public double totalCreditsRequired;  // for example 3.0 (six half credit courses)
     public int viewCount;
     public int recommendCount;
     public int bookmarkCount;

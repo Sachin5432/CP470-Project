@@ -33,11 +33,10 @@ import java.util.Set;
 import java.util.TreeSet;
 
 /**
- * Degree Path Planner algorithm, against the real calendar data in {@code assets/}.
+ * Tests for the Degree Path Planner logic, using the real calendar data in assets/.
  *
- * <p>JUnit port of the 116-assertion harness that shipped with the planner spec. The cases
- * that matter most for regressions are the Psychology overlap tests (no course counted
- * twice) and the two global loops over every program (invariants and reachability).
+ * The most important ones are the Psychology tests (no course may count twice)
+ * and the two tests that check every program in the catalogue.
  */
 public class ProgressCalculatorTest {
 
@@ -49,7 +48,7 @@ public class ProgressCalculatorTest {
     private static final Map<String, List<RequirementGroup>> groupsByProgram = new HashMap<>();
     private static final Map<String, List<String>> groupCourses = new HashMap<>();
 
-    // ------------------------------------------------------------ loading
+    // Loading
 
     private static InputStream asset(String name) throws IOException {
         for (String path : new String[]{"src/main/assets/" + name, "app/src/main/assets/" + name}) {
@@ -115,7 +114,7 @@ public class ProgressCalculatorTest {
         return n;
     }
 
-    // ------------------------------------------------------------ data shape
+    // Data shape
 
     private static boolean isMajor(String programId) {
         return programId.startsWith("MAJ_");
@@ -142,7 +141,7 @@ public class ProgressCalculatorTest {
         assertEquals(2365, courses.size());
     }
 
-    // ------------------------------------------------------------ honours majors
+    // Honours majors
 
     private static final String CS_MAJOR = "MAJ_HBSC_COMPUTER_SCIENCE";
 
@@ -219,7 +218,7 @@ public class ProgressCalculatorTest {
         assertFalse(suggestions.contains("CP264"));
     }
 
-    // ------------------------------------------------------------ helpers
+    // Helpers
 
     @Test
     public void levelAndSubjectAreDerivedFromTheCode() {
@@ -239,7 +238,7 @@ public class ProgressCalculatorTest {
         assertFalse(ProgressCalculator.isSenior("CP104"));
     }
 
-    // ------------------------------------------------------------ Computer Science Minor
+    // Computer Science Minor
 
     @Test
     public void csMinorWithNothingDone() {
@@ -322,7 +321,7 @@ public class ProgressCalculatorTest {
         assertTrue(p.unusedCompleted.size() >= 3);
     }
 
-    // ------------------------------------------------------------ other shapes
+    // Other shapes
 
     @Test
     public void uxMinorIsSevenRequiredCourses() {
@@ -437,7 +436,7 @@ public class ProgressCalculatorTest {
         assertFalse("200-level ST must not fill the 300-level group", g(p, 9).isComplete);
     }
 
-    // ------------------------------------------------------------ edge cases
+    // Edge cases
 
     @Test
     public void unknownCodesAndNullsAreIgnored() {
@@ -514,7 +513,7 @@ public class ProgressCalculatorTest {
         }
     }
 
-    // ------------------------------------------------------------ global invariants
+    // Checks that run on every program
 
     /**
      * For every program: tick every explicitly listed course, then check credits counted

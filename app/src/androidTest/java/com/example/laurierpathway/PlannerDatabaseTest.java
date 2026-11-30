@@ -93,7 +93,7 @@ public class PlannerDatabaseTest {
                 db.requirementDao(), DIRECT, DIRECT);
     }
 
-    // ------------------------------------------------------------ migration
+    // Migration
 
     /**
      * Builds a real version-1 database holding a student's progress and a bookmark, opens it
@@ -119,7 +119,8 @@ public class PlannerDatabaseTest {
         v1.close();
 
         db = Room.databaseBuilder(context, AppDatabase.class, MIGRATION_DB)
-                .addMigrations(AppDatabase.MIGRATION_1_2, AppDatabase.MIGRATION_2_3)
+                .addMigrations(AppDatabase.MIGRATION_1_2, AppDatabase.MIGRATION_2_3,
+                        AppDatabase.MIGRATION_3_4)
                 .build();
 
         // Opening runs both migrations and Room's schema validation against the v3 entities
@@ -153,7 +154,7 @@ public class PlannerDatabaseTest {
         assertEquals(1.0, cs.creditsEarned, 1e-9);   // CP104 + CP164, carried over from v1
     }
 
-    // ------------------------------------------------------------ seeding
+    // Seeding
 
     @Test
     public void seedingTheShippedAssetsLoadsEveryRequirement() {

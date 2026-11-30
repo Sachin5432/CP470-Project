@@ -11,245 +11,46 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
-import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
 /**
- * Degree Path Planner: turns a student's completed courses into a per-program
- * checklist with completed/remaining credits and courses.
+ * The Degree Path Planner logic. It takes the courses a student has completed and works
+ * out how far along they are in one program.
  *
- * Pure Java. No Android imports, so it is unit-testable with plain JUnit.
+ * A program is a list of requirement groups (rules), for example
+ *   "CP104 is required"  or  "1.5 credits of CP courses at 300 level or above".
  *
- * <h3>How the matching works</h3>
- * A program is a list of {@link RequirementGroup} rules. Each completed course is
- * allocated to <b>at most one</b> group. That single rule is what keeps the totals
- * honest: without it, a course like PS260 would count once as a "senior Psychology"
- * credit and again as a "Brain and Behaviour" credit, and a student with 2.0 credits
- * could show 3.0 of progress.
+ * The most important rule: each completed course counts toward ONE group only.
+ * Otherwise one course could fill two requirements and the progress bar would show
+ * more credits than the student really has.
  *
- * Allocation is greedy, most-constrained-group-first:
- * <ol>
- *   <li>REQUIRED groups - exactly one course can satisfy them, so they go first.</li>
- *   <li>ONE_OF groups, smallest course list first.</li>
- *   <li>CREDITS_FROM_LIST groups, smallest course list first.</li>
- *   <li>CREDITS_FROM_SUBJECT groups, highest minLevel first (a 300-level
- *       requirement is harder to fill than an any-level one).</li>
- * </ol>
- * Ties break on groupId so the result is deterministic.
+ * To decide which group gets which course, the strictest groups are filled first:
+ *   1. REQUIRED groups (only one course can fill them)
+ *   2. ONE_OF groups (shortest list first)
+ *   3. CREDITS_FROM_LIST groups (shortest list first)
+ *   4. CREDITS_FROM_SUBJECT groups (higher level first, so 300 level before any level)
+ *   5. ELECTIVE groups last, using whatever courses are left over
  *
- * Greedy is not guaranteed optimal in the general case, but it is optimal for every
- * program shape in the Laurier calendar, because the explicit-list groups are
- * disjoint from each other and the subject groups are nested (any-level is a
- * superset of senior). Processing the tighter group first therefore never starves
- * the looser one. {@code ProgressCalculatorTest} pins this with the Psychology
- * minor, which is the only program where the pools genuinely overlap.
- *
- * There is deliberately no prerequisite graph. Prerequisites tell a student what
- * order to take courses in; a checklist only answers what is left.
+ * The planner does not check prerequisites. It only answers "what is left to do?".
  */
 public final class ProgressCalculator {
 
-    /** Course numbers at or above this are "senior" in Laurier's terms. */
+    /** Courses numbered 200 or higher are "senior" courses at Laurier. */
     public static final int SENIOR_LEVEL = 200;
 
-    /** How many suggestions to list for an unfinished open-ended group. */
+    /** The most course suggestions to show under an unfinished group. */
     public static final int MAX_SUGGESTIONS = 8;
 
-    private ProgressCalculator() {}
+    /** Used when comparing credit numbers, because 0.1 + 0.2 is not exactly 0.3 in Java. */
+    private static final double TINY = 0.000000001;
 
-    /**
-     * Evaluates one program.
-     *
-     * @param program      the program; {@code totalCreditsRequired} drives the bar
-     * @param groups       its requirement groups, any order
-     * @param groupCourses groupId to the explicit course codes for that group
-     * @param allCourses   the full course catalogue, for subject/level pools
-     * @param completed    course codes the student has marked complete
-     * @param verified     whether these requirements came from the calendar
-     */
-    public static ProgramProgress calculate(Program program,
-                                            List<RequirementGroup> groups,
-                                            Map<String, List<String>> groupCourses,
-                                            List<Course> allCourses,
-                                            Set<String> completed,
-                                            boolean verified) {
-        ProgramProgress out = new ProgramProgress();
-        out.programId = program != null ? program.programId : "";
-        out.programTitle = program != null ? program.title : "";
-        out.creditsRequired = program != null ? program.totalCreditsRequired : 0.0;
-        out.requirementsVerified = verified;
-
-        Map<String, Course> byCode = new HashMap<>();
-        if (allCourses != null) {
-            for (Course c : allCourses) {
-                if (c != null && c.courseCode != null) {
-                    byCode.put(c.courseCode.trim().toUpperCase(), c);
-                }
-            }
-        }
-
-        // Completed courses that exist in the catalogue, deduplicated, stable order.
-        Set<String> pool = new LinkedHashSet<>();
-        if (completed != null) {
-            List<String> sorted = new ArrayList<>();
-            for (String code : completed) {
-                if (code == null) continue;
-                String k = code.trim().toUpperCase();
-                if (!k.isEmpty() && byCode.containsKey(k)) sorted.add(k);
-            }
-            Collections.sort(sorted);
-            pool.addAll(sorted);
-        }
-        // The pool is consumed during allocation; keep the full set for the suggestions.
-        final Set<String> completedKnown = new HashSet<>(pool);
-
-        List<RequirementGroup> ordered = new ArrayList<>();
-        if (groups != null) {
-            for (RequirementGroup g : groups) if (g != null) ordered.add(g);
-        }
-        if (ordered.isEmpty()) {
-            out.groupsTotal = 0;
-            out.unusedCompleted = new ArrayList<>(pool);
-            return out;
-        }
-
-        final Map<String, List<String>> gc = groupCourses != null
-                ? groupCourses : new HashMap<String, List<String>>();
-
-        // ---- allocation order ----
-        List<RequirementGroup> alloc = new ArrayList<>(ordered);
-        Collections.sort(alloc, new Comparator<RequirementGroup>() {
-            @Override public int compare(RequirementGroup a, RequirementGroup b) {
-                int ra = rank(a), rb = rank(b);
-                if (ra != rb) return ra - rb;
-                if (ra <= 2) {
-                    int sa = size(gc, a), sb = size(gc, b);
-                    if (sa != sb) return sa - sb;
-                } else if (ra == 3) {
-                    if (a.minLevel != b.minLevel) return b.minLevel - a.minLevel;
-                } else {
-                    int ya = a.year == 0 ? Integer.MAX_VALUE : a.year;
-                    int yb = b.year == 0 ? Integer.MAX_VALUE : b.year;
-                    if (ya != yb) return ya < yb ? -1 : 1;
-                }
-                return safe(a.groupId).compareTo(safe(b.groupId));
-            }
-        });
-
-        Map<String, GroupProgress> results = new HashMap<>();
-        List<RequirementGroup> electives = new ArrayList<>();
-
-        for (RequirementGroup g : alloc) {
-            if (isElective(g)) {
-                electives.add(g);   // filled after every other rule, below
-                continue;
-            }
-            GroupProgress gp = new GroupProgress();
-            gp.groupId = g.groupId;
-            gp.label = g.label;
-            gp.ruleType = g.ruleType;
-            gp.creditsNeeded = g.creditsNeeded;
-
-            List<String> eligible = eligibleCourses(g, gc, byCode);
-
-            // Pull from the shared pool until the group is filled.
-            for (String code : eligible) {
-                if (gp.creditsEarned >= g.creditsNeeded - 1e-9) break;
-                if (!pool.contains(code)) continue;
-                Course c = byCode.get(code);
-                double credits = c != null ? c.credits : 0.0;
-                if (credits <= 0) continue;
-                pool.remove(code);
-                gp.satisfiedBy.add(code);
-                gp.creditsEarned += credits;
-            }
-            // A course bigger than the group's need must not inflate the total.
-            if (gp.creditsEarned > g.creditsNeeded) gp.creditsEarned = g.creditsNeeded;
-            gp.isComplete = gp.creditsEarned >= g.creditsNeeded - 1e-9;
-
-            if (!gp.isComplete) {
-                for (String code : eligible) {
-                    if (gp.remainingOptions.size() >= MAX_SUGGESTIONS) break;
-                    // Never suggest a course the student already has. Any completed course
-                    // eligible here was taken by a stricter group (or this one), so
-                    // listing it under "still need" would be wrong.
-                    if (!completedKnown.contains(code)) gp.remainingOptions.add(code);
-                }
-            }
-            results.put(g.groupId, gp);
-        }
-
-        // ---- free electives: two passes ----
-        // Pass 1: each year's elective slot takes only courses of its own year, so a Year 1
-        // slot cannot swallow a 200-level course that Year 2's slot needs. Pass 2: whatever
-        // is left goes to any slot with room, any-year remainder last.
-        Map<String, GroupProgress> electiveProgress = new HashMap<>();
-        for (RequirementGroup g : electives) {
-            GroupProgress gp = new GroupProgress();
-            gp.groupId = g.groupId;
-            gp.label = g.label;
-            gp.ruleType = g.ruleType;
-            gp.creditsNeeded = g.creditsNeeded;
-            electiveProgress.put(g.groupId, gp);
-        }
-        for (int pass = 0; pass < 2; pass++) {
-            for (RequirementGroup g : electives) {
-                if (pass == 0 && g.year == 0) continue;
-                GroupProgress gp = electiveProgress.get(g.groupId);
-                for (String code : electiveAllocationOrder(g, byCode)) {
-                    if (gp.creditsEarned >= g.creditsNeeded - 1e-9) break;
-                    if (!pool.contains(code)) continue;
-                    if (pass == 0 && yearOf(code) != g.year) continue;
-                    Course c = byCode.get(code);
-                    double credits = c != null ? c.credits : 0.0;
-                    if (credits <= 0) continue;
-                    pool.remove(code);
-                    gp.satisfiedBy.add(code);
-                    gp.creditsEarned += credits;
-                }
-            }
-        }
-        for (RequirementGroup g : electives) {
-            GroupProgress gp = electiveProgress.get(g.groupId);
-            if (gp.creditsEarned > g.creditsNeeded) gp.creditsEarned = g.creditsNeeded;
-            gp.isComplete = gp.creditsEarned >= g.creditsNeeded - 1e-9;
-            if (!gp.isComplete) {
-                for (String code : electiveSuggestions(g, ordered, gc, byCode)) {
-                    if (gp.remainingOptions.size() >= MAX_SUGGESTIONS) break;
-                    if (!completedKnown.contains(code)) gp.remainingOptions.add(code);
-                }
-            }
-            results.put(g.groupId, gp);
-        }
-
-        // ---- assemble in display order ----
-        List<RequirementGroup> display = new ArrayList<>(ordered);
-        Collections.sort(display, new Comparator<RequirementGroup>() {
-            @Override public int compare(RequirementGroup a, RequirementGroup b) {
-                if (a.sortOrder != b.sortOrder) return a.sortOrder - b.sortOrder;
-                return safe(a.groupId).compareTo(safe(b.groupId));
-            }
-        });
-
-        double earned = 0.0;
-        int done = 0;
-        for (RequirementGroup g : display) {
-            GroupProgress gp = results.get(g.groupId);
-            if (gp == null) continue;
-            out.groups.add(gp);
-            earned += gp.creditsEarned;
-            if (gp.isComplete) done++;
-        }
-        out.groupsTotal = out.groups.size();
-        out.groupsComplete = done;
-        out.creditsEarned = Math.min(earned, out.creditsRequired);
-        out.unusedCompleted = new ArrayList<>(pool);
-        return out;
+    private ProgressCalculator() {
+        // Only static methods, so no objects are needed.
     }
 
-    /** Convenience overload: assumes requirements are verified. */
+    /** Same as the full version below, with verified set to true. */
     public static ProgramProgress calculate(Program program,
                                             List<RequirementGroup> groups,
                                             Map<String, List<String>> groupCourses,
@@ -259,176 +60,591 @@ public final class ProgressCalculator {
     }
 
     /**
-     * Every catalogue course that could satisfy this group, in a stable order.
-     * For explicit-list rules that is the stored list; for subject rules it is
-     * derived from the catalogue by prefix and level window.
+     * Works out the student's progress in one program.
+     *
+     * @param program      the program (its totalCreditsRequired fills the progress bar)
+     * @param groups       the program's requirement groups
+     * @param groupCourses for each group id, the list of courses named for that group
+     * @param allCourses   every course in the catalogue
+     * @param completed    the course codes the student has ticked as completed
+     * @param verified     true if the requirements came from the academic calendar
      */
-    public static List<String> eligibleCourses(RequirementGroup g,
+    public static ProgramProgress calculate(Program program,
+                                            List<RequirementGroup> groups,
+                                            Map<String, List<String>> groupCourses,
+                                            List<Course> allCourses,
+                                            Set<String> completed,
+                                            boolean verified) {
+        ProgramProgress result = new ProgramProgress();
+        result.requirementsVerified = verified;
+        if (program != null) {
+            result.programId = program.programId;
+            result.programTitle = program.title;
+            result.creditsRequired = program.totalCreditsRequired;
+        } else {
+            result.programId = "";
+            result.programTitle = "";
+            result.creditsRequired = 0.0;
+        }
+
+        if (groupCourses == null) {
+            groupCourses = new HashMap<>();
+        }
+
+        // Step 1: look up every course by its code.
+        Map<String, Course> catalogue = buildCatalogue(allCourses);
+
+        // Step 2: the completed courses that are in the catalogue, in alphabetical order.
+        // "unused" starts with all of them. A course is removed once a group uses it.
+        List<String> unused = completedCoursesInCatalogue(completed, catalogue);
+        Set<String> allCompleted = new HashSet<>(unused);
+
+        // Step 3: the groups, skipping any null entries.
+        List<RequirementGroup> realGroups = new ArrayList<>();
+        if (groups != null) {
+            for (RequirementGroup group : groups) {
+                if (group != null) {
+                    realGroups.add(group);
+                }
+            }
+        }
+        if (realGroups.isEmpty()) {
+            result.groupsTotal = 0;
+            result.unusedCompleted = new ArrayList<>(unused);
+            return result;
+        }
+
+        // Step 4: fill the groups, strictest first. Electives wait until the end.
+        List<RequirementGroup> fillOrder = sortByFillOrder(realGroups, groupCourses);
+        Map<String, GroupProgress> progressByGroup = new HashMap<>();
+        List<RequirementGroup> electives = new ArrayList<>();
+
+        for (RequirementGroup group : fillOrder) {
+            if (isElective(group)) {
+                electives.add(group);
+                continue;
+            }
+            List<String> eligible = eligibleCourses(group, groupCourses, catalogue);
+            GroupProgress progress = newGroupProgress(group);
+            takeCourses(progress, group, eligible, unused, catalogue, false);
+            finishGroup(progress, group, eligible, allCompleted);
+            progressByGroup.put(group.groupId, progress);
+        }
+
+        // Step 5: fill the elective groups with the leftover courses.
+        fillElectives(electives, realGroups, groupCourses, catalogue, unused, allCompleted,
+                progressByGroup);
+
+        // Step 6: put the groups back in display order and add up the totals.
+        List<RequirementGroup> displayOrder = sortByDisplayOrder(realGroups);
+        double creditsEarned = 0.0;
+        int groupsComplete = 0;
+
+        for (RequirementGroup group : displayOrder) {
+            GroupProgress progress = progressByGroup.get(group.groupId);
+            if (progress == null) {
+                continue;
+            }
+            result.groups.add(progress);
+            creditsEarned = creditsEarned + progress.creditsEarned;
+            if (progress.isComplete) {
+                groupsComplete++;
+            }
+        }
+
+        result.groupsTotal = result.groups.size();
+        result.groupsComplete = groupsComplete;
+        result.creditsEarned = Math.min(creditsEarned, result.creditsRequired);
+        result.unusedCompleted = new ArrayList<>(unused);
+        return result;
+    }
+
+    // Calculate() steps
+
+    /** Makes a map from upper case course code to Course. */
+    private static Map<String, Course> buildCatalogue(List<Course> allCourses) {
+        Map<String, Course> catalogue = new HashMap<>();
+        if (allCourses == null) {
+            return catalogue;
+        }
+        for (Course course : allCourses) {
+            if (course != null && course.courseCode != null) {
+                String code = course.courseCode.trim().toUpperCase();
+                catalogue.put(code, course);
+            }
+        }
+        return catalogue;
+    }
+
+    /** The completed course codes that exist in the catalogue, upper case, sorted, no repeats. */
+    private static List<String> completedCoursesInCatalogue(Set<String> completed,
+                                                            Map<String, Course> catalogue) {
+        List<String> codes = new ArrayList<>();
+        if (completed == null) {
+            return codes;
+        }
+        for (String code : completed) {
+            if (code == null) {
+                continue;
+            }
+            String cleanCode = code.trim().toUpperCase();
+            boolean known = catalogue.containsKey(cleanCode);
+            if (!cleanCode.isEmpty() && known && !codes.contains(cleanCode)) {
+                codes.add(cleanCode);
+            }
+        }
+        Collections.sort(codes);
+        return codes;
+    }
+
+    /** A new, empty progress record for one group. */
+    private static GroupProgress newGroupProgress(RequirementGroup group) {
+        GroupProgress progress = new GroupProgress();
+        progress.groupId = group.groupId;
+        progress.label = group.label;
+        progress.ruleType = group.ruleType;
+        progress.creditsNeeded = group.creditsNeeded;
+        return progress;
+    }
+
+    /**
+     * Moves courses from "unused" into a group until the group has enough credits.
+     *
+     * @param onlyGroupYear if true, only courses from the group's own year are taken
+     */
+    private static void takeCourses(GroupProgress progress, RequirementGroup group,
+                                    List<String> candidates, List<String> unused,
+                                    Map<String, Course> catalogue, boolean onlyGroupYear) {
+        for (String code : candidates) {
+            boolean groupIsFull = progress.creditsEarned >= group.creditsNeeded - TINY;
+            if (groupIsFull) {
+                break;
+            }
+            if (!unused.contains(code)) {
+                continue;   // not completed, or already used by another group
+            }
+            if (onlyGroupYear && yearOf(code) != group.year) {
+                continue;
+            }
+
+            Course course = catalogue.get(code);
+            double credits = 0.0;
+            if (course != null) {
+                credits = course.credits;
+            }
+            if (credits <= 0) {
+                continue;
+            }
+
+            unused.remove(code);
+            progress.satisfiedBy.add(code);
+            progress.creditsEarned = progress.creditsEarned + credits;
+        }
+    }
+
+    /**
+     * Caps the group's credits, marks it complete or not, and for an unfinished group
+     * lists some courses that could still fill it.
+     */
+    private static void finishGroup(GroupProgress progress, RequirementGroup group,
+                                    List<String> suggestions, Set<String> allCompleted) {
+        // A 1.0 credit course in a 0.5 credit group must not count as 1.0.
+        if (progress.creditsEarned > group.creditsNeeded) {
+            progress.creditsEarned = group.creditsNeeded;
+        }
+        progress.isComplete = progress.creditsEarned >= group.creditsNeeded - TINY;
+
+        if (progress.isComplete) {
+            return;
+        }
+        for (String code : suggestions) {
+            if (progress.remainingOptions.size() >= MAX_SUGGESTIONS) {
+                break;
+            }
+            // Never suggest a course the student has already completed.
+            if (!allCompleted.contains(code)) {
+                progress.remainingOptions.add(code);
+            }
+        }
+    }
+
+    /**
+     * Fills the elective groups in two rounds.
+     * Round 1: a group for a specific year only takes courses from that year, so the
+     *          Year 1 electives cannot use up a 200 level course that Year 2 needs.
+     * Round 2: any course still left goes to any elective group that has room.
+     */
+    private static void fillElectives(List<RequirementGroup> electives,
+                                      List<RequirementGroup> allGroups,
+                                      Map<String, List<String>> groupCourses,
+                                      Map<String, Course> catalogue,
+                                      List<String> unused,
+                                      Set<String> allCompleted,
+                                      Map<String, GroupProgress> progressByGroup) {
+        Map<String, GroupProgress> electiveProgress = new HashMap<>();
+        for (RequirementGroup group : electives) {
+            electiveProgress.put(group.groupId, newGroupProgress(group));
+        }
+
+        // Round 1: same year only (groups with no year are skipped here).
+        for (RequirementGroup group : electives) {
+            if (group.year == 0) {
+                continue;
+            }
+            List<String> candidates = electiveAllocationOrder(group, catalogue);
+            takeCourses(electiveProgress.get(group.groupId), group, candidates, unused,
+                    catalogue, true);
+        }
+
+        // Round 2: any year.
+        for (RequirementGroup group : electives) {
+            List<String> candidates = electiveAllocationOrder(group, catalogue);
+            takeCourses(electiveProgress.get(group.groupId), group, candidates, unused,
+                    catalogue, false);
+        }
+
+        for (RequirementGroup group : electives) {
+            GroupProgress progress = electiveProgress.get(group.groupId);
+            List<String> suggestions = electiveSuggestions(group, allGroups, groupCourses, catalogue);
+            finishGroup(progress, group, suggestions, allCompleted);
+            progressByGroup.put(group.groupId, progress);
+        }
+    }
+
+    /** The groups sorted strictest first (see the class comment). */
+    private static List<RequirementGroup> sortByFillOrder(List<RequirementGroup> groups,
+                                                          final Map<String, List<String>> groupCourses) {
+        List<RequirementGroup> sorted = new ArrayList<>(groups);
+        Collections.sort(sorted, new Comparator<RequirementGroup>() {
+            @Override
+            public int compare(RequirementGroup a, RequirementGroup b) {
+                int rankA = fillRank(a);
+                int rankB = fillRank(b);
+                if (rankA != rankB) {
+                    return rankA - rankB;
+                }
+
+                if (rankA <= 2) {
+                    // REQUIRED, ONE_OF, CREDITS_FROM_LIST: shorter course list first.
+                    int sizeA = listSize(groupCourses, a);
+                    int sizeB = listSize(groupCourses, b);
+                    if (sizeA != sizeB) {
+                        return Integer.compare(sizeA, sizeB);
+                    }
+                } else if (rankA == 3) {
+                    // CREDITS_FROM_SUBJECT: higher minimum level first.
+                    if (a.minLevel != b.minLevel) {
+                        return b.minLevel - a.minLevel;
+                    }
+                } else {
+                    // ELECTIVE: earlier year first, "any year" (0) last.
+                    int yearA = a.year;
+                    int yearB = b.year;
+                    if (yearA == 0) {
+                        yearA = Integer.MAX_VALUE;
+                    }
+                    if (yearB == 0) {
+                        yearB = Integer.MAX_VALUE;
+                    }
+                    if (yearA != yearB) {
+                        return Integer.compare(yearA, yearB);
+                    }
+                }
+                return notNull(a.groupId).compareTo(notNull(b.groupId));
+            }
+        });
+        return sorted;
+    }
+
+    /** The groups in the order the program lists them. */
+    private static List<RequirementGroup> sortByDisplayOrder(List<RequirementGroup> groups) {
+        List<RequirementGroup> sorted = new ArrayList<>(groups);
+        Collections.sort(sorted, new Comparator<RequirementGroup>() {
+            @Override
+            public int compare(RequirementGroup a, RequirementGroup b) {
+                if (a.sortOrder != b.sortOrder) {
+                    return a.sortOrder - b.sortOrder;
+                }
+                return notNull(a.groupId).compareTo(notNull(b.groupId));
+            }
+        });
+        return sorted;
+    }
+
+    /** 0 = REQUIRED, 1 = ONE_OF, 2 = CREDITS_FROM_LIST, 3 = CREDITS_FROM_SUBJECT, 4 = ELECTIVE. */
+    private static int fillRank(RequirementGroup group) {
+        String type = notNull(group.ruleType);
+        if (type.equals(RequirementGroup.RULE_REQUIRED)) {
+            return 0;
+        }
+        if (type.equals(RequirementGroup.RULE_ONE_OF)) {
+            return 1;
+        }
+        if (type.equals(RequirementGroup.RULE_CREDITS_FROM_LIST)) {
+            return 2;
+        }
+        if (type.equals(RequirementGroup.RULE_ELECTIVE)) {
+            return 4;
+        }
+        return 3;
+    }
+
+    /** How many courses a group names (a very large number if it names none). */
+    private static int listSize(Map<String, List<String>> groupCourses, RequirementGroup group) {
+        List<String> list = groupCourses.get(group.groupId);
+        if (list == null) {
+            return Integer.MAX_VALUE;
+        }
+        return list.size();
+    }
+
+    // Which courses fit a group
+
+    /**
+     * Every catalogue course that could count toward this group, in a fixed order.
+     * For a group with a named list, that is the list.
+     * For a subject group, it is every course in the subject within the level limits.
+     */
+    public static List<String> eligibleCourses(RequirementGroup group,
                                                Map<String, List<String>> groupCourses,
-                                               Map<String, Course> byCode) {
-        List<String> out = new ArrayList<>();
-        if (g == null) return out;
-
-        if (isElective(g)) {
-            return electiveAllocationOrder(g, byCode);
+                                               Map<String, Course> catalogue) {
+        List<String> result = new ArrayList<>();
+        if (group == null) {
+            return result;
         }
 
-        if (RequirementGroup.RULE_CREDITS_FROM_SUBJECT.equals(g.ruleType)) {
-            Set<String> subjects = new HashSet<>();
-            for (String s : safe(g.subject).split("\\|")) {
-                String t = s.trim().toUpperCase();
-                if (!t.isEmpty()) subjects.add(t);
-            }
-            List<String> hits = new ArrayList<>();
-            for (String code : byCode.keySet()) {
-                if (!subjects.contains(subjectOf(code))) continue;
-                int lvl = levelOf(code);
-                if (lvl <= 0) continue;
-                if (g.minLevel > 0 && lvl < g.minLevel) continue;
-                if (g.maxLevel > 0 && lvl > g.maxLevel) continue;
-                hits.add(code);
-            }
-            Collections.sort(hits);
-            return hits;
+        if (isElective(group)) {
+            return electiveAllocationOrder(group, catalogue);
         }
 
-        List<String> listed = groupCourses.get(g.groupId);
-        if (listed != null) {
-            for (String code : listed) {
-                if (code == null) continue;
-                String k = code.trim().toUpperCase();
-                if (!k.isEmpty() && byCode.containsKey(k) && !out.contains(k)) out.add(k);
+        if (RequirementGroup.RULE_CREDITS_FROM_SUBJECT.equals(group.ruleType)) {
+            List<String> subjects = splitSubjects(group.subject);
+            for (String code : catalogue.keySet()) {
+                boolean rightSubject = subjects.contains(subjectOf(code));
+                int level = levelOf(code);
+                if (rightSubject && level > 0 && isInLevelRange(level, group)) {
+                    result.add(code);
+                }
+            }
+            Collections.sort(result);
+            return result;
+        }
+
+        // A group with a named list of courses.
+        List<String> listed = groupCourses.get(group.groupId);
+        if (listed == null) {
+            return result;
+        }
+        for (String code : listed) {
+            if (code == null) {
+                continue;
+            }
+            String cleanCode = code.trim().toUpperCase();
+            boolean known = catalogue.containsKey(cleanCode);
+            if (!cleanCode.isEmpty() && known && !result.contains(cleanCode)) {
+                result.add(cleanCode);
             }
         }
-        return out;
+        return result;
     }
 
-    /** True for a free-elective group (any course counts). */
-    public static boolean isElective(RequirementGroup g) {
-        return g != null && RequirementGroup.RULE_ELECTIVE.equals(g.ruleType);
-    }
-
-    /** The year band a course is normally taken in: 1..4 from its number, 400+ is 4, 0 if none. */
-    public static int yearOf(String courseCode) {
-        int level = levelOf(courseCode);
-        return level <= 0 ? 0 : Math.min(4, level / 100);
+    /** True for a free elective group (any course counts). */
+    public static boolean isElective(RequirementGroup group) {
+        return group != null && RequirementGroup.RULE_ELECTIVE.equals(group.ruleType);
     }
 
     /**
-     * Allocation order for a free-elective group: every catalogue course inside its level
-     * window, with courses of the group's own year first so a Year 2 elective slot takes
-     * a 200-level course before a 100-level one.
+     * The order an elective group takes courses in: every course within its level limits,
+     * with courses from the group's own year first.
      */
-    static List<String> electiveAllocationOrder(RequirementGroup g, Map<String, Course> byCode) {
-        List<String> same = new ArrayList<>(), other = new ArrayList<>();
-        for (String code : byCode.keySet()) {
-            int lvl = levelOf(code);
-            if (g.minLevel > 0 && lvl < g.minLevel) continue;
-            if (g.maxLevel > 0 && lvl > g.maxLevel) continue;
-            (g.year > 0 && yearOf(code) == g.year ? same : other).add(code);
+    static List<String> electiveAllocationOrder(RequirementGroup group, Map<String, Course> catalogue) {
+        List<String> sameYear = new ArrayList<>();
+        List<String> otherYears = new ArrayList<>();
+
+        for (String code : catalogue.keySet()) {
+            int level = levelOf(code);
+            if (!isInLevelRange(level, group)) {
+                continue;
+            }
+            if (group.year > 0 && yearOf(code) == group.year) {
+                sameYear.add(code);
+            } else {
+                otherYears.add(code);
+            }
         }
-        Collections.sort(same);
-        Collections.sort(other);
-        same.addAll(other);
-        return same;
+
+        Collections.sort(sameYear);
+        Collections.sort(otherYears);
+
+        List<String> result = new ArrayList<>(sameYear);
+        result.addAll(otherYears);
+        return result;
     }
 
     /**
-     * Related courses to suggest for a free-elective group: courses in the major's own
-     * subjects ({@code g.subject}), in the group's year when it has one, that the program
-     * does not already require or list elsewhere - "electives related to the major".
+     * Courses to suggest for an unfinished elective group: courses in the major's own
+     * subjects that the program does not already name somewhere else.
+     * If the group belongs to a year, only that year's courses are suggested.
      */
-    public static List<String> electiveSuggestions(RequirementGroup g,
+    public static List<String> electiveSuggestions(RequirementGroup group,
                                                    List<RequirementGroup> programGroups,
                                                    Map<String, List<String>> groupCourses,
-                                                   Map<String, Course> byCode) {
-        List<String> out = new ArrayList<>();
-        if (g == null) return out;
-        // Ordered: the major's main subject first (g.subject lists it first).
-        final List<String> subjects = new ArrayList<>();
-        for (String s : safe(g.subject).split("\\|")) {
-            String t = s.trim().toUpperCase();
-            if (!t.isEmpty() && !subjects.contains(t)) subjects.add(t);
+                                                   Map<String, Course> catalogue) {
+        List<String> result = new ArrayList<>();
+        if (group == null) {
+            return result;
         }
-        if (subjects.isEmpty()) return out;
-        Set<String> listedElsewhere = new HashSet<>();
+
+        // The major's subjects, main subject first.
+        final List<String> subjects = splitSubjects(group.subject);
+        if (subjects.isEmpty()) {
+            return result;
+        }
+
+        // Every course the program already names in one of its groups.
+        Set<String> alreadyNamed = new HashSet<>();
         if (programGroups != null && groupCourses != null) {
             for (RequirementGroup other : programGroups) {
-                List<String> l = groupCourses.get(other.groupId);
-                if (l != null) for (String c : l) listedElsewhere.add(c.trim().toUpperCase());
+                List<String> list = groupCourses.get(other.groupId);
+                if (list == null) {
+                    continue;
+                }
+                for (String code : list) {
+                    alreadyNamed.add(code.trim().toUpperCase());
+                }
             }
         }
-        for (String code : byCode.keySet()) {
-            if (!subjects.contains(subjectOf(code))) continue;
-            if (listedElsewhere.contains(code)) continue;
-            int lvl = levelOf(code);
-            if (lvl <= 0) continue;
-            if (g.minLevel > 0 && lvl < g.minLevel) continue;
-            if (g.maxLevel > 0 && lvl > g.maxLevel) continue;
-            if (g.year > 0 && yearOf(code) != g.year) continue;
-            out.add(code);
+
+        for (String code : catalogue.keySet()) {
+            if (!subjects.contains(subjectOf(code))) {
+                continue;
+            }
+            if (alreadyNamed.contains(code)) {
+                continue;
+            }
+            int level = levelOf(code);
+            if (level <= 0 || !isInLevelRange(level, group)) {
+                continue;
+            }
+            if (group.year > 0 && yearOf(code) != group.year) {
+                continue;
+            }
+            result.add(code);
         }
-        Collections.sort(out, new Comparator<String>() {
-            @Override public int compare(String a, String b) {
-                int sa = subjects.indexOf(subjectOf(a)), sb = subjects.indexOf(subjectOf(b));
-                if (sa != sb) return sa - sb;
+
+        // Main subject first, then by course code.
+        Collections.sort(result, new Comparator<String>() {
+            @Override
+            public int compare(String a, String b) {
+                int subjectA = subjects.indexOf(subjectOf(a));
+                int subjectB = subjects.indexOf(subjectOf(b));
+                if (subjectA != subjectB) {
+                    return subjectA - subjectB;
+                }
                 return a.compareTo(b);
             }
         });
-        return out;
+        return result;
     }
 
-    /** Leading letters of a course code: "CP104" to "CP", "SOJE100" to "SOJE". */
+    /** True if the level is inside the group's min and max level (0 means no limit). */
+    private static boolean isInLevelRange(int level, RequirementGroup group) {
+        if (group.minLevel > 0 && level < group.minLevel) {
+            return false;
+        }
+        if (group.maxLevel > 0 && level > group.maxLevel) {
+            return false;
+        }
+        return true;
+    }
+
+    /** Splits "MA|ST" into ["MA", "ST"], upper case, no blanks or repeats. */
+    private static List<String> splitSubjects(String subjectText) {
+        List<String> subjects = new ArrayList<>();
+        String[] parts = notNull(subjectText).split("\\|");
+        for (String part : parts) {
+            String subject = part.trim().toUpperCase();
+            if (!subject.isEmpty() && !subjects.contains(subject)) {
+                subjects.add(subject);
+            }
+        }
+        return subjects;
+    }
+
+    // Course code helpers
+
+    /** The year a course is usually taken in: CP104 is 1, ST362 is 3, 400 and up is 4, 0 if unknown. */
+    public static int yearOf(String courseCode) {
+        int level = levelOf(courseCode);
+        if (level <= 0) {
+            return 0;
+        }
+        int year = level / 100;
+        if (year > 4) {
+            year = 4;
+        }
+        return year;
+    }
+
+    /** The letters at the start of a course code: "CP104" gives "CP", "SOJE100" gives "SOJE". */
     public static String subjectOf(String courseCode) {
-        if (courseCode == null) return "";
-        String s = courseCode.trim().toUpperCase();
+        if (courseCode == null) {
+            return "";
+        }
+        String code = courseCode.trim().toUpperCase();
         int i = 0;
-        while (i < s.length() && Character.isLetter(s.charAt(i))) i++;
-        return s.substring(0, i);
+        while (i < code.length() && Character.isLetter(code.charAt(i))) {
+            i++;
+        }
+        return code.substring(0, i);
     }
 
-    /**
-     * Level band of a course: "CP104" to 100, "ST362" to 300.
-     * Returns 0 when the code carries no number.
-     */
+    /** The level of a course: "CP104" gives 100, "ST362" gives 300. Returns 0 if there is no number. */
     public static int levelOf(String courseCode) {
-        if (courseCode == null) return 0;
-        String s = courseCode.trim().toUpperCase();
-        int i = 0;
-        while (i < s.length() && Character.isLetter(s.charAt(i))) i++;
-        int j = i;
-        while (j < s.length() && Character.isDigit(s.charAt(j))) j++;
-        if (j == i) return 0;
+        if (courseCode == null) {
+            return 0;
+        }
+        String code = courseCode.trim().toUpperCase();
+
+        // Skip the letters at the start.
+        int start = 0;
+        while (start < code.length() && Character.isLetter(code.charAt(start))) {
+            start++;
+        }
+        // Read the digits that follow.
+        int end = start;
+        while (end < code.length() && Character.isDigit(code.charAt(end))) {
+            end++;
+        }
+        if (end == start) {
+            return 0;   // no number in the code
+        }
+
+        int number;
         try {
-            int n = Integer.parseInt(s.substring(i, j));
-            if (n <= 0) return 0;
-            while (n >= 1000) n /= 10;
-            return (n / 100) * 100;
+            number = Integer.parseInt(code.substring(start, end));
         } catch (NumberFormatException e) {
             return 0;
         }
+        if (number <= 0) {
+            return 0;
+        }
+        // Use only the first three digits, so 1234 is treated like 123.
+        while (number >= 1000) {
+            number = number / 10;
+        }
+        return (number / 100) * 100;
     }
 
-    /** True when the course number is 200 or above. */
+    /** True when the course number is 200 or higher. */
     public static boolean isSenior(String courseCode) {
         return levelOf(courseCode) >= SENIOR_LEVEL;
     }
 
-    private static int rank(RequirementGroup g) {
-        String t = safe(g.ruleType);
-        if (RequirementGroup.RULE_REQUIRED.equals(t)) return 0;
-        if (RequirementGroup.RULE_ONE_OF.equals(t)) return 1;
-        if (RequirementGroup.RULE_CREDITS_FROM_LIST.equals(t)) return 2;
-        if (RequirementGroup.RULE_ELECTIVE.equals(t)) return 4;
-        return 3;
-    }
-
-    private static int size(Map<String, List<String>> gc, RequirementGroup g) {
-        List<String> l = gc.get(g.groupId);
-        return l == null ? Integer.MAX_VALUE : l.size();
-    }
-
-    private static String safe(String s) {
-        return s == null ? "" : s;
+    private static String notNull(String text) {
+        if (text == null) {
+            return "";
+        }
+        return text;
     }
 }

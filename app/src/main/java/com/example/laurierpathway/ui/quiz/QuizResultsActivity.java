@@ -15,7 +15,6 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.laurierpathway.PathwaysApp;
 import com.example.laurierpathway.R;
-import com.example.laurierpathway.controller.QuizQuestionBank;
 import com.example.laurierpathway.controller.QuizScorer;
 import com.example.laurierpathway.data.model.CourseMatch;
 import com.example.laurierpathway.data.model.Program;
@@ -34,30 +33,36 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * Quiz results (Issue #5): the top three program matches, the student's strongest interest
- * tags, and a few courses the same scoring formula likes.
- *
- * <p>Reporting the strongest tags alongside the percentages mirrors how published interest
- * inventories present a profile - the O*NET Interest Profiler lists each person's three
- * highest-scoring types in rank order - and it stops the match numbers looking arbitrary.
+ * The quiz results screen. It shows:
+ *   the student's three strongest interests,
+ *   the subjects they rated Strong or better,
+ *   their top three program matches (each can be saved or opened),
+ *   a few courses from the best match that they might like.
  */
 public class QuizResultsActivity extends AppCompatActivity {
 
     private static final String TAG = QuizResultsActivity.class.getSimpleName();
 
+    /** How many course suggestions to show. */
     private static final int SUGGESTED_COURSE_COUNT = 6;
 
-    private int[] responses;
+    /** Shown when there is nothing to show in a section. */
+    private static final String NOTHING = "None";
+
+    // Sent here by the quiz screen.
+    private int[] answers;
     private ArrayList<String> matchIds;
     private int[] matchScores;
 
-    private LinearLayout matchContainer;
-    private TextView strengthsView;
-    private TextView subjectsView;
-    private TextView coursesView;
+    private LinearLayout matchList;
+    private TextView strengthsText;
+    private TextView subjectsText;
+    private TextView coursesText;
 
     private PathwaysRepository repository;
-    private final Set<String> bookmarked = new HashSet<>();
+
+    /** The programs the student saved on this screen. */
+    private final Set<String> savedPrograms = new HashSet<>();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -65,33 +70,35 @@ public class QuizResultsActivity extends AppCompatActivity {
         setContentView(R.layout.activity_quiz_results);
         BackNav.install(this);
 
-        matchContainer = findViewById(R.id.ll_results_matches);
-        strengthsView  = findViewById(R.id.tv_results_strengths);
-        subjectsView   = findViewById(R.id.tv_results_subjects);
-        coursesView    = findViewById(R.id.tv_results_courses);
-        repository     = PathwaysApp.getRepository(this);
+        matchList = findViewById(R.id.ll_results_matches);
+        strengthsText = findViewById(R.id.tv_results_strengths);
+        subjectsText = findViewById(R.id.tv_results_subjects);
+        coursesText = findViewById(R.id.tv_results_courses);
+        repository = PathwaysApp.getRepository(this);
 
         Intent intent = getIntent();
-        matchIds    = intent.getStringArrayListExtra(NavContract.EXTRA_MATCH_IDS);
+        matchIds = intent.getStringArrayListExtra(NavContract.EXTRA_MATCH_IDS);
         matchScores = intent.getIntArrayExtra(NavContract.EXTRA_MATCH_SCORES);
-        responses   = intent.getIntArrayExtra(NavContract.EXTRA_QUIZ_RESPONSES);
+        answers = intent.getIntArrayExtra(NavContract.EXTRA_QUIZ_RESPONSES);
 
-        findViewById(R.id.btn_results_retake).setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                startActivity(new Intent(QuizResultsActivity.this, QuizActivity.class));
-                finish();
-            }
+        Button retakeButton = findViewById(R.id.btn_results_retake);
+        retakeButton.setOnClickListener(v -> {
+            startActivity(new Intent(this, QuizActivity.class));
+            finish();
         });
 
-        if (matchIds == null || matchIds.isEmpty() || matchScores == null
-                || matchScores.length != matchIds.size()) {
-            Log.w(TAG, "Launched without a usable match list");
-            showEmptyState();
-        } else {
-            renderStrengths();
-            loadPrograms();
+        boolean hasMatches = matchIds != null
+                && !matchIds.isEmpty()
+                && matchScores != null
+                && matchScores.length == matchIds.size();
+
+        if (hasMatches) {
+            showStrengths();
+            loadMatchedPrograms();
             loadSuggestedCourses();
+        } else {
+            Log.w(TAG, "Opened without any matches");
+            showEmptyScreen();
         }
 
         BottomNavHelper.setup(this, BottomNavHelper.TAB_QUIZ);
@@ -103,76 +110,80 @@ public class QuizResultsActivity extends AppCompatActivity {
         BottomNavHelper.setup(this, BottomNavHelper.TAB_QUIZ);
     }
 
-    private void showEmptyState() {
+    private void showEmptyScreen() {
         TextView subtitle = findViewById(R.id.tv_results_subtitle);
         subtitle.setText(R.string.quiz_results_empty);
-        strengthsView.setText("-");
-        subjectsView.setText("-");
-        coursesView.setText("-");
+        strengthsText.setText(NOTHING);
+        subjectsText.setText(NOTHING);
+        coursesText.setText(NOTHING);
     }
 
-    // ------------------------------------------------------------ strengths
+    // Strongest interests and subjects
 
-    private void renderStrengths() {
-        if (responses == null) {
-            strengthsView.setText("-");
-            subjectsView.setText("-");
+    private void showStrengths() {
+        if (answers == null) {
+            strengthsText.setText(NOTHING);
+            subjectsText.setText(NOTHING);
             return;
         }
-        try {
-            Map<String, Integer> interest = QuizScorer.toInterest(responses);
-            List<String> strongest = QuizScorer.strongestTags(responses, 3);
-            StringBuilder sb = new StringBuilder();
-            for (int i = 0; i < strongest.size(); i++) {
-                String tag = strongest.get(i);
-                if (i > 0) sb.append("   ·   ");
-                sb.append(tag)
-                  .append(' ')
-                  .append(QuizScorer.tagPercent(interest, tag))
-                  .append('%');
-            }
-            strengthsView.setText(sb.toString());
 
-            List<String> subjects = QuizScorer.strongSubjects(responses, 4);
-            if (subjects.isEmpty()) {
-                subjectsView.setText(R.string.quiz_results_no_strong_subjects);
+        try {
+            // For example: "DESIGN 100%   ·   TECH 75%   ·   ARTS 46%"
+            Map<String, Integer> tagScores = QuizScorer.toInterest(answers);
+            List<String> topTags = QuizScorer.strongestTags(answers, 3);
+            String text = "";
+            for (int i = 0; i < topTags.size(); i++) {
+                String tag = topTags.get(i);
+                if (i > 0) {
+                    text = text + "   ·   ";
+                }
+                text = text + tag + " " + QuizScorer.tagPercent(tagScores, tag) + "%";
+            }
+            strengthsText.setText(text);
+
+            List<String> strongSubjects = QuizScorer.strongSubjects(answers, 4);
+            if (strongSubjects.isEmpty()) {
+                subjectsText.setText(R.string.quiz_results_no_strong_subjects);
             } else {
-                subjectsView.setText(join(subjects));
+                subjectsText.setText(joinWithCommas(strongSubjects));
             }
         } catch (IllegalArgumentException e) {
-            Log.w(TAG, "Bad response array passed to results", e);
-            strengthsView.setText("-");
-            subjectsView.setText("-");
+            Log.w(TAG, "The answers sent to the results screen were not valid", e);
+            strengthsText.setText(NOTHING);
+            subjectsText.setText(NOTHING);
         }
     }
 
-    // ------------------------------------------------------------ matches
+    // Program matches
 
-    private void loadPrograms() {
+    private void loadMatchedPrograms() {
         repository.getAllPrograms(new DataCallback<List<Program>>() {
             @Override
             public void onSuccess(List<Program> programs) {
-                if (isFinishing() || isDestroyed()) return;
-                if (programs == null) {
-                    showEmptyState();
+                if (isFinishing() || isDestroyed()) {
                     return;
                 }
-                // Keep the ranked order from the quiz, not the database order.
-                List<Program> ordered = new ArrayList<>();
+                if (programs == null) {
+                    showEmptyScreen();
+                    return;
+                }
+
+                // Put the programs in the same order as the quiz ranked them.
+                List<Program> matchedPrograms = new ArrayList<>();
                 for (String id : matchIds) {
-                    for (Program p : programs) {
-                        if (p != null && id.equals(p.programId)) {
-                            ordered.add(p);
-                            break;
-                        }
+                    Program program = findProgram(programs, id);
+                    if (program != null) {
+                        matchedPrograms.add(program);
                     }
                 }
-                renderMatches(ordered);
+                showMatches(matchedPrograms);
             }
 
             @Override
             public void onError(Exception e) {
-                if (isFinishing() || isDestroyed()) return;
+                if (isFinishing() || isDestroyed()) {
+                    return;
+                }
                 Log.e(TAG, "Failed to load matched programs", e);
                 Toast.makeText(QuizResultsActivity.this, R.string.quiz_error_results,
                         Toast.LENGTH_LONG).show();
@@ -180,143 +191,195 @@ public class QuizResultsActivity extends AppCompatActivity {
         });
     }
 
-    private void renderMatches(List<Program> programs) {
-        matchContainer.removeAllViews();
-        LayoutInflater inflater = LayoutInflater.from(this);
+    /** Finds a program by id in a list, or returns null. */
+    private static Program findProgram(List<Program> programs, String programId) {
+        for (Program program : programs) {
+            if (program != null && programId.equals(program.programId)) {
+                return program;
+            }
+        }
+        return null;
+    }
 
+    private void showMatches(List<Program> programs) {
+        matchList.removeAllViews();
         for (int i = 0; i < programs.size(); i++) {
-            final Program program = programs.get(i);
-            int percent = i < matchScores.length ? matchScores[i] : 0;
-
-            View card = inflater.inflate(R.layout.item_program_match, matchContainer, false);
-
-            ((TextView) card.findViewById(R.id.tv_match_badge))
-                    .setText(getString(R.string.quiz_match_percent, percent));
-            ((TextView) card.findViewById(R.id.tv_match_type))
-                    .setText(program.type == null ? "" : program.type);
-            ((TextView) card.findViewById(R.id.tv_match_title))
-                    .setText(program.title == null ? program.programId : program.title);
-            ((TextView) card.findViewById(R.id.tv_match_department))
-                    .setText(program.department == null ? "" : program.department);
-            ((ProgressBar) card.findViewById(R.id.pb_match_strength)).setProgress(percent);
-
-            // Say why, in the student's terms: which of their interests this program covers.
-            List<String> tags = QuizScorer.parseTags(program.tags);
-            ((TextView) card.findViewById(R.id.tv_match_reason))
-                    .setText(getString(R.string.quiz_match_reason, join(tags)));
-
-            final Button bookmarkButton = card.findViewById(R.id.btn_match_bookmark);
-            bookmarkButton.setText(bookmarked.contains(program.programId)
-                    ? R.string.quiz_saved : R.string.quiz_save);
-            bookmarkButton.setOnClickListener(new View.OnClickListener() {
-                @Override
-                public void onClick(View v) {
-                    bookmarkButton.setEnabled(false);   // guard against a double tap
-                    repository.toggleBookmark(program.programId, new DataCallback<Boolean>() {
-                        @Override
-                        public void onSuccess(Boolean nowBookmarked) {
-                            if (isFinishing() || isDestroyed()) return;
-                            bookmarkButton.setEnabled(true);
-                            boolean saved = nowBookmarked != null && nowBookmarked;
-                            if (saved) bookmarked.add(program.programId);
-                            else bookmarked.remove(program.programId);
-                            bookmarkButton.setText(saved ? R.string.quiz_saved : R.string.quiz_save);
-                        }
-
-                        @Override
-                        public void onError(Exception e) {
-                            if (isFinishing() || isDestroyed()) return;
-                            bookmarkButton.setEnabled(true);
-                            Log.e(TAG, "Bookmark toggle failed for " + program.programId, e);
-                            Toast.makeText(QuizResultsActivity.this,
-                                    R.string.quiz_error_bookmark, Toast.LENGTH_SHORT).show();
-                        }
-                    });
-                }
-            });
-
-            card.setOnClickListener(new View.OnClickListener() {
-                @Override
-                public void onClick(View v) {
-                    Intent detail = new Intent(QuizResultsActivity.this, MinorDetailActivity.class);
-                    detail.putExtra(NavContract.EXTRA_PROGRAM_ID, program.programId);
-                    if (responses != null) {
-                        detail.putExtra(NavContract.EXTRA_QUIZ_RESPONSES, responses);
-                    }
-                    startActivity(detail);
-                }
-            });
-
-            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.MATCH_PARENT,
-                    LinearLayout.LayoutParams.WRAP_CONTENT);
-            params.bottomMargin = (int) (12 * getResources().getDisplayMetrics().density);
-            card.setLayoutParams(params);
-
-            matchContainer.addView(card);
+            int percent = 0;
+            if (i < matchScores.length) {
+                percent = matchScores[i];
+            }
+            addMatchCard(programs.get(i), percent);
         }
     }
 
-    private static String join(List<String> values) {
-        StringBuilder sb = new StringBuilder();
-        for (int i = 0; i < values.size(); i++) {
-            if (i > 0) sb.append(", ");
-            sb.append(values.get(i));
+    /** Adds one program card to the list. */
+    private void addMatchCard(final Program program, int percent) {
+        View card = LayoutInflater.from(this).inflate(R.layout.item_program_match, matchList, false);
+
+        TextView badge = card.findViewById(R.id.tv_match_badge);
+        TextView typeText = card.findViewById(R.id.tv_match_type);
+        TextView titleText = card.findViewById(R.id.tv_match_title);
+        TextView departmentText = card.findViewById(R.id.tv_match_department);
+        TextView reasonText = card.findViewById(R.id.tv_match_reason);
+        ProgressBar strengthBar = card.findViewById(R.id.pb_match_strength);
+        Button saveButton = card.findViewById(R.id.btn_match_bookmark);
+
+        badge.setText(getString(R.string.quiz_match_percent, percent));
+        typeText.setText(textOrBlank(program.type));
+        departmentText.setText(textOrBlank(program.department));
+        if (program.title != null) {
+            titleText.setText(program.title);
+        } else {
+            titleText.setText(program.programId);
         }
-        return sb.length() == 0 ? "-" : sb.toString();
+        strengthBar.setProgress(percent);
+
+        // Tell the student which of their interests this program covers.
+        List<String> tags = QuizScorer.parseTags(program.tags);
+        reasonText.setText(getString(R.string.quiz_match_reason, joinWithCommas(tags)));
+
+        if (savedPrograms.contains(program.programId)) {
+            saveButton.setText(R.string.quiz_saved);
+        } else {
+            saveButton.setText(R.string.quiz_save);
+        }
+        saveButton.setOnClickListener(v -> toggleSaved(program, saveButton));
+
+        // Tapping the card opens the program's detail screen.
+        card.setOnClickListener(v -> {
+            Intent detail = new Intent(this, MinorDetailActivity.class);
+            detail.putExtra(NavContract.EXTRA_PROGRAM_ID, program.programId);
+            if (answers != null) {
+                detail.putExtra(NavContract.EXTRA_QUIZ_RESPONSES, answers);
+            }
+            startActivity(detail);
+        });
+
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT);
+        float density = getResources().getDisplayMetrics().density;
+        params.bottomMargin = (int) (12 * density);
+        card.setLayoutParams(params);
+
+        matchList.addView(card);
     }
 
-    // ------------------------------------------------------------ courses
+    /** Saves or un-saves a program when its Save button is pressed. */
+    private void toggleSaved(final Program program, final Button saveButton) {
+        saveButton.setEnabled(false);   // stops a double tap while saving
 
-    /**
-     * Pulls the courses attached to the best-matching program and ranks them with the same
-     * formula. The repository exposes courses through {@code getProgramWithDetails}, so this
-     * reads the top match rather than the whole catalogue - no new repository method needed.
-     */
-    private void loadSuggestedCourses() {
-        if (responses == null || matchIds.isEmpty()) {
-            coursesView.setText("-");
-            return;
-        }
-        final String topProgramId = matchIds.get(0);
-        repository.getProgramWithDetails(topProgramId, new DataCallback<ProgramWithDetails>() {
+        repository.toggleBookmark(program.programId, new DataCallback<Boolean>() {
             @Override
-            public void onSuccess(ProgramWithDetails details) {
-                if (isFinishing() || isDestroyed()) return;
-                if (details == null || details.courses == null || details.courses.isEmpty()) {
-                    coursesView.setText(R.string.quiz_results_no_courses);
+            public void onSuccess(Boolean isSaved) {
+                if (isFinishing() || isDestroyed()) {
                     return;
                 }
-                Set<String> completed = details.completedCourseCodes == null
-                        ? new HashSet<String>() : details.completedCourseCodes;
-
-                List<CourseMatch> suggested = QuizScorer.suggestNextCourses(
-                        responses, details.courses, completed, SUGGESTED_COURSE_COUNT);
-
-                if (suggested.isEmpty()) {
-                    coursesView.setText(R.string.quiz_results_all_done);
-                    return;
+                saveButton.setEnabled(true);
+                if (isSaved != null && isSaved) {
+                    savedPrograms.add(program.programId);
+                    saveButton.setText(R.string.quiz_saved);
+                } else {
+                    savedPrograms.remove(program.programId);
+                    saveButton.setText(R.string.quiz_save);
                 }
-                StringBuilder sb = new StringBuilder();
-                for (int i = 0; i < suggested.size(); i++) {
-                    CourseMatch m = suggested.get(i);
-                    if (i > 0) sb.append('\n');
-                    sb.append(m.courseCode)
-                      .append("  —  ")
-                      .append(m.title == null ? "" : m.title)
-                      .append("  (")
-                      .append(m.matchPercent)
-                      .append("%)");
-                }
-                coursesView.setText(sb.toString());
             }
 
             @Override
             public void onError(Exception e) {
-                if (isFinishing() || isDestroyed()) return;
-                Log.e(TAG, "Failed to load courses for " + topProgramId, e);
-                coursesView.setText(R.string.quiz_results_no_courses);
+                if (isFinishing() || isDestroyed()) {
+                    return;
+                }
+                saveButton.setEnabled(true);
+                Log.e(TAG, "Could not save " + program.programId, e);
+                Toast.makeText(QuizResultsActivity.this, R.string.quiz_error_bookmark,
+                        Toast.LENGTH_SHORT).show();
             }
         });
+    }
+
+    // Course suggestions
+
+    /** Loads the courses of the best match and shows the ones that fit the student best. */
+    private void loadSuggestedCourses() {
+        if (answers == null || matchIds.isEmpty()) {
+            coursesText.setText(NOTHING);
+            return;
+        }
+
+        final String bestProgramId = matchIds.get(0);
+        repository.getProgramWithDetails(bestProgramId, new DataCallback<ProgramWithDetails>() {
+            @Override
+            public void onSuccess(ProgramWithDetails details) {
+                if (isFinishing() || isDestroyed()) {
+                    return;
+                }
+                if (details == null || details.courses == null || details.courses.isEmpty()) {
+                    coursesText.setText(R.string.quiz_results_no_courses);
+                    return;
+                }
+                showSuggestedCourses(details);
+            }
+
+            @Override
+            public void onError(Exception e) {
+                if (isFinishing() || isDestroyed()) {
+                    return;
+                }
+                Log.e(TAG, "Failed to load courses for " + bestProgramId, e);
+                coursesText.setText(R.string.quiz_results_no_courses);
+            }
+        });
+    }
+
+    private void showSuggestedCourses(ProgramWithDetails details) {
+        Set<String> completed = details.completedCourseCodes;
+        if (completed == null) {
+            completed = new HashSet<>();
+        }
+
+        List<CourseMatch> suggestions = QuizScorer.suggestNextCourses(
+                answers, details.courses, completed, SUGGESTED_COURSE_COUNT);
+
+        if (suggestions.isEmpty()) {
+            coursesText.setText(R.string.quiz_results_all_done);
+            return;
+        }
+
+        // One course per line, for example "CP104: Introduction to Programming (80%)"
+        String text = "";
+        for (int i = 0; i < suggestions.size(); i++) {
+            CourseMatch course = suggestions.get(i);
+            if (i > 0) {
+                text = text + "\n";
+            }
+            text = text + course.courseCode + ": " + textOrBlank(course.title)
+                    + " (" + course.matchPercent + "%)";
+        }
+        coursesText.setText(text);
+    }
+
+    // Small helpers
+
+    /** Joins words with ", ", or returns "None" if there are none. */
+    private static String joinWithCommas(List<String> words) {
+        if (words.isEmpty()) {
+            return NOTHING;
+        }
+        String text = "";
+        for (int i = 0; i < words.size(); i++) {
+            if (i > 0) {
+                text = text + ", ";
+            }
+            text = text + words.get(i);
+        }
+        return text;
+    }
+
+    private static String textOrBlank(String text) {
+        if (text == null) {
+            return "";
+        }
+        return text;
     }
 }

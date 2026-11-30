@@ -13,22 +13,25 @@ import com.example.laurierpathway.R;
 /**
  * Puts a back arrow at the top of a screen.
  *
- * <p>Every screen has its own layout and its own title, so rather than editing each layout,
- * this wraps whatever {@code setContentView} installed in a column with a slim arrow bar on
- * top. The arrow does exactly what the system back gesture does, so the two can never
- * disagree.
+ * Instead of adding the arrow to every layout file, this takes the screen's layout and
+ * places it under a small bar with the arrow. The arrow does the same thing as the
+ * phone's back button.
  *
- * <p>Call it right after {@code setContentView}. Safe to call more than once.
+ * Call it right after setContentView. Calling it twice does nothing the second time.
  */
 public final class BackNav {
 
-    private BackNav() {}
+    private BackNav() {
+        // Only static methods, so no objects are needed.
+    }
 
     public static void install(final ComponentActivity activity) {
         ViewGroup content = activity.findViewById(android.R.id.content);
-        if (content == null || content.getChildCount() == 0
-                || content.findViewById(R.id.back_bar) != null) {
-            return;
+        if (content == null || content.getChildCount() == 0) {
+            return;   // nothing to wrap
+        }
+        if (content.findViewById(R.id.back_bar) != null) {
+            return;   // the back bar is already there
         }
 
         View page = content.getChildAt(0);
@@ -39,12 +42,8 @@ public final class BackNav {
         column.setBackgroundColor(ContextCompat.getColor(activity, R.color.surface_bg));
 
         View bar = LayoutInflater.from(activity).inflate(R.layout.view_back_bar, column, false);
-        bar.findViewById(R.id.btn_nav_back).setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                activity.getOnBackPressedDispatcher().onBackPressed();
-            }
-        });
+        View backArrow = bar.findViewById(R.id.btn_nav_back);
+        backArrow.setOnClickListener(v -> activity.getOnBackPressedDispatcher().onBackPressed());
 
         column.addView(bar);
         column.addView(page, new LinearLayout.LayoutParams(

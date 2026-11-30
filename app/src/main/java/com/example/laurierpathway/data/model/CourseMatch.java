@@ -1,6 +1,6 @@
 package com.example.laurierpathway.data.model;
 
-/** A course paired with how well it matched the student's quiz answers (0..100). */
+/** A course paired with how well it matched the student's quiz answers (0 to 100). */
 public class CourseMatch {
     public final String courseCode;
     public final String title;

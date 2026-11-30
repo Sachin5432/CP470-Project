@@ -25,16 +25,17 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * Tests for the quiz matching logic (Issue #4).
+ * Tests for the quiz scoring (Issue #4).
  *
- * <p>Item counts per tag, which every hand-worked number below depends on:
- * TECH 3, DESIGN 3, DATA 3, BUSINESS 3 (1 subject + 2 activities each), SCIENCE 4
- * (Physics, Chemistry + 2), HEALTH 4 (Biology, Health and PE + 2), ARTS 5 (English,
- * History, Philosophy + 2).
+ * The worked numbers below depend on how many questions each tag has (each tag has
+ * 3 activities): DESIGN 4 (Visual Arts + 3); TECH 5 (Computer Science, Engineering or
+ * Technology + 3); DATA 5 (Mathematics, Data Management + 3); BUSINESS 5 (Business or
+ * Economics, Accounting + 3); SCIENCE 5 (Physics, Chemistry + 3); HEALTH 5 (Biology,
+ * Health and PE + 3); ARTS 6 (English, History, Philosophy + 3).
  */
 public class QuizScorerTest {
 
-    // ------------------------------------------------------------ helpers
+    // Helpers
 
     private static int[] uniform(int value) {
         int[] responses = new int[QuizScorer.ITEM_COUNT];
@@ -42,7 +43,7 @@ public class QuizScorerTest {
         return responses;
     }
 
-    /** Sets every item of the named tags to {@code value}, leaving the rest at 0. */
+    /** Sets every item of the named tags to value, leaving the rest at 0. */
     private static int[] onlyTags(int value, String... tags) {
         int[] responses = new int[QuizScorer.ITEM_COUNT];
         for (String tag : tags) {
@@ -58,7 +59,7 @@ public class QuizScorerTest {
         throw new AssertionError("no subject " + name);
     }
 
-    /** Sets a tag's activity items (not its subjects) to {@code value}. */
+    /** Sets a tag's activity items (not its subjects) to value. */
     private static void activities(int[] r, String tag, int value) {
         for (Item item : QuizQuestionBank.itemsForTag(tag)) {
             if (!item.isSubject()) r[item.id] = value;
@@ -81,7 +82,7 @@ public class QuizScorerTest {
                 program("MINOR_ENGLISH",          "ARTS"));
     }
 
-    // ------------------------------------------------------------ step 1
+    // Step 1
 
     @Test
     public void uniformAnswersGiveUniformTagScores() {
@@ -100,11 +101,11 @@ public class QuizScorerTest {
 
     @Test
     public void subjectStrengthAndActivitiesBothFeedTheTag() {
-        // TECH = Computer Science (4) + two activities (2, 2) = 8 of 12 -> 66.7 -> 67
+        // TECH = Computer Science 4 + Engineering 0 + three activities (2, 2, 2) = 10 of 20 = 50
         int[] r = uniform(0);
         r[subjectId("Computer Science")] = 4;
         activities(r, "TECH", 2);
-        assertEquals(67, (int) QuizScorer.toInterest(r).get("TECH"));
+        assertEquals(50, (int) QuizScorer.toInterest(r).get("TECH"));
     }
 
     @Test
@@ -115,17 +116,17 @@ public class QuizScorerTest {
                 100, (int) QuizScorer.toInterest(r).get("ARTS"));
 
         r[subjectId("Philosophy")] = 0;
-        assertEquals("a weak Philosophy mark does lower it: 16 of 20",
-                80, (int) QuizScorer.toInterest(r).get("ARTS"));
+        assertEquals("a weak Philosophy mark does lower it: 20 of 24 -> 83.3",
+                83, (int) QuizScorer.toInterest(r).get("ARTS"));
     }
 
     @Test
     public void notTakenShrinksTheDenominator() {
-        // ARTS without Philosophy: English 0 + History 4 + activities 4,4 = 12 of 16 = 75
+        // ARTS without Philosophy: English 0 + History 4 + activities 4,4,4 = 16 of 20 = 80
         int[] r = uniform(4);
         r[subjectId("Philosophy")] = QuizQuestionBank.NOT_TAKEN;
         r[subjectId("English")] = 0;
-        assertEquals(75, (int) QuizScorer.toInterest(r).get("ARTS"));
+        assertEquals(80, (int) QuizScorer.toInterest(r).get("ARTS"));
     }
 
     @Test
@@ -142,14 +143,13 @@ public class QuizScorerTest {
 
     @Test
     public void tagScoresRoundHalfUp() {
-        // HEALTH: Biology 1 + Health and PE 1 + activities 0,0 = 2 of 16 = 12.5 -> 13
+        // DESIGN: Visual Arts 2 + activities 0,0,0 = 2 of 16 = 12.5 -> 13
         int[] r = uniform(0);
-        r[subjectId("Biology")] = 1;
-        r[subjectId("Health and Physical Education")] = 1;
-        assertEquals(13, (int) QuizScorer.toInterest(r).get("HEALTH"));
+        r[subjectId("Visual Arts or Design")] = 2;
+        assertEquals(13, (int) QuizScorer.toInterest(r).get("DESIGN"));
     }
 
-    // ------------------------------------------------------------ step 2
+    // Step 2
 
     @Test
     public void workedExampleMatchesTheDocumentedPercentages() {
@@ -162,11 +162,13 @@ public class QuizScorerTest {
 
     @Test
     public void programMatchIsTheAverageOfItsTagScoresRoundedHalfUp() {
-        // TECH 67 (see above), DESIGN 0 -> 33.5 -> 34
+        // DESIGN: Visual Arts 4 + activities 3,3,3 = 13 of 16 = 81.25 -> 81; TECH 0
+        // -> (81 + 0) / 2 = 40.5 -> 41
         int[] r = uniform(0);
-        r[subjectId("Computer Science")] = 4;
-        activities(r, "TECH", 2);
-        assertEquals(34, QuizScorer.matchPercent(r, "TECH,DESIGN"));
+        r[subjectId("Visual Arts or Design")] = 4;
+        activities(r, "DESIGN", 3);
+        assertEquals(81, (int) QuizScorer.toInterest(r).get("DESIGN"));
+        assertEquals(41, QuizScorer.matchPercent(r, "DESIGN,TECH"));
     }
 
     @Test
@@ -197,7 +199,7 @@ public class QuizScorerTest {
         assertEquals(100, QuizScorer.matchPercent(r, "TECH,NOT_A_TAG"));
     }
 
-    // ------------------------------------------------------------ validation
+    // Validation
 
     @Test(expected = IllegalArgumentException.class)
     public void nullResponsesThrow() {
@@ -206,7 +208,12 @@ public class QuizScorerTest {
 
     @Test(expected = IllegalArgumentException.class)
     public void tooFewResponsesThrow() {
-        QuizScorer.toInterest(new int[24]);
+        QuizScorer.toInterest(new int[34]);
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void theOldTwentyFiveItemArrayIsRejected() {
+        QuizScorer.toInterest(new int[25]);
     }
 
     @Test(expected = IllegalArgumentException.class)
@@ -217,7 +224,7 @@ public class QuizScorerTest {
     @Test(expected = IllegalArgumentException.class)
     public void responseAboveFourThrows() {
         int[] r = uniform(0);
-        r[24] = 5;
+        r[QuizScorer.ITEM_COUNT - 1] = 5;
         QuizScorer.toInterest(r);
     }
 
@@ -235,7 +242,7 @@ public class QuizScorerTest {
         QuizScorer.toInterest(r);
     }
 
-    // ------------------------------------------------------------ step 3
+    // Step 3
 
     @Test
     public void rankProgramsReturnsEveryProgramSortedDescending() {
@@ -304,7 +311,7 @@ public class QuizScorerTest {
         assertTrue(QuizScorer.rankPrograms(r, Collections.<Program>singletonList(null)).isEmpty());
     }
 
-    // ------------------------------------------------------------ courses
+    // Courses
 
     private static List<Course> sampleCourses() {
         return Arrays.asList(
@@ -349,7 +356,7 @@ public class QuizScorerTest {
         assertTrue(QuizScorer.suggestNextCourses(r, null, null, 3).isEmpty());
     }
 
-    // ------------------------------------------------------------ reporting
+    // Reporting
 
     @Test
     public void strongestTagsReportsTheTopInterestsInOrder() {

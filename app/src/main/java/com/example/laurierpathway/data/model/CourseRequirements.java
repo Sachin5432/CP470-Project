@@ -1,13 +1,9 @@
 package com.example.laurierpathway.data.model;
 
 /**
- * What the academic calendar says a course requires, word for word: prerequisites,
- * co-requisites and exclusions. Shown under each course in the Degree Path Planner.
- *
- * <p>Read-only reference text from {@code assets/course_requirements.csv}, scraped from the
- * WLU 2026/27 calendar's course pages. It is displayed, not evaluated: the calendar's rules
- * ("one of (MA101 or MA103); and ...", "registration in ...", minimum grades) are free text,
- * and turning them into a prerequisite graph is deliberately out of scope.
+ * The prerequisites, co-requisites and exclusions for one course, copied from the
+ * academic calendar (assets/course_requirements.csv).
+ * They are only shown to the student. The app does not check them.
  */
 public class CourseRequirements {
 
@@ -19,12 +15,20 @@ public class CourseRequirements {
     public CourseRequirements(String courseCode, String prerequisites,
                               String corequisites, String exclusions) {
         this.courseCode = courseCode;
-        this.prerequisites = prerequisites == null ? "" : prerequisites.trim();
-        this.corequisites = corequisites == null ? "" : corequisites.trim();
-        this.exclusions = exclusions == null ? "" : exclusions.trim();
+        this.prerequisites = cleanText(prerequisites);
+        this.corequisites = cleanText(corequisites);
+        this.exclusions = cleanText(exclusions);
     }
 
-    /** True when the calendar lists none of the three. */
+    /** Turns null into "" and removes spaces at the ends. */
+    private static String cleanText(String text) {
+        if (text == null) {
+            return "";
+        }
+        return text.trim();
+    }
+
+    /** True if the course has no prerequisites, co-requisites or exclusions. */
     public boolean isEmpty() {
         return prerequisites.isEmpty() && corequisites.isEmpty() && exclusions.isEmpty();
     }

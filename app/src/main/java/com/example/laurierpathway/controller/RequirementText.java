@@ -2,103 +2,175 @@ package com.example.laurierpathway.controller;
 
 import com.example.laurierpathway.data.model.RequirementGroup;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
 /**
- * Plain-English wording for Degree Path Planner rows. Pure Java so the wording is unit-tested
- * rather than eyeballed.
+ * Builds the plain English text shown on each row of the Degree Path Planner,
+ * for example "1.5 credits in CP at 200-level or above".
  */
 public final class RequirementText {
 
-    private RequirementText() {}
-
-    /** 3.0, 1.5, 0.25: one decimal unless a quarter-credit needs two. */
-    public static String credits(double value) {
-        long quarters = Math.round(Math.max(0, value) * 4);
-        double v = quarters / 4.0;
-        return quarters % 2 == 0
-                ? String.format(Locale.US, "%.1f", v)
-                : String.format(Locale.US, "%.2f", v);
-    }
-
-    /**
-     * What a group asks for, e.g. "1.5 credits in CP at 200-level or above".
-     *
-     * @param eligible the group's eligible catalogue courses (used for the list rules)
-     */
-    public static String describe(RequirementGroup g, List<String> eligible) {
-        if (g == null) return "";
-        int n = eligible == null ? 0 : eligible.size();
-        String type = g.ruleType == null ? "" : g.ruleType;
-        switch (type) {
-            case RequirementGroup.RULE_REQUIRED:
-                return n == 0 ? "Required course" : "Required: " + eligible.get(0);
-            case RequirementGroup.RULE_ONE_OF:
-                // The calendar may name an alternative the catalogue lacks (CP164 or CP114);
-                // with only one real option left, "One of CP164" would read as a typo.
-                if (n == 0) return "One course from a list";
-                if (n == 1) return "Required: " + eligible.get(0);
-                return "One of " + join(eligible, " or ");
-            case RequirementGroup.RULE_CREDITS_FROM_LIST:
-                return credits(g.creditsNeeded) + " credits from a list of " + n + " courses";
-            case RequirementGroup.RULE_ELECTIVE:
-                return credits(g.creditsNeeded) + " credits from any courses"
-                        + (g.subject == null || g.subject.isEmpty() ? ""
-                           : " (related " + subjects(g.subject) + " courses suggested)");
-            case RequirementGroup.RULE_CREDITS_FROM_SUBJECT:
-                return credits(g.creditsNeeded) + " credits in " + subjects(g.subject)
-                        + levels(g.minLevel, g.maxLevel);
-            default:
-                return credits(g.creditsNeeded) + " credits";
-        }
-    }
-
-    /** Highest year the year filter offers; 400-level and above all count as year 4. */
+    /** The highest year in the year filter. 400 level courses and above count as year 4. */
     public static final int MAX_YEAR = 4;
 
+    private RequirementText() {
+        // Only static methods, so no objects are needed.
+    }
+
     /**
-     * The undergraduate year a course is normally taken in, from its number: CP104 is year 1,
-     * ST362 year 3, anything 400 and up year 4. 0 when the code has no number.
+     * Formats a credit amount: 3.0, 1.5, and 0.25 for a quarter credit.
+     * The value is rounded to the nearest quarter first.
      */
+    public static String credits(double value) {
+        if (value < 0) {
+            value = 0;
+        }
+        long quarters = Math.round(value * 4);
+        double rounded = quarters / 4.0;
+
+        boolean isQuarter = quarters % 2 != 0;   // 0.25, 0.75, 1.25 and so on
+        if (isQuarter) {
+            return String.format(Locale.US, "%.2f", rounded);
+        }
+        return String.format(Locale.US, "%.1f", rounded);
+    }
+
+    /**
+     * What a requirement group asks for, in words.
+     *
+     * @param eligible the courses that can count toward the group
+     */
+    public static String describe(RequirementGroup group, List<String> eligible) {
+        if (group == null) {
+            return "";
+        }
+        if (eligible == null) {
+            eligible = new ArrayList<>();
+        }
+        int count = eligible.size();
+        String type = group.ruleType;
+        if (type == null) {
+            type = "";
+        }
+        String credits = credits(group.creditsNeeded);
+
+        if (type.equals(RequirementGroup.RULE_REQUIRED)) {
+            if (count == 0) {
+                return "Required course";
+            }
+            return "Required: " + eligible.get(0);
+        }
+
+        if (type.equals(RequirementGroup.RULE_ONE_OF)) {
+            if (count == 0) {
+                return "One course from a list";
+            }
+            // If only one of the options is in the catalogue, it is really just required.
+            if (count == 1) {
+                return "Required: " + eligible.get(0);
+            }
+            return "One of " + join(eligible, " or ");
+        }
+
+        if (type.equals(RequirementGroup.RULE_CREDITS_FROM_LIST)) {
+            return credits + " credits from a list of " + count + " courses";
+        }
+
+        if (type.equals(RequirementGroup.RULE_ELECTIVE)) {
+            String text = credits + " credits from any courses";
+            if (group.subject != null && !group.subject.isEmpty()) {
+                text = text + " (related " + subjects(group.subject) + " courses suggested)";
+            }
+            return text;
+        }
+
+        if (type.equals(RequirementGroup.RULE_CREDITS_FROM_SUBJECT)) {
+            return credits + " credits in " + subjects(group.subject)
+                    + levels(group.minLevel, group.maxLevel);
+        }
+
+        return credits + " credits";
+    }
+
+    /** The year a course is usually taken in: CP104 is 1, ST362 is 3, 400 and up is 4. */
     public static int yearOf(String courseCode) {
-        int level = ProgressCalculator.levelOf(courseCode);
-        if (level <= 0) return 0;
-        return Math.min(MAX_YEAR, level / 100);
+        return ProgressCalculator.yearOf(courseCode);
     }
 
-    /** "CP", "MA or ST", "GG or GESC". */
+    /** Turns "CP" into "CP", "MA|ST" into "MA or ST", and "A|B|C" into "A, B or C". */
     static String subjects(String subject) {
-        if (subject == null || subject.trim().isEmpty()) return "the subject";
-        StringBuilder sb = new StringBuilder();
+        if (subject == null || subject.trim().isEmpty()) {
+            return "the subject";
+        }
+
         String[] parts = subject.split("\\|");
+        String text = "";
         for (int i = 0; i < parts.length; i++) {
-            String p = parts[i].trim().toUpperCase(Locale.US);
-            if (p.isEmpty()) continue;
-            if (sb.length() > 0) sb.append(i == parts.length - 1 ? " or " : ", ");
-            sb.append(p);
+            String part = parts[i].trim().toUpperCase(Locale.US);
+            if (part.isEmpty()) {
+                continue;
+            }
+            if (!text.isEmpty()) {
+                boolean isLast = i == parts.length - 1;
+                if (isLast) {
+                    text = text + " or ";
+                } else {
+                    text = text + ", ";
+                }
+            }
+            text = text + part;
         }
-        return sb.toString();
+        return text;
     }
 
-    /** ", any level" / " at 200-level or above" / " at 100-level only" / " at 200- to 300-level". */
+    /**
+     * Describes a level range, for example:
+     *   ", any level"
+     *   " at 200-level or above"
+     *   " at 100-level only"
+     *   " at 300-level or below"
+     *   " at 200- to 300-level"
+     */
     static String levels(int minLevel, int maxLevel) {
-        if (minLevel <= 0 && maxLevel <= 0) return ", any level";
-        int maxBand = maxLevel > 0 ? (maxLevel / 100) * 100 : 0;
-        if (maxLevel > 0 && (minLevel <= 0 || minLevel / 100 == maxLevel / 100)) {
-            if (minLevel <= 0 && maxBand > 100) return " at " + maxBand + "-level or below";
-            return " at " + maxBand + "-level only";
+        boolean hasMin = minLevel > 0;
+        boolean hasMax = maxLevel > 0;
+
+        if (!hasMin && !hasMax) {
+            return ", any level";
         }
-        if (maxLevel <= 0) return " at " + minLevel + "-level or above";
-        return " at " + minLevel + "- to " + maxBand + "-level";
+
+        if (!hasMax) {
+            return " at " + minLevel + "-level or above";
+        }
+
+        // Round the max down to its hundred: 299 becomes 200.
+        int maxHundred = (maxLevel / 100) * 100;
+
+        if (!hasMin) {
+            if (maxHundred > 100) {
+                return " at " + maxHundred + "-level or below";
+            }
+            return " at " + maxHundred + "-level only";
+        }
+
+        boolean sameHundred = minLevel / 100 == maxLevel / 100;
+        if (sameHundred) {
+            return " at " + maxHundred + "-level only";
+        }
+        return " at " + minLevel + "- to " + maxHundred + "-level";
     }
 
-    private static String join(List<String> values, String sep) {
-        StringBuilder sb = new StringBuilder();
-        for (int i = 0; i < values.size(); i++) {
-            if (i > 0) sb.append(sep);
-            sb.append(values.get(i));
+    /** Joins a list of words with a separator, for example "CP164 or CP114". */
+    private static String join(List<String> words, String separator) {
+        String text = "";
+        for (int i = 0; i < words.size(); i++) {
+            if (i > 0) {
+                text = text + separator;
+            }
+            text = text + words.get(i);
         }
-        return sb.toString();
+        return text;
     }
 }

@@ -9,15 +9,11 @@ import androidx.room.Index;
 import androidx.room.PrimaryKey;
 
 /**
- * One requirement rule inside a program.
+ * One requirement inside a program, for example "CP104 is required"
+ * or "1.5 credits of CP courses at 300 level or above".
  *
- * A program's checklist is a list of these. Each group is satisfied independently,
- * and the sum of every group's creditsNeeded equals the program's
- * totalCreditsRequired (enforced by DatabaseSeeder on load).
- *
- * ruleType is one of the four RULE_* constants. There are deliberately only four:
- * every requirement in the Laurier calendar for a minor/option/concentration fits
- * one of them, and none of them needs a prerequisite graph.
+ * A program's checklist is a list of these groups.
+ * ruleType says what kind of rule it is (see the RULE_ constants below).
  */
 @Entity(
     tableName = "requirement_groups",
@@ -31,21 +27,21 @@ import androidx.room.PrimaryKey;
 )
 public class RequirementGroup {
 
-    /** One named course must be completed. Course list holds exactly one code. */
+    /** One named course must be completed. */
     public static final String RULE_REQUIRED = "REQUIRED";
-    /** Any one course from the course list satisfies this group. */
+    /** Any one course from a list. */
     public static final String RULE_ONE_OF = "ONE_OF";
-    /** creditsNeeded credits drawn from the explicit course list. */
+    /** A number of credits from a list of courses. */
     public static final String RULE_CREDITS_FROM_LIST = "CREDITS_FROM_LIST";
-    /** creditsNeeded credits from any course in subject, within the level window. */
+    /** A number of credits from one subject, within a level range. */
     public static final String RULE_CREDITS_FROM_SUBJECT = "CREDITS_FROM_SUBJECT";
     /**
-     * creditsNeeded credits from <i>any</i> course (a major's free electives). {@code subject}
-     * holds the major's own subjects, used only to suggest related courses.
+     * A number of credits from any course (free electives in a major).
+     * The subject field holds the major's own subjects, used only for suggestions.
      */
     public static final String RULE_ELECTIVE = "ELECTIVE";
 
-    /** Program type for an honours degree major. Minors, options and concentrations keep theirs. */
+    /** The program type used for honours majors. */
     public static final String TYPE_MAJOR = "MAJOR";
 
     @PrimaryKey
@@ -55,34 +51,28 @@ public class RequirementGroup {
     @NonNull
     public String programId;
 
-    /** Display order within the program. */
+    /** Where this group appears in the checklist. */
     public int sortOrder;
 
     @NonNull
     public String ruleType;
 
-    /** Credits this group demands. Always > 0. */
+    /** The credits this group needs. Always more than 0. */
     public double creditsNeeded;
 
-    /**
-     * For RULE_CREDITS_FROM_SUBJECT: one or more subject prefixes separated by '|',
-     * e.g. "CP" or "MA|ST". Empty for the other rule types.
-     */
+    /** For subject rules, the subject codes separated by "|", for example "CP" or "MA|ST". */
     public String subject;
 
-    /** Inclusive lower bound on course number, e.g. 200 for senior. 0 means no bound. */
+    /** The lowest course number allowed, for example 200. 0 means no limit. */
     public int minLevel;
 
-    /** Inclusive upper bound, e.g. 199 to mean 100-level only. 0 means no bound. */
+    /** The highest course number allowed, for example 199 for 100 level only. 0 means no limit. */
     public int maxLevel;
 
-    /** Human-readable row title shown in the checklist. */
+    /** The title shown on the checklist row. */
     public String label;
 
-    /**
-     * The year of the degree this requirement belongs to in the calendar's recommended
-     * schedule (1..4), or 0 when it can be met in any year. Minors are all 0.
-     */
+    /** The year (1 to 4) this requirement belongs to, or 0 for any year. Minors are always 0. */
     @ColumnInfo(defaultValue = "0")
     public int year;
 
@@ -103,10 +93,16 @@ public class RequirementGroup {
         this.sortOrder = sortOrder;
         this.ruleType = ruleType;
         this.creditsNeeded = creditsNeeded;
-        this.subject = subject != null ? subject : "";
         this.minLevel = minLevel;
         this.maxLevel = maxLevel;
-        this.label = label != null ? label : "";
+        this.subject = "";
+        this.label = "";
+        if (subject != null) {
+            this.subject = subject;
+        }
+        if (label != null) {
+            this.label = label;
+        }
     }
 
     @Ignore

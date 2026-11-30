@@ -10,74 +10,80 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * Everything the checklist screen needs for one program, loaded in one repository call.
+ * Everything the planner screen needs for one program, loaded from the database at once.
  *
- * <p>The screen keeps this and re-runs {@link ProgressCalculator} itself after every tick,
- * so ticking a course updates the checklist immediately without another database round
- * trip. The calculation over the whole catalogue takes well under a millisecond.
+ * When the student ticks a course, the screen runs the calculator again on this data,
+ * so the checklist updates straight away without reading the database again.
  */
 public class PlannerData {
 
     public Program program;
     public List<RequirementGroup> groups = new ArrayList<>();
-    /** groupId to the explicit course codes for that group. */
+    /** For each group id, the course codes the group names. */
     public Map<String, List<String>> groupCourses = new HashMap<>();
-    /** The full catalogue: subject/level pools are derived from it. */
+    /** Every course in the catalogue. */
     public List<Course> allCourses = new ArrayList<>();
     /** Every course the student has marked complete, in any program. */
     public Set<String> completed = new HashSet<>();
-    /** Calendar prerequisites / co-requisites / exclusions, by course code. */
+    /** Prerequisites, co-requisites and exclusions for each course code. */
     public Map<String, CourseRequirements> courseRequirements = new HashMap<>();
-    /** Calendar lines for this program that are not checklist rules. */
+    /** Extra notes from the calendar for this program. */
     public List<ProgramNote> programNotes = new ArrayList<>();
 
+    /** Course code to Course. Built the first time it is needed. */
     private Map<String, Course> byCode;
 
-    /** Requirements are "verified" when the calendar supplied any for this program. */
+    /** True when the program has requirement groups from the calendar. */
     public boolean requirementsVerified() {
         return !groups.isEmpty();
     }
 
-    /** Runs the calculator over the current state. */
+    /** Works out the student's progress with the current data. */
     public ProgramProgress calculate() {
         return ProgressCalculator.calculate(program, groups, groupCourses, allCourses,
                 completed, requirementsVerified());
     }
 
-    /** Catalogue lookup by upper-case code. Built once, on first use. */
+    /** A map from upper case course code to Course. */
     public Map<String, Course> coursesByCode() {
-        if (byCode == null) {
-            Map<String, Course> map = new HashMap<>();
-            for (Course c : allCourses) {
-                if (c != null && c.courseCode != null) {
-                    map.put(c.courseCode.trim().toUpperCase(), c);
-                }
+        if (byCode != null) {
+            return byCode;
+        }
+        byCode = new HashMap<>();
+        for (Course course : allCourses) {
+            if (course != null && course.courseCode != null) {
+                String code = course.courseCode.trim().toUpperCase();
+                byCode.put(code, course);
             }
-            byCode = map;
         }
         return byCode;
     }
 
-    /** Every catalogue course that could satisfy one group, as the calculator sees it. */
+    /** Every course that can count toward one group. */
     public List<String> eligibleCourses(RequirementGroup group) {
         return ProgressCalculator.eligibleCourses(group, groupCourses, coursesByCode());
     }
 
-    /** True for an honours major laid out year by year in the calendar. */
+    /** True if any group belongs to a specific year (honours majors are laid out by year). */
     public boolean hasYears() {
-        for (RequirementGroup g : groups) if (g.year > 0) return true;
+        for (RequirementGroup group : groups) {
+            if (group.year > 0) {
+                return true;
+            }
+        }
         return false;
     }
 
-    /** Whether the program is an honours degree major. */
+    /** True if the program is an honours major. */
     public boolean isMajor() {
         return program != null && RequirementGroup.TYPE_MAJOR.equals(program.type);
     }
 
     /**
-     * The courses a checklist row lists. For most rules that is every course that can
-     * satisfy it; for a free-elective row (where any course counts) it is the related
-     * courses in the major's own subjects that the program doesn't already require.
+     * The courses to list under a checklist row.
+     * For most groups that is every course that can count toward it.
+     * For an elective group (where any course counts) it is a list of related
+     * courses in the major's own subjects.
      */
     public List<String> displayCourses(RequirementGroup group) {
         if (ProgressCalculator.isElective(group)) {
@@ -86,22 +92,29 @@ public class PlannerData {
         return eligibleCourses(group);
     }
 
-    /** Every course this program names explicitly (required, one-of and list rules). */
-    public java.util.Set<String> namedCourses() {
-        java.util.Set<String> out = new HashSet<>();
-        for (List<String> l : groupCourses.values()) out.addAll(l);
-        return out;
+    /** Every course this program names in one of its groups. */
+    public Set<String> namedCourses() {
+        Set<String> named = new HashSet<>();
+        for (List<String> list : groupCourses.values()) {
+            named.addAll(list);
+        }
+        return named;
     }
 
-    /** What the calendar says this course requires, or null when it lists nothing. */
+    /** The prerequisites and other rules for a course, or null if there are none. */
     public CourseRequirements requirementsFor(String courseCode) {
-        return courseCode == null ? null : courseRequirements.get(courseCode.toUpperCase());
+        if (courseCode == null) {
+            return null;
+        }
+        return courseRequirements.get(courseCode.toUpperCase());
     }
 
     /** The group with this id, or null. */
     public RequirementGroup group(String groupId) {
-        for (RequirementGroup g : groups) {
-            if (g.groupId.equals(groupId)) return g;
+        for (RequirementGroup group : groups) {
+            if (group.groupId.equals(groupId)) {
+                return group;
+            }
         }
         return null;
     }

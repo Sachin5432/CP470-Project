@@ -23,13 +23,13 @@ public interface CourseDao {
     void insertCourseProgressList(List<StudentCourseProgress> progressList);
 
     /**
-     * Inserts only courses not already present. IGNORE rather than REPLACE: replacing a
-     * course row deletes it first, which would cascade-delete the student's progress on it.
+     * Adds courses that are not in the database yet. Existing courses are left alone,
+     * because replacing a course would also delete the student's progress on it.
      */
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     void insertCoursesIfAbsent(List<Course> courses);
 
-    /** The whole catalogue. The planner derives subject/level pools from it. */
+    /** Every course in the catalogue. */
     @Query("SELECT * FROM courses")
     List<Course> getAllCourses();
 
