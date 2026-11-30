@@ -74,6 +74,15 @@
     <string name="quiz_error_bookmark">Could not save that program.</string>
 
     <!-- Degree Path Planner (course checklist) -->
+    <!-- Program detail screen -->
+    <string name="detail_bookmark">Bookmark</string>
+    <string name="detail_bookmarked">Bookmarked</string>
+    <string name="detail_bookmark_added">Added to your bookmarks.</string>
+    <string name="detail_bookmark_removed">Removed from your bookmarks.</string>
+    <string name="detail_bookmark_error">Could not change the bookmark. Please try again.</string>
+    <string name="detail_careers_heading">Career outcomes</string>
+    <string name="detail_careers_empty">No career paths listed for this program yet.</string>
+
     <string name="planner_heading">DEGREE PATH PLANNER</string>
     <string name="planner_view_checklist">View checklist</string>
     <string name="planner_detail_type">%1$s  ·  %2$s credits</string>
