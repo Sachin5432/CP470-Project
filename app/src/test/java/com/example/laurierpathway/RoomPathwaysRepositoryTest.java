@@ -13,6 +13,7 @@ import static org.mockito.Mockito.when;
 
 import com.example.laurierpathway.data.db.AnalyticsDao;
 import com.example.laurierpathway.data.db.CourseDao;
+import com.example.laurierpathway.data.db.DatabaseSeeder;
 import com.example.laurierpathway.data.db.ProgramDao;
 import com.example.laurierpathway.data.model.AnalyticsSummary;
 import com.example.laurierpathway.data.model.CareerOutcome;
@@ -25,9 +26,12 @@ import com.example.laurierpathway.data.model.StudentCourseProgress;
 import com.example.laurierpathway.data.repository.DataCallback;
 import com.example.laurierpathway.data.repository.RoomPathwaysRepository;
 
+import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
 
+import java.io.ByteArrayInputStream;
+import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
@@ -49,6 +53,33 @@ public class RoomPathwaysRepositoryTest {
 
         Executor directExecutor = Runnable::run;
         repository = new RoomPathwaysRepository(programDao, courseDao, analyticsDao, directExecutor, directExecutor);
+
+        // The seeder reads the catalogue through an installed CatalogSource (PathwaysApp does
+        // this at runtime). Give it a one-program catalogue so the seeding paths can run here.
+        DatabaseSeeder.setCatalogSource(fileName -> {
+            String contents;
+            switch (fileName) {
+                case DatabaseSeeder.FILE_PROGRAMS:
+                    contents = "programId,title,type,department,description,tags,totalCreditsRequired\n"
+                            + "OPT_DATA_ANALYTICS,Data Analytics Option,OPTION,Data Science,Desc,\"DATA,TECH\",2.0\n";
+                    break;
+                case DatabaseSeeder.FILE_COURSES:
+                    contents = "courseCode,title,credits\nDATA100,Introduction to Data Analytics,0.5\n";
+                    break;
+                case DatabaseSeeder.FILE_PROGRAM_COURSES:
+                    contents = "programId,courseCode,isRequired\nOPT_DATA_ANALYTICS,DATA100,1\n";
+                    break;
+                default:
+                    contents = "programId,jobTitle,industry\nOPT_DATA_ANALYTICS,Data Analyst,Technology\n";
+                    break;
+            }
+            return new ByteArrayInputStream(contents.getBytes(StandardCharsets.UTF_8));
+        });
+    }
+
+    @After
+    public void tearDown() {
+        DatabaseSeeder.setCatalogSource(null);
     }
 
     @Test

@@ -74,6 +74,12 @@ public class QuizActivity extends AppCompatActivity {
         backButton    = findViewById(R.id.btn_quiz_back);
         nextButton    = findViewById(R.id.btn_quiz_next);
 
+        // Every inflated row reuses the same view ids (rg_item_response, rb_response_0..4), so
+        // the framework's automatic view-state restore would apply one row's radio state to all
+        // rows after rotation and wipe the checks renderPage() just set. responses[] is the
+        // single source of truth, so keep the rows out of framework state saving entirely.
+        itemContainer.setSaveFromParentEnabled(false);
+
         if (savedInstanceState != null) {
             int[] saved = savedInstanceState.getIntArray(STATE_RESPONSES);
             if (saved != null && saved.length == responses.length) {
