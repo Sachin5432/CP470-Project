@@ -96,10 +96,9 @@ public class PlannerDatabaseTest {
     // Migration
 
     /**
-     * Builds a real version-1 database holding a student's progress and a bookmark, opens it
-     * with the v2 app (no destructive fallback, so a bad migration fails the test), and
-     * checks the planner tables exist, the student's data survived, and the requirement
-     * top-up then fills the planner without disturbing it.
+     * Builds a real version 1 database with a student's progress and a bookmark, then opens it
+     * with the current app. There is no fallback here, so a broken upgrade step fails the test.
+     * Checks that the new tables exist, the student's data is kept, and the planner fills in.
      */
     @Test
     public void migratingFromVersionOneKeepsStudentDataAndThePlannerFillsIn() {
@@ -123,9 +122,10 @@ public class PlannerDatabaseTest {
                         AppDatabase.MIGRATION_3_4)
                 .build();
 
-        // Opening runs both migrations and Room's schema validation against the v3 entities
-        // (including requirement_groups.year with its DEFAULT 0).
-        assertEquals(3, db.getOpenHelper().getWritableDatabase().getVersion());
+        // Opening runs all three upgrade steps (1 to 2, 2 to 3, 3 to 4). Room then checks
+        // every table matches the current classes, including the new quiz_attempts table.
+        assertEquals(4, db.getOpenHelper().getWritableDatabase().getVersion());
+        assertEquals(0, count(db, "SELECT COUNT(*) FROM quiz_attempts"));
         assertEquals(0, count(db, "SELECT COUNT(*) FROM requirement_groups"));
         assertEquals(2, count(db, "SELECT COUNT(*) FROM student_course_progress"));
         assertEquals(1, count(db, "SELECT COUNT(*) FROM student_bookmarks"));
