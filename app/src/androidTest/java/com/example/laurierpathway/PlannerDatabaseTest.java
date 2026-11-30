@@ -134,8 +134,8 @@ public class PlannerDatabaseTest {
 
         // The top-up adds the programs this old database lacks (including the honours
         // majors), so every program's requirements load.
-        assertEquals(128, count(db, "SELECT COUNT(*) FROM programs"));
-        assertEquals(1373, count(db, "SELECT COUNT(*) FROM requirement_groups"));
+        assertEquals(125, count(db, "SELECT COUNT(*) FROM programs"));
+        assertEquals(1383, count(db, "SELECT COUNT(*) FROM requirement_groups"));
         assertTrue("majors carry their year",
                 count(db, "SELECT COUNT(*) FROM requirement_groups WHERE year > 0") > 0);
         assertEquals("student progress must survive the top-up",
@@ -160,11 +160,11 @@ public class PlannerDatabaseTest {
         db = Room.inMemoryDatabaseBuilder(context, AppDatabase.class).build();
         DatabaseSeeder.seed(db);
 
-        assertEquals(128, count(db, "SELECT COUNT(*) FROM programs"));
+        assertEquals(125, count(db, "SELECT COUNT(*) FROM programs"));
         assertEquals(80, count(db, "SELECT COUNT(*) FROM programs WHERE type = 'MAJOR'"));
-        assertEquals(2357, count(db, "SELECT COUNT(*) FROM courses"));
-        assertEquals(1373, db.requirementDao().countAllGroups());
-        assertEquals(1738, db.requirementDao().countAllGroupCourses());
+        assertEquals(2365, count(db, "SELECT COUNT(*) FROM courses"));
+        assertEquals(1383, db.requirementDao().countAllGroups());
+        assertEquals(1750, db.requirementDao().countAllGroupCourses());
 
         // The Honours BSc Computer Science major is in the planner, year by year.
         ProgramProgress major = progress(repository(db), "MAJ_HBSC_COMPUTER_SCIENCE");
@@ -183,6 +183,6 @@ public class PlannerDatabaseTest {
         for (Program p : all) {
             if (db.requirementDao().countGroups(p.programId) == 0) unverified++;
         }
-        assertEquals("the four programs the calendar does not have", 4, unverified);
+        assertEquals("every program now has calendar requirements", 0, unverified);
     }
 }

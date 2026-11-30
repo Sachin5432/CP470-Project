@@ -26,12 +26,6 @@ MINOR_BIOLOGY,Biotechnology Associate,Life Sciences
 MINOR_CHEMISTRY,Analytical Chemist,Life Sciences
 MINOR_CHEMISTRY,Quality Control Analyst,Manufacturing
 MINOR_CHEMISTRY,Pharmaceutical Associate,Life Sciences
-MINOR_KINESIOLOGY,Kinesiologist,Health & Wellness
-MINOR_KINESIOLOGY,Strength and Conditioning Coach,Sport & Recreation
-MINOR_KINESIOLOGY,Ergonomics Consultant,Occupational Health
-MINOR_HEALTH_SCIENCES,Public Health Analyst,Public Health
-MINOR_HEALTH_SCIENCES,Clinical Research Assistant,Health & Research
-MINOR_HEALTH_SCIENCES,Health Promotion Coordinator,Public Health
 MINOR_HEALTH_STUDIES,Health Policy Analyst,Public Health
 MINOR_HEALTH_STUDIES,Healthcare Administrator,Health Services
 MINOR_HEALTH_STUDIES,Epidemiology Assistant,Public Health
@@ -140,6 +134,3 @@ CONC_WATER_SCIENCE,Watershed Planner,Planning & Development
 MINOR_CHRISTIAN_STUDIES,Spiritual Care Provider,Health & Community
 MINOR_CHRISTIAN_STUDIES,Nonprofit Program Lead,Nonprofit & NGO
 MINOR_CHRISTIAN_STUDIES,Chaplaincy Assistant,Health & Community
-MINOR_INTERNATIONAL_EDUCATION,Teacher,Education
-MINOR_INTERNATIONAL_EDUCATION,Curriculum Developer,Education
-MINOR_INTERNATIONAL_EDUCATION,International Education Coordinator,Education

@@ -294,10 +294,10 @@ public class RequirementSeedingTest {
         List<RequirementGroup> groups = capturedGroups();
         List<RequirementGroupCourse> rows = capturedRows();
 
-        assertEquals(48 + 80, programs.size());   // minors/options/concentrations + honours majors
-        assertEquals(2357, cc.getValue().size());
-        assertEquals(1373, groups.size());
-        assertEquals(1738, rows.size());
+        assertEquals(45 + 80, programs.size());   // minors/options/concentrations + honours majors
+        assertEquals(2365, cc.getValue().size());
+        assertEquals(1383, groups.size());
+        assertEquals(1750, rows.size());
         assertEquals("every program's groups must sum to its total",
                 0, DatabaseSeeder.checkRequirementTotals(programs, groups).size());
 

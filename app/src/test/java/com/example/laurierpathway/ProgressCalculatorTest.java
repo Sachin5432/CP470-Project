@@ -132,14 +132,14 @@ public class ProgressCalculatorTest {
         for (Map.Entry<String, List<String>> e : groupCourses.entrySet()) {
             if (e.getKey().startsWith("G")) minorRows += e.getValue().size();
         }
-        // minors, options and concentrations: unchanged from the planner spec
-        assertEquals(156, minorGroups);
-        assertEquals(446, minorRows);
-        assertEquals(44, minorPrograms);
+        // minors, options and concentrations: the planner spec's 44 + the Physics Minor
+        assertEquals(161, minorGroups);
+        assertEquals(452, minorRows);
+        assertEquals(45, minorPrograms);
         // honours majors parsed from the calendar's program pages
         assertEquals(80, majorPrograms);
         assertTrue(majorGroups > 1000);
-        assertEquals(2357, courses.size());
+        assertEquals(2365, courses.size());
     }
 
     // ------------------------------------------------------------ honours majors
@@ -463,19 +463,39 @@ public class ProgressCalculatorTest {
     }
 
     @Test
-    public void placeholderProgramsAreFlaggedUnverified() {
-        for (String pid : Arrays.asList("MINOR_PHYSICS", "MINOR_KINESIOLOGY",
-                "MINOR_HEALTH_SCIENCES", "MINOR_INTERNATIONAL_EDUCATION")) {
-            ProgramProgress p = calc(pid, set());
-            assertFalse(pid, p.requirementsVerified);
-            assertEquals(pid, 0, p.groupsTotal);
-            assertEquals(pid, 0, p.percent());
-            assertFalse(pid, p.isComplete());
+    public void minorsTheCalendarLacksAreGoneAndEveryProgramHasRequirements() {
+        for (String pid : Arrays.asList("MINOR_KINESIOLOGY", "MINOR_HEALTH_SCIENCES",
+                "MINOR_INTERNATIONAL_EDUCATION")) {
+            assertFalse(pid + " is not a 2026/27 program", programs.containsKey(pid));
+        }
+        for (String pid : programs.keySet()) {
+            assertTrue(pid + " has no requirements", groupsByProgram.containsKey(pid));
         }
         ProgramProgress p = calc("MINOR_GEOGRAPHY", set("GG101", "GG102", "GG260"));
         assertTrue(p.requirementsVerified);
         assertEquals(4, p.groupsTotal);
         assertEquals(1.5, p.creditsEarned, EPS);
+    }
+
+    @Test
+    public void physicsMinorFollowsTheCalendar() {
+        // PC131, PC132 (or PC141, PC142); PC212; PC242; 1.0 additional senior PC credit.
+        ProgramProgress p = calc("MINOR_PHYSICS", set());
+        assertTrue(p.requirementsVerified);
+        assertEquals(3.0, p.creditsRequired, EPS);
+        assertEquals(5, p.groupsTotal);
+
+        p = calc("MINOR_PHYSICS", set("PC141", "PC142", "PC212", "PC242", "PC234", "PC235"));
+        assertEquals("the life-sciences alternatives count", 3.0, p.creditsEarned, EPS);
+        assertTrue(p.isComplete());
+    }
+
+    @Test
+    public void musicCreditsMatchTheCalendar() {
+        assertEquals(0.25, byCode.get("MUMI151A").credits, EPS);   // A half: 0.25
+        assertEquals(0.5, byCode.get("MUMI151B").credits, EPS);    // B (Fall/Winter): 0.5
+        assertEquals(0.25, byCode.get("MUMI103").credits, EPS);
+        assertEquals(0.25, byCode.get("MUMI104").credits, EPS);
     }
 
     @Test
@@ -519,7 +539,7 @@ public class ProgressCalculatorTest {
             assertTrue(pid + " allocated a course twice", noDuplicates(pp));
             checked++;
         }
-        assertEquals(44 + 80, checked);
+        assertEquals(45 + 80, checked);
     }
 
     /** Every group can be filled from the catalogue (needs the MUMI/DMJN course additions). */
@@ -544,8 +564,8 @@ public class ProgressCalculatorTest {
             }
         }
         assertTrue("unreachable groups: " + unreachable, unreachable.isEmpty());
-        // The spec's documented list of codes the calendar names but the catalogue lacks.
-        assertEquals(new TreeSet<>(Arrays.asList("GL102", "GESC359", "CP114", "MB300", "EM101",
-                "HI384", "HI101", "GESC231", "SK212", "WORK320", "YC340", "YC450")), phantom);
+        // Of the spec's 12 "phantom" codes, 8 are real 2026/27 courses now in the catalogue;
+        // only these 4 have no calendar page at all.
+        assertEquals(new TreeSet<>(Arrays.asList("CP114", "MB300", "HI384", "HI101")), phantom);
     }
 }

@@ -100,6 +100,10 @@ public final class CourseTagMap {
         // Music
         m.put("MU",   ARTS);
         m.put("MUMI", ARTS);                  // Music minor courses
+        m.put("GL",   SCI);                   // Geology (GL102, Water Science)
+        m.put("EM",   ARTS);                  // Education and media (EM101)
+        m.put("SK",   HEALTH + "," + ARTS);   // Social Work (SK212)
+        m.put("WORK", BUS + "," + ARTS);      // Work and labour studies (WORK320)
         m.put("MUAC", ARTS);
         m.put("MUCE", ARTS);
         m.put("MUCP", ARTS);

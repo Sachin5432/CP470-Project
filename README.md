@@ -31,8 +31,8 @@ Courses are scored the same way, with tags derived from the subject prefix
 
 ## Degree Path Planner (course checklist)
 
-**Getting there.** The **Planner** tab in the bottom bar lists 128 programs: 80 honours
-majors plus the 48 minors, options and concentrations. It has search, a type filter and your
+**Getting there.** The **Planner** tab in the bottom bar lists 125 programs: 80 honours
+majors plus 45 minors, options and concentrations. It has search, a type filter and your
 progress in each. You don't need to take the quiz first. A program's detail screen also has a
 **View checklist** button.
 
@@ -64,9 +64,10 @@ prerequisites, co-requisites and exclusions, word for word, from
 shown, not evaluated: the rules are free text ("one of (MA101 or MA103); and …",
 registration requirements, minimum grades), and the planner still has no prerequisite graph.
 
-**Data.** `requirement_groups.csv` holds 156 rules across 44 programs, and
-`requirement_group_courses.csv` holds 446 explicit course links. Every rule is one of
-four types, and none of them needs a prerequisite graph:
+**Data.** For minors, options and concentrations, `requirement_groups.csv` holds 161 rules
+across 45 programs, with 452 explicit course links in `requirement_group_courses.csv`. The
+honours majors add their own rules to the same files. Every rule is one of five types, and
+none of them needs a prerequisite graph:
 
 | Rule | Meaning | Example |
 |---|---|---|
@@ -74,6 +75,7 @@ four types, and none of them needs a prerequisite graph:
 | `ONE_OF` | any one course from a list | MA101 or MA103 |
 | `CREDITS_FROM_LIST` | N credits from an explicit list | 0.5 from the brain-and-behaviour PS courses |
 | `CREDITS_FROM_SUBJECT` | N credits in a subject, optional level window | 1.5 senior CP credits |
+| `ELECTIVE` | N credits from any course (majors only) | 2.5 Year 2 electives |
 
 Subject and level come from the course code (`CP213` → `CP`, 200-level), so `Course` has no
 new columns.
@@ -86,9 +88,14 @@ would reach 100% before the minor was done. A student with the credits but not t
 distribution sees the true lower number. The surplus is listed under *not counted toward
 this program*.
 
-**Database.** Room version 2 adds two tables. `MIGRATION_1_2` is purely additive. On an
-upgraded install the repository notices the empty requirement tables on first use and loads
-them without touching the student's progress or bookmarks.
+**Database.** Room version 3. `MIGRATION_1_2` adds the two requirement tables, and
+`MIGRATION_2_3` adds each requirement's `year`. On an upgraded install the repository notices
+the empty requirement tables on first use and loads them without touching the student's
+progress or bookmarks.
+
+**Calendar notes.** Every program, minor or major, also shows the calendar's own rules the
+checklist can't track (GPA minimums, caps, residency, campus, eligibility) under **From the
+calendar**, from `program_notes.csv`.
 
 ## Known limitations (intentional)
 
@@ -99,7 +106,7 @@ them without touching the student's progress or bookmarks.
   Entrepreneurship's ~100-course elective pool is 10 representative courses). Every
   simplification under-counts, never over-counts. Minimum grades and GPAs, caps (e.g.
   History's "at most 1.0 at 100-level"), residency rules, eligibility exclusions and
-  approval-based substitutions are not modelled.
+  approval-based substitutions are not checked. They are shown as calendar notes instead.
 - **Major requirements are parsed from free text, so coverage varies.** Lines with a
   clear shape become checklist rules. These include required courses, "X (or Y)", "three of
   …", "N credits from: list", "N senior CP credits at the 300 level" and "N elective credits".
@@ -108,13 +115,9 @@ them without touching the student's progress or bookmarks.
   Arts and professional programs (BBA, Music, Multidisciplinary Studies) are mostly free text,
   so their checklist is mainly electives plus those notes. A credit counted under Electives
   may really belong to a rule that is only a note, so treat these checklists as a guide.
-- **Four programs have no checklist.** `MINOR_PHYSICS`, `MINOR_KINESIOLOGY`,
-  `MINOR_HEALTH_SCIENCES` and `MINOR_INTERNATIONAL_EDUCATION` do not exist in the calendar.
-  They stay in the catalogue so their ids resolve, and their checklist says the requirements
-  aren't in the app. Removing them would change quiz results, so that needs agreeing first.
-- **Some calendar course codes aren't in the catalogue** (e.g. CP114, the alternative to
-  CP164). They are ignored, never credited. Music (`MUMI`) ensemble half-courses are assumed
-  to be 0.25 credits each, because the calendar doesn't state their weight.
+- **Four calendar course codes have no 2026/27 course page** (CP114, the old alternative to
+  CP164, plus MB300, HI101 and HI384). Requirements that name them ignore them and never
+  credit them.
 - **`program_courses.csv` (`isRequired`) is a placeholder**, not the official requirement list:
   it marks the six lowest-numbered courses of each subject. The planner doesn't use it. It
   reads the requirement tables above.

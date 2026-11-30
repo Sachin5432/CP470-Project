@@ -40,7 +40,6 @@ MAJ_HBSC_ARCHAEOLOGY_AND_HERITAGE_STUDIES_AND_GEOGRAPHY,1,2,"AR219* - Introducti
 MAJ_HBSC_ARCHAEOLOGY_AND_HERITAGE_STUDIES_AND_GEOGRAPHY,2,3,"1.5 credits from AR333, AR341, AR342, AR364, AR370, AR452*, AR453, AR470, AR471"
 MAJ_HBSC_ARCHAEOLOGY_AND_HERITAGE_STUDIES_AND_GEOGRAPHY,3,4,"Either GESC450* or AR460 and AR462 1.5 credits from AR333, AR341, AR342, AR364, AR370, AR452*, AR453, AR470, AR471 0.5 credit elective"
 MAJ_HBSC_ARCHAEOLOGY_AND_HERITAGE_STUDIES_AND_GEOGRAPHY,4,1,The Anatomy of Earth (not in the course catalogue)
-MAJ_HBSC_ARCHAEOLOGY_AND_HERITAGE_STUDIES_AND_GEOGRAPHY,5,1,The Surface of Earth (not in the course catalogue)
 MAJ_HBSC_ARCHAEOLOGY_AND_HERITAGE_STUDIES_AND_GEOGRAPHY,500,0,"Progression into Year 2 requires a minimum GPA of 5.00 in GG101 and GG102, a minimum GPA of 5.00 in AR101 and AR102, and a minimum overall GPA of 4.00. Progression into subsequent years requires a minimum overall GPA of 4.00. Graduation requires a minimum GPA of 7.00 in all GG courses, a minimum GPA of 7.00 in all AR courses, and a minimum overall GPA of 5.00."
 MAJ_HBSC_ARCHAEOLOGY_AND_HERITAGE_STUDIES_AND_GEOGRAPHY,501,0,"All students are required to participate in a summer field school (either domestic or overseas, though participation in a field school pertinent to the area of study is recommended where feasible) and are encouraged to learn by becoming involved with the study of the department's artefact collections from current and past research projects carried out by department members. Students are encouraged to take the field course (AR219*) as early in the program as possible."
 MAJ_HBSC_ARCHAEOLOGY_AND_HERITAGE_STUDIES_AND_GEOGRAPHY,502,0,Refer to the University Regulations chapter for progression and course regulations and the earlier section regarding Regulations for All Honours Programs.
@@ -122,7 +121,6 @@ MAJ_HBSC_GEOGRAPHY,1,2,"0.5 credit from Biology, Chemistry, Computer Science, Da
 MAJ_HBSC_GEOGRAPHY,2,3,& 4 GESC399 (should be completed in Year 3)
 MAJ_HBSC_GEOGRAPHY,3,3,"Either GESC450* or 1.0 GG or GESC credit at the senior level 1.0 credit from Biology, Chemistry, Computer Science, Data Science, Mathematics, Physics, Statistics, Water Science Students are required to take an additional 2.0 credits of GESC or GG courses."
 MAJ_HBSC_GEOGRAPHY,4,1,GL101 (not in the course catalogue)
-MAJ_HBSC_GEOGRAPHY,5,1,GL102 (not in the course catalogue)
 MAJ_HBSC_GEOGRAPHY,500,0,"Progression into Year 2 requires a minimum GPA of 5.00 in GG101 and GG102, a minimum GPA of 5.00 in GL101 and GL102, and a minimum overall GPA of 4.00. Progression into subsequent years requires a minimum overall GPA of 4.00. Graduation requires a minimum GPA of 5.00 in all GG and GESC courses, and a minimum overall GPA of 5.00."
 MAJ_HBSC_GEOGRAPHY_AND_GEOMATICS,0,1,"1.0 credit from Biology, Chemistry, Computer Science, Data Science, Mathematics, Physics, Statistics, Water Science"
 MAJ_HBSC_GEOGRAPHY_AND_GEOMATICS,1,2,"0.5 credit from Biology, Chemistry, Computer Science, Data Science, Mathematics, Physics, Statistics, Water Science Years 3 and 4 GESC399 should be taken in Year 3 Either GESC450 or 1.0 credit in GG or GESC at the senior level 1.0 credit from Biology, Chemistry, Computer Science, Data Science, Mathematics, Physics, Statistics, Water Science Students are required to take an additional 1.5 credits of GESC or GG courses."
@@ -478,8 +476,6 @@ MAJ_HBA_YOUTH_AND_CHILDREN_S_STUDIES,1,0,A) Required Courses: 5.5 credits YC300*
 MAJ_HBA_YOUTH_AND_CHILDREN_S_STUDIES,2,0,"ID courses that were not completed from the Required Courses list may also be co CC200, EN201, EN285, EN286, LY216, PS283, YC230 YC302/ID302 - Indigenous Children and Families and/or ID303 - Indigenous Pedagogy may be completed if they are not being counted towards section A requirements."
 MAJ_HBA_YOUTH_AND_CHILDREN_S_STUDIES,3,0,Students should be aware that some other discipline courses have prerequisites that must be completed prior to registration.
 MAJ_HBA_YOUTH_AND_CHILDREN_S_STUDIES,4,0,Degree Program Electives: An additional 8.5 credits are required toward the degree total of 20.0 credits.
-MAJ_HBA_YOUTH_AND_CHILDREN_S_STUDIES,5,0,Turning Points in Education: Past and Present (not in the course catalogue)
-MAJ_HBA_YOUTH_AND_CHILDREN_S_STUDIES,6,0,Youth Politics and the Global History of Social Justice (not in the course catalogue)
 MAJ_HBA_YOUTH_AND_CHILDREN_S_STUDIES,500,0,Refer to the University Regulations chapter for progression and course regulations and the earlier section regarding Regulations for All Honours Programs.
 MAJ_HBA_YOUTH_AND_CHILDREN_S_STUDIES,501,0,"YC490 - Directed Research may be completed to fulfill a category requirement that best reflects the content of the course, subject to approval of the program co-ordinator."
 MAJ_HBDESIGN,0,0,Required BDes Courses: (13.5 credits)
@@ -700,11 +696,11 @@ MAJ_HBSOCIAL_WORK_FOUR_YEAR_PROGRAM,8,3,SK320 (winter)
 MAJ_HBSOCIAL_WORK_FOUR_YEAR_PROGRAM,9,3,SK321 (winter)
 MAJ_HBSOCIAL_WORK_FOUR_YEAR_PROGRAM,10,3,"SK399‡ (winter, 1.5 credits)"
 MAJ_HBSOCIAL_WORK_FOUR_YEAR_PROGRAM,11,3,5.0 credits
-MAJ_HBSOCIAL_WORK_FOUR_YEAR_PROGRAM,12,4,1.5 additional 400 level SK credits SK499‡ (fall 1.5 credits)
+MAJ_HBSOCIAL_WORK_FOUR_YEAR_PROGRAM,12,4,SK499‡ (fall 1.5 credits)
 MAJ_HBSOCIAL_WORK_FOUR_YEAR_PROGRAM,13,4,5.0 credits
 MAJ_HBSOCIAL_WORK_FOUR_YEAR_PROGRAM,14,2,SK210 (not in the course catalogue)
 MAJ_HBSOCIAL_WORK_FOUR_YEAR_PROGRAM,15,2,SK211 (not in the course catalogue)
-MAJ_HBSOCIAL_WORK_FOUR_YEAR_PROGRAM,16,2,SK212 (not in the course catalogue)
+MAJ_HBSOCIAL_WORK_FOUR_YEAR_PROGRAM,16,4,1.5 additional 400 level SK credits (some of its courses are not in the course catalogue)
 MAJ_HBSOCIAL_WORK_FOUR_YEAR_PROGRAM,500,0,Probation Alternate Graduation Option Progression and Graduation requirements Four-Year BSW Program Structure Year Courses Credit total Not all 400 level SK courses will be offered every term.
 MAJ_HBSOCIAL_WORK_FOUR_YEAR_PROGRAM,501,0,Students may request to complete SK399‡ & SK499‡ placement courses in the Spring term; course codes to register are approved by the BSW program administrator upon approval.
 MAJ_HBSOCIAL_WORK_FOUR_YEAR_PROGRAM,502,0,"Majors, Minors and Options: No other majors can be combined with the BSW. Minors and options are permitted."
@@ -716,3 +712,69 @@ MAJ_HBSOCIAL_WORK_FOUR_YEAR_PROGRAM,507,0,Course repeats may not exceed a maximu
 MAJ_HBA_PUBLIC_SAFETY_AND_LEADERSHIP,0,0,Required Leadership courses: (7.0 credits)
 MAJ_HBA_PUBLIC_SAFETY_AND_LEADERSHIP,1,0,An additional 5.0 Leadership (OL) credits Required Public Safety courses: (7.0 credits)
 MAJ_HBA_PUBLIC_SAFETY_AND_LEADERSHIP,2,0,An additional 3.5 Public Safety (SAFE or PD) credits Ad additional 6.0 credits toward the degree total of 20.0 credits.
+CONC_PUBLIC_SAFETY,0,0,"The Public Safety Option, offered fully online, consists of 4.0 credits:"
+CONC_PUBLIC_SAFETY,1,0,Required courses (3.5 credits):
+CONC_PUBLIC_SAFETY,2,0,1. The Public Safety Option is available online and is open to students at all Laurier campuses 2. The option is not available to Honours Public Safety or combined Honours Public Safety students 3. Graduation requires minimum GPA of 7.0 in all Public Safety Option courses..
+CONC_WATER_SCIENCE,0,0,"The Water Science Option, open to all majors, consists of a minimum of 4.0 credits. Students must complete a minimum of 1.5 credits of the core foundations courses, 0.5 credit in Water Resources, and a minimum of 2.0 credits of electives."
+CONC_WATER_SCIENCE,1,0,BI206 – Ecology CH234 – Environmental Aquatic Chemistry GG281 – Atmosphere and Hydrosphere GG336 – Coastal Processes and Landforms GG381 – Hydrology GG382 – Fluvial Geomorphology GG384 – Glacial Processes and Landforms GG387 – Catchment and Global Biogeochemistry GG481 - Seminar on Cold Regions WASC302 - Limnology WASC303/BI307 - Limnology Field Methods WASC304 - Wetland Science WASC401 - Water Policy and Legislation WASC403 - Lab Techniques in Water Science 1. Refer to Regulations Governing Minors/Options.
+CONC_WATER_SCIENCE,2,0,2. Only the courses specified above may be used to satisfy the requirements of the Water Science Option.
+CONC_WATER_SCIENCE,3,0,"3. To graduate with the option, a minimum cumulative GPA of 5.0 is required in all option courses."
+MINOR_ARCHAEOLOGY,0,0,Only 1.0 of the senior credits may be obtained from a summer field course.
+MINOR_BIOLOGY,0,0,"BI110, BI111 and 2.0 senior Biology credits, at least 1.0 of which must have a laboratory component."
+MINOR_BIOLOGY,1,0,No more than 1.0 HN credit or 1.0 WASC credit or 1.0 credit of HN and WASC combined may be counted toward the minor.
+MINOR_CHEMISTRY,0,0,"CH110 (or CH130),CH111 (or CH131), and 2.0 senior Chemistry credits, at least 1.0 of which must be obtained from a senior laboratory course."
+MINOR_CHRISTIAN_STUDIES,0,0,"The Christianity, Interfaith Dialogue, and Community Engagement Minor consists of a minimum of 3.0 credits."
+MINOR_CHRISTIAN_STUDIES,1,0,"Students must complete GC205, and three of the following required core courses:"
+MINOR_CHRISTIAN_STUDIES,2,0,"GC101, GC102, GC201, GC202, GC203, GC204, GC302, GC303, and GC304 for a total of 2.0 credits; and a minimum of 1.0 elective GC credits."
+MINOR_CHRISTIAN_STUDIES,3,0,"Upon approval, students may choose up to 1.0 elective credits that relate to Christianity, Interfaith Dialogue, and Community Engagement from the student’s home program."
+MINOR_CHRISTIAN_STUDIES,4,0,"When choosing elective courses, note that some of these courses have prerequisites. Although these prerequisites may be waived by the program or department."
+MINOR_COMPUTER_SCIENCE,0,0,1. The Computer Science minor can be completed online.
+MINOR_COMPUTER_SCIENCE,1,0,"2. The minor may be completed in programs at the Waterloo, Brantford, and Milton campuses."
+MINOR_ECONOMICS,0,0,"The minimum requirement for the minor consists of 3.0 credits, no fewer than 2.0 of which shall be senior credits and no fewer than 2.0 of which shall be obtained at Wilfrid Laurier University. Students may not hold a minor in a subject in which they have an honours field of specialization option, or certificate."
+MINOR_ECONOMICS,1,0,A minimum cumulative GPA of 4.5 is required on all courses of the minor subject(s).
+MINOR_ENGLISH,0,0,"Students may include no more than 0.5 credit of the following as part of this minor: EN271, EN272, EN369, EN370, OR EN371."
+MINOR_FILM_STUDIES,0,0,"3.0 credits in Film Studies, or which no more than 0.5 may be at the junior level (100-level), and of which no more than 0.5 may be from the following: FS272, FS275, FS370, FS371, FS374, FS380, FS381."
+MINOR_FRENCH,0,0,The following French courses must be taken in numerical sequence:
+MINOR_FRENCH,1,0,"Students may not take any of these courses out of sequence, and they cannot take any two of them simultaneously."
+MINOR_GEOGRAPHY,0,0,Students majoring in Environmental Studies may not obtain a Geography minor.
+MINOR_GEOGRAPHY,1,0,"Students may not obtain a minor in both Geography, and Environmental Studies."
+MINOR_GEOGRAPHY,2,0,The Geography minor can be completed online.
+MINOR_HEALTH_STUDIES,0,0,The Health Studies Minor is available online and is open to students at all Laurier campsues.
+MINOR_HISTORY,0,0,The History minor consists of 3.0 credits. No more than 1.0 of these 3.0 credits may be at the 100-level.
+MINOR_HISTORY,1,0,Students who are interested in having History as a teachable subject in an Education program are strongly advised to take 1.0 credit in courses in Canadian History (designated by a {C}).
+MINOR_HUMAN_RIGHTS,0,0,The HR minor is available at the Brantford and Waterloo campuses.
+MINOR_HUMAN_RIGHTS,1,0,"No more than 1.0 irregular credit may be counted toward a general degree (only students admitted prior to Sept 1, 2007), and no more than 3.0 toward an honours degree."
+MINOR_MATHEMATICS,0,0,This minor cannot be combined with any other option or minor offered by the Department of Mathematics.
+MINOR_MATHEMATICS,1,0,Refer to SBE chapter for special requirements for the Mathematics minor for former BBA/BMath students only.
+MINOR_MEDIEVAL_STUDIES,0,0,"The Medieval Studies Minor consists of 3.0 credits, chosen from the following list. 2.0 of the 3.0 credits must be at the senior level."
+MINOR_MEDIEVAL_STUDIES,1,0,"ML301 - An Introduction to Medieval Manuscripts ML388* - Medieval Studies Travel Course ML400 - Senior Seminar in Medieval Studies PP261 - Medieval Philosophy PP352 - Aristotle and the Arabic Tradition RE215 - Early Christian Cultures RE250 - Buddhist Paths: Emergence and Development For archaeological digs and Special Topics content, students are responsible for ensuring that subject matter is appropriate to a Medieval Studies topic. Approval may be sought through Medieval and Medievalism Studies advising."
+MINOR_MEDIEVAL_STUDIES,2,0,"Students may not declare both a Minor in Medieval Studies and the former Option in Medievalism, or former Minor in Medieval and Medievalism Studies."
+MINOR_MUSIC,0,0,No more than 1.0 credit of Music Ensembles (MUMI151–155 and MUMI251–255) may be credited toward a Music Minor.
+MINOR_MUSIC,1,0,MUMIx20–x49: ability to read music in Western Classical notation is required in order to succeed in these courses.
+MINOR_MUSIC,2,0,MUMIx50–x99: A performance audition or other proof of playing ability is required for either admission to the course or placement within an ensemble.
+MINOR_PHILOSOPHY,0,0,The Philosophy minor can be completed online.
+MINOR_PHYSICS,0,0,"Students are advised that the listed physics courses have mathematics prerequisites and co-requisites; specifically MA103 or both MA100 and MA101; MA122 or MA123, MA205. Depending on the senior credits chosen, there may be additional mathematics requirements."
+MINOR_PHYSICS,1,0,"Based on the results of the Calculus Preparation Evaluation, an entering student may be required to complete MA102 prior to completing MA103."
+MINOR_PSYCHOLOGY,0,0,"PS101 and PS102, and 2.0 senior psychology credits, including a minimum of a 0.5 credit from each of the following three areas:"
+MINOR_PSYCHOLOGY,1,0,Only one Psychology minor may be declared.
+MINOR_PSYCHOLOGY,2,0,"Minor may completed in programs on the Waterloo, Brantford, and Milton campuses."
+MINOR_SOCIAL_ENTREPRENEURSHIP,0,0,"The Social Entrepreneurship and Innovation Minor is comprised of 3.0 credits, including 2.5 required and 0.5 elective credits. Included are the following Required courses: (2.5 credits)"
+MINOR_SOCIAL_ENV_JUSTICE,0,0,"Required Courses: 1.0 credit SOJE100 - The Engaged Citizen: Social and Environmental Justice in the 21st Century ID120 - Introduction to Indigenous Studies 2.0 credits chosen from any additional senior SOJE courses, including 1.0 credit that may be chosen from the following courses:"
+MINOR_SPANISH,0,0,"The Minor in Spanish requires 3.0 credits in Spanish (SP), excluding SP100*, SP101, and SP202. (Any SP courses taught at Laurier outside of SP100*, 101, 202)"
+MINOR_SPANISH,1,0,Students should consult with the Languages and Literatures Undergraduate Officer to verify in which category a Spanish course at the University of Waterloo counts.
+MINOR_STATISTICS,0,0,This minor cannot be combined with any other option or minor offered by the Department of Mathematics.
+MINOR_WOMEN_AND_GENDER,0,0,"WS100 or WS101, and 1.0 senior WS credit, plus an additional 1.5 credits from WS core courses or Women and Gender Studies Approved courses Refer to Regulations Governing all Minors."
+MINOR_WOMEN_AND_GENDER,1,0,The Women and Gender Studies minor can be completed online.
+MINOR_YOUTH_AND_CHILDREN,0,0,1.0 credit in Required Courses::
+MINOR_YOUTH_AND_CHILDREN,1,0,The Youth and Children's Studies Minor is available at the Waterloo and Brantford campuses.
+OPT_DATA_ANALYTICS,0,0,A minimum cumulative GPA of 5.00 is required in all option courses.
+OPT_DATA_ANALYTICS,1,0,The Data Analytics option cannot be combined with any other option or minor offered by the Department of Mathematics.
+OPT_MANAGEMENT,0,0,"Program Information: bbaadvising@wlu.ca The Management Option is normally a direct-entry program for students with an incoming average of 85% or above; the option is meant to be combined with a major from the Faculties of Arts, Science, Music or the Department of Economics. Current Laurier students who are eligible, may apply for the option using the online Program Selection Form available through the Office of the Enrolment Services."
+OPT_MANAGEMENT,1,0,"Students who have entered through direct-entry must have a minimum GPA of 6.0 in BU111 and BU127 to progress to senior BU courses [200-, 300- and 400-level] For continuing students to be eligible to declare the option, a student must have a minimum GPA of 6.0 in BU111 and BU127. A student must also successfully complete a recognized statistics course from their program of study or BU205 (EC205) from the Department of Business prior to admission. Entry to the program is competitive and students would typically apply at the end of Year 2. Only students in an honours degree will be considered for admission."
+OPT_MANAGEMENT,2,0,Required Courses (3.0 credits):
+OPT_MANAGEMENT,3,0,"EC120 - Introduction to Microeconomics EC140 - Introduction to Macroeconomics Course from home Faculty (0.5 credit): BU205 (EC205), BU255 (EC255), EC285, PO218, PS296, ST230, ST231, ST260, SY382, or GESC254 and GESC258 (together only – 1.0 credit)"
+OPT_MANAGEMENT,4,0,Students wanting to substitute BU283 - Financial Management I for BU223 - Fundamentals of Finance must complete BU283 course prerequisites. Students who complete BU223 must still complete BU283 if they wish to pursue other third- and fourth-year finance courses.
+OPT_MANAGEMENT,5,0,Students wanting to substitute BU375 - Operations Management for BU225 must complete BU375 course prerequisites. Students who complete BU225 must still complete BU375 if they wish to pursue other third- and fourth-year operations courses. Consult a Business Department academic advisor.
+OPT_MANAGEMENT,6,0,Any 300-level course may not be taken prior to year 2.
+OPT_MANAGEMENT,7,0,A cumulative GPA of 6.00 in all BU courses applicable to the Management Option is required for graduation (with exception of BU205 or BU255). A 5.0 GPA is required in the one EC course and statistics course (including BU205 or BU255). A maximum of 2 repeats is allowed across these course requirements.
+OPT_MANAGEMENT,8,0,"At least 3.5 of the 4.0 credits in the option must be completed at Wilfrid Laurier University. BU111, BU127, EC120 or EC140, and the required statistics course must be completed at Wilfrid Laurier University."
