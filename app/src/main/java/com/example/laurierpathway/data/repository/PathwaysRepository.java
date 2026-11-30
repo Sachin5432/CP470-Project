@@ -1,7 +1,9 @@
 package com.example.laurierpathway.data.repository;
 
 import com.example.laurierpathway.data.model.AnalyticsSummary;
+import com.example.laurierpathway.data.model.PlannerData;
 import com.example.laurierpathway.data.model.Program;
+import com.example.laurierpathway.data.model.ProgramProgress;
 import com.example.laurierpathway.data.model.ProgramWithDetails;
 
 import java.util.List;
@@ -18,6 +20,18 @@ public interface PathwaysRepository {
     void incrementViewCount(String programId);
     void incrementRecommendCounts(List<String> programIds);
     void getAnalyticsSummary(DataCallback<AnalyticsSummary> callback);
+
+    /** Degree Path Planner: the computed checklist for one program. */
+    void getProgramProgress(String programId, DataCallback<ProgramProgress> callback);
+
+    /**
+     * Degree Path Planner: the raw inputs for one program (rules, catalogue, completed
+     * courses), so the checklist screen can recompute locally after each tick.
+     */
+    void getPlannerData(String programId, DataCallback<PlannerData> callback);
+
+    /** Degree Path Planner: progress in every program, for the program picker. */
+    void getAllProgramProgress(DataCallback<List<ProgramProgress>> callback);
 
     void resetDemoData(DataCallback<Void> callback);
 }

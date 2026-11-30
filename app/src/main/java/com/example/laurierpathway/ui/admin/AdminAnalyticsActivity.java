@@ -14,6 +14,7 @@ import com.example.laurierpathway.R;
 import com.example.laurierpathway.controller.SessionRoleManager;
 import com.example.laurierpathway.data.model.AnalyticsSummary;
 import com.example.laurierpathway.data.repository.DataCallback;
+import com.example.laurierpathway.ui.common.BackNav;
 import com.example.laurierpathway.ui.common.BottomNavHelper;
 import com.example.laurierpathway.ui.welcome.WelcomeActivity;
 
@@ -37,6 +38,7 @@ public class AdminAnalyticsActivity extends AppCompatActivity {
         }
 
         setContentView(R.layout.activity_admin_analytics);
+        BackNav.install(this);
         BottomNavHelper.applySystemBarInsets(this);
 
         Button resetBtn = findViewById(R.id.btn_admin_reset_demo);

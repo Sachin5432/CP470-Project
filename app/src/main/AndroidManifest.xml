@@ -46,6 +46,16 @@
             android:name=".ui.detail.MinorDetailActivity"
             android:exported="false" />
 
+        <!-- Degree Path Planner: per-program course checklist -->
+        <activity
+            android:name=".ui.planner.PlannerActivity"
+            android:exported="false" />
+
+        <!-- Degree Path Planner entry point: program picker (bottom-bar Planner tab) -->
+        <activity
+            android:name=".ui.planner.ProgramPickerActivity"
+            android:exported="false" />
+
         <!-- Role-Guarded Admin Analytics Screen (Issue #9) -->
         <activity
             android:name=".ui.admin.AdminAnalyticsActivity"

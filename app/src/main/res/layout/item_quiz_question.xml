@@ -79,6 +79,7 @@
         android:orientation="horizontal">
 
         <TextView
+            android:id="@+id/tv_scale_low"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
@@ -87,6 +88,7 @@
             android:textSize="11sp" />
 
         <TextView
+            android:id="@+id/tv_scale_high"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
@@ -96,5 +98,17 @@
             android:textSize="11sp" />
 
     </LinearLayout>
+
+    <!-- Subject items only: excludes the subject from scoring. Hidden for activities. -->
+    <CheckBox
+        android:id="@+id/cb_item_not_taken"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:minHeight="44dp"
+        android:text="@string/quiz_not_taken"
+        android:textColor="@color/on_surface_variant"
+        android:textSize="13sp"
+        android:visibility="gone" />
 
 </LinearLayout>

@@ -1,0 +1,718 @@
+programId,sortOrder,year,note
+MAJ_HBA_PHILOSOPHY,0,0,The program as a whole must include 2.0 credits at the 300 level and 1.5 credits at the 400 level.
+MAJ_HBA_PHILOSOPHY,1,0,PP110 and PP111 (or equivalent)
+MAJ_HBA_PHILOSOPHY,2,0,"a minimum of 1.5 credits in values (PP203, PP213, PP215, PP216, PP217, PP218, PP219, PP223, PP224, PP230, PP233, PP247, PP380, PP480)"
+MAJ_HBA_PHILOSOPHY,3,0,"a minimum of 1.5 credits in metaphysics and epistemology (PP209, PP214, PP220, PP225, PP226, PP229, PP249, PP270, PP370, PP470)"
+MAJ_HBA_PHILOSOPHY,4,0,Elective PP Courses (4.5 to 6.0 credits See Note 1)
+MAJ_HBA_PHILOSOPHY,5,0,"Degree Program Electives: An additional 9.0 credits toward the degree total of 20.0 credits, including only 2.0 PP credits a maximum of 6.0 credits at the 100 level."
+MAJ_HBA_PHILOSOPHY,500,0,Up to 1.0 credit in any non-English senior language study may be counted toward senior Philosophy elective requirements Refer to the University Regulations chapter for progression and course regulations and the earlier section regarding Regulations for All Honours Programs.
+MAJ_HBA_POLITICAL_SCIENCE,0,0,"1.0 International Requirement credit from: PO220, PO221, PO231 and PO232."
+MAJ_HBA_POLITICAL_SCIENCE,1,0,"1.0 Canadian credit from: PO210, PO245, PO263, and PO264."
+MAJ_HBA_POLITICAL_SCIENCE,2,0,"0.5 Area Studies credit from: PO318, PO319, PO369 and PO370. (Some PO310 special topics courses may also fulfill this requirement)"
+MAJ_HBA_POLITICAL_SCIENCE,3,0,0.5 300-level credit. (refer to Notes 1 and 3)
+MAJ_HBA_POLITICAL_SCIENCE,4,0,"refer to Notes 1, 2, and 3)"
+MAJ_HBA_POLITICAL_SCIENCE,5,0,Degree Program Electives: Additional courses to reach a minimum 9.0 senior PO credits within the 20.0 credit degree. A maximum of 6.0 electives may be at the 100 level.
+MAJ_HBA_RELIGION_AND_CULTURE,0,0,"1.0 credit of 100-level RE courses, including either RE100 or RE101 (taking both RE100 and RE101 is permitted)"
+MAJ_HBA_RELIGION_AND_CULTURE,1,0,"RE407* Additional Religion and Culture credits to a minimum of 10.0 total, 9.0 of which must be senior (See Program Note #1)"
+MAJ_HBA_RELIGION_AND_CULTURE,2,0,"Degree Program Electives: An additional 10.0 credits toward the degree total of 20.0 credits, only 6.0 of which can be at the 100 level and only 2.0 RE credits."
+MAJ_HBA_SOCIOLOGY,0,0,"SY101, SY103 (or SY102)"
+MAJ_HBA_SOCIOLOGY,1,0,SY207 and SY208 (or SY203*)
+MAJ_HBA_SOCIOLOGY,2,0,"SY210 or SY213, SY280, SY281, SY382 and and Degree Program Electives: An additional 10.0 credits toward the degree total of 20.0 credits, which includes not more than 3.0 senior SY credits and 6.0 100-level credits."
+MAJ_HBA_SOCIOLOGY,500,0,Students are recommended not to take both SY102 and SY103.
+MAJ_HBA_SOCIOLOGY,501,0,"SE364*, RE339/MZ339, RE222, and the formerly-cross-listed RE380 will count as Sociology electives credit in the Sociology program."
+MAJ_HBA_SOCIOLOGY,502,0,Refer to the University Regulations chapter for progression and course regulations and the earlier section regarding Regulations for All Honours Programs.
+MAJ_HBA_WOMEN_AND_GENDER_STUDIES,0,0,"WS100 or WS101, WS303 4.5 additional credits from WS courses or Women and Gender Studies Approved courses"
+MAJ_HBA_WOMEN_AND_GENDER_STUDIES,500,0,Refer to the University Regulations chapter for progression and course regulations and the earlier section regarding Regulations for All Honours Programs.
+MAJ_HBA_ARCHAEOLOGY_AND_HERITAGE_STUDIES,0,0,"Required AR Credits: AR101, AR102, AR336, AR460, AR462 one of AR219* or AR382 plus a lab-based course (AR217, AR342, AR370, AR372, AR470, AR471)"
+MAJ_HBA_ARCHAEOLOGY_AND_HERITAGE_STUDIES,1,0,one of: AR341 or AR344 2.0 additional credits from Approved Archaeology and Heritage Studies courses.
+MAJ_HBA_ARCHAEOLOGY_AND_HERITAGE_STUDIES,2,0,"An additional 10.0 credits for the degree total of 20.0 credits, (including 4.0 credits which must be senior, and 5.0 of which may be AR)."
+MAJ_HBA_ARCHAEOLOGY_AND_HERITAGE_STUDIES,500,0,Archaeology and Heritage Studies Approved Courses:
+MAJ_HBA_ARCHAEOLOGY_AND_HERITAGE_STUDIES,501,0,Program Notes GPA Calculation:
+MAJ_HBA_ARCHAEOLOGY_AND_HERITAGE_STUDIES,502,0,"For purposes of progression and graduation, the cumulative GPA will be calculated on all archaeology courses on record. All students are required to participate in a summer field school (either domestic or overseas, though participation in a field school pertinent to the area of study is recommended where feasible) and are encouraged to learn by becoming involved with the study of the department's artefact collections from current and past research projects carried out by department members. Students are encouraged to take the field course (AR219*) as early in the program as possible."
+MAJ_HBA_ARCHAEOLOGY_AND_HERITAGE_STUDIES,503,0,Top Archaeology and Heritage Studies Approved Courses:
+MAJ_HBA_ARCHAEOLOGY_AND_HERITAGE_STUDIES,504,0,"AN201 - Indigenous Peoples of Canada: Ethnohistorical Perspectives AN229 - Indigenous Peoples of Canada: Contemporary Issues AN241 - City Life and Urban Space AN300 - Ethnographic Methods AN316 - Art, Anthropology and Material Culture AN322 - Religion, Ritual and Magic AN348 - Space, Place and Culture AN349 AN461 CS213 - Technology and Society GESC231 - Risks and Disasters: A Geographical Introduction GESC251 - Cartography GESC254 - Geographic Information and Analysis GESC258 - Geographical Research Methods GG231 GG232 GG262 GG265 - Experiencing the City GG270 - Cultural Geographies GG271 - Temporal Perspectives on the City GG272 - Sex, Death and the City: Population Geography GG273 - Geographies of Health and Disease GG282 - Geomorphology and Soils GG333 - Field Surveying GG351 - Thematic Cartography and Geovisualization GG355 - Remote Sensing for Geography and Environmental Studies GG361 - Spatial Analysis GG369 - Geographical Information Systems GG396 - Natural Hazards GG468 - Advanced Spatial Analysis GG469 - Advanced Geographical Information Systems GG489 - Paleoclimatology GS220/RE221 - Being Human in a Global Age GS355/AN355/RE355 - Indigenous Peoples in Global Context HI212 HI213 - French Canada HI220 HI222 - Cultures of Mesoamerica HI224 - Asia's Age of Influence HI235 - Ancient Egypt HI236 - Magic and Religion in the Ancient World HI237 - Vikings!"
+MAJ_HBA_ARCHAEOLOGY_AND_HERITAGE_STUDIES,505,0,"HI252 - Lives of the Explorers HI255 - Crime and Justice in Antiquity HI258 - Indigenous Peoples and Empires HI261 - The Ancient World in Contemporary Culture HI265 - Ten Moments that made the Middle East HI273 - Environmental History HI281 - Slavery in the Ancient World HI282 - Ancient Sumer to Persia HI283 - Ancient Africa HI284 - The History of Sexuality in Western Civilization HI285 - Ancient Art Beyond the West HI288* - History Travel Course HI289 - Warfare in the Ancient Mediterranean World HI292 - History of Canada to Confederation HI301 - Gender in Ancient Greece Drama HI305 - Ancient Sexualities HI316 - Europe and the Early Modern Atlantic World HI321 - Social History of Pre-Industrial Canada HI323 HI330 - Slavery and Emancipation in the United States HI335 - Defending Indigenous Homelands HI339 - History of Ontario since 1791 HI341 - Canadian Military History HI342 - Culture and Ideas in the Modern World: Descartes to Darwin HI343 - Culture and Ideas in the Modern World: Marxism to Post-modernism HI344 - Indigenous Eastern Canada: Peoples and Societies Under Colonialism HI345 - Indigenous Western Canada: Peoples & Societies under Colonialism HI358 - The Afterlife in Ancient and Medieval Thought HI359 - Great Cities in History HI370 - Cleopatra: History and Fantasy HI374 HI382 - Early Medieval England, c.450-1066 HI383 - England in the Central and Late Middle Ages, 1066-1485 HI384 HI385 - Food and Drink in Ancient Mediterranean Society HI388* - History Travel Course HI390 - Family Law in Greece and Rome HI391 - Waking the Dead: Voices from the Near East HP201 - The Ethics and Philosophy of Science MI201 MI202 ML201 - City and Cathedral: The Church in Medieval Society ML202 - Castle and Village: Class and Material Culture ML288 - Medieval Studies Travel Course ML301 - An Introduction to Medieval Manuscripts ML302 - The Middle Ages Again ML388* - Medieval Studies Travel Course MZ200 - Introduction to Muslim Studies MZ300 - Special Topics in Muslim Studies NO230 - Decolonizing North America PO373/NO330 - Indigenous Peoples and Public Policy PP256 - Ancient Greek Philosophy I PP259 - Ancient Greek Philosophy II PP261 - Medieval Philosophy RE202 - Liberation and Oppression RE203 - Science and Religion RE204 - Introduction to Judaism RE211 - Indigenous Religions RE213 - Religious Heritage of Islam RE215 - Early Christian Cultures RE227 - Religions and Cultures of the Middle East RE233 - Stories and the Sacred RE250 - Buddhist Paths: Emergence and Development RE255 - South Asian Religions in Past and Present RE307 - Reading Religious Texts RE308 - Conducting Fieldwork RE318 - Canadian Indigenous Worldviews & Traditions RE332 - Sacred Space RE335 - Jesus of Nazareth RE338 - Islamic Mysticism RE344 Top Program Notes Some courses may be offered on a rotating basis; it is the student's responsibility to plan his/her program accordingly."
+MAJ_HBA_ARCHAEOLOGY_AND_HERITAGE_STUDIES,506,0,"Students who are planning to pursue graduate studies in this or a related field are encouraged to plan their program with that goal in mind, and should consider both AR341 and AR344."
+MAJ_HBA_ARCHAEOLOGY_AND_HERITAGE_STUDIES,507,0,"Students interested in concentrating in the sub-field of Bioarchaeology are strongly advised to take the following courses: AR203, AR370, AR371, AR470, and AR471."
+MAJ_HBA_ARCHAEOLOGY_AND_HERITAGE_STUDIES,508,0,Refer to the University Regulations chapter for progression and course regulations and the earlier section regarding Regulations for All Honours Programs.
+MAJ_HBSC_ARCHAEOLOGY_AND_HERITAGE_STUDIES_AND_GEOGRAPHY,0,1,1.0 credit from: BI110 - Unifying Life Processes
+MAJ_HBSC_ARCHAEOLOGY_AND_HERITAGE_STUDIES_AND_GEOGRAPHY,1,2,"AR219* - Introduction to Field Archaeology 1.0 credit from AR203, AR217, AR222, AR228, AR229, AR246, AR250, AR252"
+MAJ_HBSC_ARCHAEOLOGY_AND_HERITAGE_STUDIES_AND_GEOGRAPHY,2,3,"1.5 credits from AR333, AR341, AR342, AR364, AR370, AR452*, AR453, AR470, AR471"
+MAJ_HBSC_ARCHAEOLOGY_AND_HERITAGE_STUDIES_AND_GEOGRAPHY,3,4,"Either GESC450* or AR460 and AR462 1.5 credits from AR333, AR341, AR342, AR364, AR370, AR452*, AR453, AR470, AR471 0.5 credit elective"
+MAJ_HBSC_ARCHAEOLOGY_AND_HERITAGE_STUDIES_AND_GEOGRAPHY,4,1,The Anatomy of Earth (not in the course catalogue)
+MAJ_HBSC_ARCHAEOLOGY_AND_HERITAGE_STUDIES_AND_GEOGRAPHY,5,1,The Surface of Earth (not in the course catalogue)
+MAJ_HBSC_ARCHAEOLOGY_AND_HERITAGE_STUDIES_AND_GEOGRAPHY,500,0,"Progression into Year 2 requires a minimum GPA of 5.00 in GG101 and GG102, a minimum GPA of 5.00 in AR101 and AR102, and a minimum overall GPA of 4.00. Progression into subsequent years requires a minimum overall GPA of 4.00. Graduation requires a minimum GPA of 7.00 in all GG courses, a minimum GPA of 7.00 in all AR courses, and a minimum overall GPA of 5.00."
+MAJ_HBSC_ARCHAEOLOGY_AND_HERITAGE_STUDIES_AND_GEOGRAPHY,501,0,"All students are required to participate in a summer field school (either domestic or overseas, though participation in a field school pertinent to the area of study is recommended where feasible) and are encouraged to learn by becoming involved with the study of the department's artefact collections from current and past research projects carried out by department members. Students are encouraged to take the field course (AR219*) as early in the program as possible."
+MAJ_HBSC_ARCHAEOLOGY_AND_HERITAGE_STUDIES_AND_GEOGRAPHY,502,0,Refer to the University Regulations chapter for progression and course regulations and the earlier section regarding Regulations for All Honours Programs.
+MAJ_HBA_COMMUNICATION_STUDIES,0,0,"One of: CS411, CS412, CS413, CS414, CS415, CS416 An additional 10.0 credits for the degree total of 20.0 credits, (4.0 credits of which must be senior and"
+MAJ_HBA_ENGLISH,0,0,1.0 credit from 100-level EN courses Minimum 0.5 credit Theory courses (EN240 or EN301)
+MAJ_HBA_ENGLISH,1,0,Minimum 2.5 credits 300-level EN courses than 0.5 credit of which may be EN489)
+MAJ_HBA_ENGLISH,2,0,"courses =10.0 credits Degree Program Electives: An additional 10.0 credits for the degree total of 20.0 credits, (4.0 credits may be EN and 6.0 credits may be 100 level)."
+MAJ_HBA_FILM_STUDIES,0,0,Elective FS courses (6.0 credits)
+MAJ_HBA_FILM_STUDIES,500,0,"credits of Film Production courses towards their degree: FS272, FS275, FS277, FS309v, FS370 FS371, FS377, FS380, FS381, FS382."
+MAJ_HBA_FILM_STUDIES,501,0,Additional Information Program Note Program Note Refer to the University Regulations chapter for progression and course regulations and the earlier section regarding Regulations for All Honours Programs.
+MAJ_HBA_GLOBAL_STUDIES,0,0,"GS101, GS102, plus 9.0 senior credits in Global Studies courses, which must include the following:"
+MAJ_HBA_GLOBAL_STUDIES,1,0,"GS201, GS202 plus 1.0 additional credits at the 200 level and and A maximum of 1.0 credit of the following courses may be counted as GS senior credits: AN345, AN348, IP300, MZ300, PS492*, RE211, RE227, WS306."
+MAJ_HBA_GLOBAL_STUDIES,2,0,"Degree Program Electives: An additional 10.0 credits toward the degree total of 20.0 credits, which includes not more than 6.0 100-level credits."
+MAJ_HBA_GLOBAL_STUDIES,500,0,Global Studies Single Majors who have taken 1.0 credit of junior language study may count up to 1.0 credit of senior language study toward the senior GS credit requirements for the degree.
+MAJ_HBA_GLOBAL_STUDIES,501,0,Global Studies Combined Majors who have taken 1.0 credit of junior language study may count up to 0.5 credit of senior language study toward the senior GS credit requirements for the degree.
+MAJ_HBA_GLOBAL_STUDIES,502,0,"For students who transfer into the Global Studies major during Year 2, Year 3, or Year 4, and who have already accumulated 6.0 junior credits, junior courses taken to satisfy this requirement (up to a maximum of 1.0 credit) will not be counted toward the maximum 6.0 limit on 100 level credits."
+MAJ_HBA_GLOBAL_STUDIES,503,0,"Students who are studying in English as a Second Language may apply to have the 1.0 language credit requirement waived by the GS Department. In the very specific cases where the language requirement is waived, alternate credits will normally be required in its place, as determined by the GS Undergraduate Advisor."
+MAJ_HBA_GLOBAL_STUDIES,504,0,Top Arts Global Experience (AGX)
+MAJ_HBA_GLOBAL_STUDIES,505,0,"Experiential learning and internationalization are widely recognized as important components of a university education. The Arts Global Experience (AGX) supports the integration of academic with experiential learning gained during student placements conducted around the world. The AGX is open to students from across the Faculty of Arts. It consists of student-initiated, departmentally approved placements lasting at least four weeks. Placements may include service-learning, employment, internships, and community-based cultural and language programming."
+MAJ_HBA_GLOBAL_STUDIES,506,0,"Usually placements are conducted in a setting outside Canada, but in certain cases placements in Canada will be considered, where a student is able to demonstrate a substantive equivalence with a placement abroad. In all cases, students must apply to the AGX Coordinator for pre-approval of their placements and permission to enroll in GS391. Permission to enroll in GS394° is conditional upon providing proof of placement and completion of GS392."
+MAJ_HBA_GLOBAL_STUDIES,507,0,"To apply for the AGX and enroll in GS391, students must be:"
+MAJ_HBA_GLOBAL_STUDIES,508,0,in either an Honours or a Combined Honours program in the Faculty of Arts have completed at least 2.0credits at the 200 level by the end of the term in which they apply have attained at least a 7.0 (B-) average in their major.
+MAJ_HBA_GLOBAL_STUDIES,509,0,Proposed placements are judged for their appropriateness with respect to the goals of generating intercultural experiences and challenging students to adapt to new environments and challenges. All placements must take place between May and August.
+MAJ_HBA_GLOBAL_STUDIES,510,0,"There are four steps to completion of the AGX, as follows:"
+MAJ_HBA_GLOBAL_STUDIES,511,0,apply in the fall semester for conditional pre-approval of the proposed placement and permission to enroll in GS391; obtain final approval for the placement and successfully complete GS391 during the winter semester; complete GS392 in conjunction with the placement sometime between May-August; complete GS394° in the fall semester following the placement.
+MAJ_HBA_GLOBAL_STUDIES,512,0,"Top Program Notes and Regulations With department approval, a quantitative methods course taught in another department may count toward senior GS credit requirements, up to a maximum of 0.5 credit."
+MAJ_HBA_GLOBAL_STUDIES,513,0,Students who consider pursuing graduate studies in the area of international development or public policy should consider taking introductory courses in Micro and Macroeconomics.
+MAJ_HBA_GLOBAL_STUDIES,514,0,Refer to the University Regulations chapter for progression and course regulations and the earlier section regarding Regulations for All Honours Programs.
+MAJ_HBA_HISTORY,0,4,"Degree Program Electives: An additional 9.0 credits toward the degree total of 20.0 credits, only 6.0 of which can be at the 100 level."
+MAJ_HBA_HISTORY,500,0,Refer to the University Regulations chapter for progression and course regulations and the earlier section regarding Regulations for All Honours Programs.
+MAJ_HBA_LANGUAGES,0,0,"LL200, LL201, LL202, LL203, LL223, LL224, LL288* French - 5.0 credits (See Note 2)"
+MAJ_HBA_LANGUAGES,1,0,"FR220, FR222, FR225, FR233, FR234, FR235, FR237, FR238, FR240, FR242, FR261, FR285, FR288*, FR289*, FR290, FR332, FR334, FR335, FR337, FR338, FR385, FR433, FR434, FR435, FR437, FR438, FR440, FR485 Spanish - 5.0 credits from either category (See Note 3)"
+MAJ_HBA_LANGUAGES,2,0,"Language, Linguistics, and Translation - SP100*, SP101, SP102, SP201, SP250, SP288*, SP308, SP318, SP408, SP451 Culture, Literature, and Visual Arts - 1.5 credits in one additional language: Arabic, German, Indigenous Italian or another language with permission of the department."
+MAJ_HBA_LANGUAGES,3,0,Electives can be chosen from the department (above and beyond the requirements in A and B) or from other areas of the university. These elective credits may form part of a minor.
+MAJ_HBA_LANGUAGES,4,0,SP263 (not in the course catalogue)
+MAJ_HBA_LANGUAGES,500,0,"Third Year Abroad All courses in Category B must be taught in target language, with the exception of SP220."
+MAJ_HBA_LANGUAGES,501,0,"The following French courses must be taken in numerical sequence: FR150, FR151, FR250, FR251, FR360, FR470. Students may not take any of these courses out of sequence, and they cannot take any two of them simultaneously."
+MAJ_HBA_LANGUAGES,502,0,"The following Spanish courses must be taken in numerical sequence: SP101, SP102 (or SP100*), SP201, SP250. Students may not take any of these courses out of sequence, and they cannot take any two of them simultaneously. Students are encouraged to take SP201, SP250 and SP223 as early in their program as possible, as these courses are pre-requisites for most senior-level SP courses."
+MAJ_HBA_LANGUAGES,503,0,"By agreement, students at WLU and U of W can take some courses at either university. Some courses are cycled from year to year. Consult the department in Year 1 to assist in scheduling the program of studies."
+MAJ_HBA_LANGUAGES,504,0,Refer to the University Regulations chapter for progression and course regulations and the earlier section regarding Regulations for All Honours Programs.
+MAJ_HBA_LANGUAGES,505,0,"Top Third Year Abroad The Department of Languages and Literatures recommends that students participate in the third year abroad program, which can be arranged through Laurier International."
+MAJ_HBA_ANCIENT_STUDIES,0,4,HI448* - Seminar on the Ancient World HI101 (not in the course catalogue)
+MAJ_HBA_FRENCH,0,0,"FR220, FR222, FR225, FR233, FR234, FR235, FR237, FR238, FR240, FR242, FR261, FR285, FR288*, FR289* FILM AND LITERATURE: Four (2.0 credits) of the Six (3.0 credits) of FR electives to be chosen from the courses above not already taken."
+MAJ_HBA_FRENCH,1,0,Degree Program Electives: An additional 10.0 credits toward the degree total of 20.0 credits only 2.0 credits may be FR.
+MAJ_HBA_INTERNATIONAL_EDUCATION_STUDIES,0,0,"Students must complete a minimum of 9.0 senior credits in Global Studies and Education courses, and no more than 7.0 credits in 100-level courses."
+MAJ_HBA_INTERNATIONAL_EDUCATION_STUDIES,1,0,"GS201, GS202, plus 1.0 additional GS credit at the 200 level GS391 (0.5), plus 1.0 additional credit at the 300 level An additional 7.5 credits toward a degree total of 20.0 credits, which may include no more than 3.5 junior (100-level) credits if the previous language requirement was taken at the junior level. Students may wish to include to include the TEFL Certificate credits in their Degree Program Electives (see below)."
+MAJ_HBA_INTERNATIONAL_EDUCATION_STUDIES,2,0,"Teaching Specializations for Program Graduates Intending to Apply to a BEd Program For students planning to apply to a BEd Junior/Intermediate program (teaching grades 4-10), or Intermediate/Senior program (teaching grades 7-12), electives in the BA(IES) can be arranged such that they fulfill prerequisites for teaching specializations."
+MAJ_HBA_INTERNATIONAL_EDUCATION_STUDIES,3,0,"Most Junior/Intermediate BEd programs require one specialization of 3 full credits or 6 half-credits. Most Intermediate/Senior BEd programs require 5 full credits or 10 half-credits for the first specialization and 3 full credits or 6 half-credits for the second specialization. Laurier offers certification in the following Junior/Intermediate teaching specializations: Math, Science, English French as a Second Language, History Health and Physical Education, Music (Vocal or Instrumental), Geography, and First Nations, Inuit and Metis (FNIM).. Refer to Wilfrid Laurier Faculty of Education web site."
+MAJ_HBA_INTERNATIONAL_EDUCATION_STUDIES,4,0,EM202 (not in the course catalogue)
+MAJ_HBA_INTERNATIONAL_EDUCATION_STUDIES,5,0,EM212 (not in the course catalogue)
+MAJ_HBA_MULTIDISCIPLINARY_STUDIES,0,0,"traditional disciplinary boundaries. Through diverse coursework and learning, students develop versatile stills, critical thinking, and adaptability for dynamic professions, preparing them to excel in a rapidly-evolving world."
+MAJ_HBA_MULTIDISCIPLINARY_STUDIES,1,0,"The Honours BA Multidisciplinary Studies program consists of 20.0 credits, of which no more than 7.0 credits may be at the 100-level."
+MAJ_HBA_MULTIDISCIPLINARY_STUDIES,2,0,A minimum of 9.0 senior credits in courses offered by the Faculty of Arts and the Faculty of Human and Social Sciences (See Note 6: “Subjects of Major Discipline”)
+MAJ_HBA_MULTIDISCIPLINARY_STUDIES,3,0,A minimum of 3.0 credits at the 300- or 400-level (including AF495)
+MAJ_HBA_MULTIDISCIPLINARY_STUDIES,4,0,Completion of a minor or option AF495 (not in the course catalogue)
+MAJ_HBA_MULTIDISCIPLINARY_STUDIES,500,0,Progression requires a minimum 4.0 overall GPA.
+MAJ_HBA_MULTIDISCIPLINARY_STUDIES,501,0,Students are able to graduate in honours if they achieve a GPA of 5.00 overall and 7.00 in all courses offered by the Faculty of Arts and the Faculty of Human and Social Sciences. Refer to the Graduation/Degree not met.
+MAJ_HBA_MULTIDISCIPLINARY_STUDIES,502,0,"Students are eligible for a maximum of two Minors/Options, in accordance with Faculty Regulations."
+MAJ_HBA_MULTIDISCIPLINARY_STUDIES,503,0,"Students may only complete a maximum of 4.0 credits in Business (BU), Business Technology Management (MB), or Entrepreneurship (ENTR)"
+MAJ_HBA_MULTIDISCIPLINARY_STUDIES,504,0,Program is offered at Waterloo and Brantford campuses. Courses may also be completed online.
+MAJ_HBA_MULTIDISCIPLINARY_STUDIES,505,0,"Subjects of Major discipline are defined as all courses taken in: Anthropology (AN), Arabic (AB), Archaeology and Heritage Studies (AR), Communication Studies (CS)"
+MAJ_HBA_MULTIDISCIPLINARY_STUDIES,506,0,"Criminology (CC), Cultural Studies (KS), Digital Humanities (DH), English (EN), Faculty of Arts (AF), Film Studies (FS), French (FR), Game Design and Development (DD), German (GM), Gladue Principles (ISHS200*), Global Crime and Justice (UNDC), Global Studies (GS), Health Studies (HS), History (HI), History and Philosophy of Science (HP)"
+MAJ_HBA_MULTIDISCIPLINARY_STUDIES,507,0,"Italian (IT), Languages and Literatures (LL), Leadership (OL), Medieval and Medievalism Studies (ML)"
+MAJ_HBA_MULTIDISCIPLINARY_STUDIES,508,0,"Muslim Studies (MZ), North American Studies (NO), Philosophy (PP), Policing (PD), Political Science (PO)"
+MAJ_HBA_MULTIDISCIPLINARY_STUDIES,509,0,"Psychology (PS), Public Safety (SAFE), Religion and Culture (RE), Social Entrepreneurship (SE)"
+MAJ_HBA_MULTIDISCIPLINARY_STUDIES,510,0,"Sociology (SY), Spanish (SP), Women and Gender Studies (WS), and Interdisciplinary Courses (UU)."
+MAJ_HBA_ENVIRONMENTAL_STUDIES,0,3,"& 4: ES392, GG369, GESC399 (GESC399 should be taken in Year 3)"
+MAJ_HBA_ENVIRONMENTAL_STUDIES,1,3,"Either GESC450* or 1.0 ES, GG/GESC credit at the 400-level ES, GESC or GG electives: Students are required to take an additional 4.0 to 7.0 credits of ES, GG or GESC courses, of which a minimum of 1.0 credit must be at the 300 or 400 level Non-GES electives: Students must obtain at least 6.0 credits from courses other than ES or GESC."
+MAJ_HBA_ENVIRONMENTAL_STUDIES,2,1,ES110 (not in the course catalogue)
+MAJ_HBA_ENVIRONMENTAL_STUDIES,3,2,ES296 (not in the course catalogue)
+MAJ_HBA_ENVIRONMENTAL_STUDIES,4,2,ES297 (not in the course catalogue)
+MAJ_HBA_ENVIRONMENTAL_STUDIES,500,0,"Progression into Year 2 requires a minimum GPA of 5.00 in ES110, GG101 and GG102, and a minimum overall GPA of 4.00. Progression into subsequent years requires a minimum overall GPA of 4.00. Graduation requires a minimum GPA of 5.00 in and all ES, GESC, GG electives taken towards the Honours Environmental Studies program, and a minimum overall GPA of 5.00."
+MAJ_HBA_GEOGRAPHY,0,3,& 4 GESC399 (should be taken in Year 3)
+MAJ_HBA_GEOGRAPHY,1,3,"Either GESC450* or 1.0 ES, GG/GESC credit at the 400-level Students are required to take an additional 3.5 to 5.5 credits of GESC or GG courses, of which a minimum of 1.0 credit must be at the 300 or 400 level."
+MAJ_HBA_GEOGRAPHY,2,1,ES110 (not in the course catalogue)
+MAJ_HBA_GEOGRAPHY,500,0,"Progression into Year 2 requires a minimum GPA of 5.00 in GG101 and GG102 and a minimum overall GPA of 4.00. Progression into subsequent years requires a minimum overall GPA of 4.00. Graduation requires a minimum GPA of 5.00 in GG and GESC courses, and a minimum overall GPA of 5.00."
+MAJ_HBSC_GEOGRAPHY,0,1,"2.0 credits from Biology, Chemistry, Computer Science, Data Science, Mathematics, Physics, Statistics, Water Science"
+MAJ_HBSC_GEOGRAPHY,1,2,"0.5 credit from Biology, Chemistry, Computer Science, Data Science, Mathematics, Physics, Statistics, Water Science"
+MAJ_HBSC_GEOGRAPHY,2,3,& 4 GESC399 (should be completed in Year 3)
+MAJ_HBSC_GEOGRAPHY,3,3,"Either GESC450* or 1.0 GG or GESC credit at the senior level 1.0 credit from Biology, Chemistry, Computer Science, Data Science, Mathematics, Physics, Statistics, Water Science Students are required to take an additional 2.0 credits of GESC or GG courses."
+MAJ_HBSC_GEOGRAPHY,4,1,GL101 (not in the course catalogue)
+MAJ_HBSC_GEOGRAPHY,5,1,GL102 (not in the course catalogue)
+MAJ_HBSC_GEOGRAPHY,500,0,"Progression into Year 2 requires a minimum GPA of 5.00 in GG101 and GG102, a minimum GPA of 5.00 in GL101 and GL102, and a minimum overall GPA of 4.00. Progression into subsequent years requires a minimum overall GPA of 4.00. Graduation requires a minimum GPA of 5.00 in all GG and GESC courses, and a minimum overall GPA of 5.00."
+MAJ_HBSC_GEOGRAPHY_AND_GEOMATICS,0,1,"1.0 credit from Biology, Chemistry, Computer Science, Data Science, Mathematics, Physics, Statistics, Water Science"
+MAJ_HBSC_GEOGRAPHY_AND_GEOMATICS,1,2,"0.5 credit from Biology, Chemistry, Computer Science, Data Science, Mathematics, Physics, Statistics, Water Science Years 3 and 4 GESC399 should be taken in Year 3 Either GESC450 or 1.0 credit in GG or GESC at the senior level 1.0 credit from Biology, Chemistry, Computer Science, Data Science, Mathematics, Physics, Statistics, Water Science Students are required to take an additional 1.5 credits of GESC or GG courses."
+MAJ_HBSC_GEOGRAPHY_AND_GEOMATICS,2,1,GL101 (not in the course catalogue)
+MAJ_HBSC_GEOGRAPHY_AND_GEOMATICS,500,0,"Progression into Year 2 requires a minimum GPA of 5.00 in GG101, GG102, and GL101, and a minimum overall GPA of 4.00. Progression into subsequent years requires a minimum overall GPA of 4.00. Graduation requires a minimum GPA of 5.00 in required courses, and a minimum overall GPA of 5.00."
+MAJ_HBSC_COMPUTER_SCIENCE_AND_PHYSICS,0,1,"MA103, MA123 (or MA122)"
+MAJ_HBSC_COMPUTER_SCIENCE_AND_PHYSICS,1,1,"CP104, CP164 (or CP114)"
+MAJ_HBSC_COMPUTER_SCIENCE_AND_PHYSICS,2,2,0.5 elective
+MAJ_HBSC_COMPUTER_SCIENCE_AND_PHYSICS,500,0,Program Notes The electives must include at least 1.0 credit from a discipline outside of the Faculty of Science (HI 132 recommended)
+MAJ_HBSC_COMPUTER_SCIENCE_AND_PHYSICS,501,0,A maximum of 6 100-level credits are allowed.
+MAJ_HBSC_COMPUTER_SCIENCE_AND_PHYSICS,502,0,"20.0 credits minimum to complete the degree, of which at least 14.0 must be at the senior level Progression into Year 2 requires a minimum GPA of 5.00 in CP104 and CP164, a minimum GPA of 5.00 in PC131 and PC132, and an overall GPA of 4.00. Progression into subsequent years requires a minimum overall GPA of 4.00. Graduation requires a minimum GPA of 5.00 in Computer Science courses, a minimum GPA of 5.00 in Physics courses, and a minimum overall GPA of 5.00."
+MAJ_HBSC_COMPUTER_SCIENCE_AND_PHYSICS,503,0,"Based on the results of the Calculus Preparation Evaluation, an entering student may be required to complete MA102 prior to completing MA103."
+MAJ_HBSC_COMPUTER_SCIENCE_AND_PHYSICS,504,0,Electives must not include UU201.
+MAJ_HBSC_COMPUTER_SCIENCE_AND_PHYSICS,505,0,"Top Program Notes Based on the results of the Calculus Preparation Evaluation, an incoming student may be required to complete MA102 prior to completing MA103 Elective credits must include at least 2.0 senior credits in Physics and Computer Science, of which at least 1.0 credit must be senior Physics."
+MAJ_HBSC_COMPUTER_SCIENCE_AND_PHYSICS,506,0,"All courses listed are 0.5 credit, except for courses marked with an asterisk (*), which are 1.0 credit courses."
+MAJ_HBSC_COMPUTER_SCIENCE_AND_PHYSICS,507,0,Students may follow a different schedule of their choice.
+MAJ_HBSC_PSYCHOLOGY,0,1,(5.0 credits)
+MAJ_HBSC_PSYCHOLOGY,1,1,"1.0 credit from CP103 (or CP104), CP164, CH110, CH111, GG101, GL101, GL102, MA101, PC141 (or PC131), or PC142 (or PC132). (See Program Regulations Notes #6-8)"
+MAJ_HBSC_PSYCHOLOGY,2,2,"(5.0 credits, including the following)"
+MAJ_HBSC_PSYCHOLOGY,3,2,PS270 or one of (PS275 or PS276)
+MAJ_HBSC_PSYCHOLOGY,4,2,"Either PS280 or PS282 3 and 4 (5.0 credits in each year, including the following)"
+MAJ_HBSC_PSYCHOLOGY,5,2,"Any two of PS260, PS261, PS262, PS263, PS267 which were not completed in Year 2 One more course from PS270, (PS275 or PS276), PS280, or PS282 (which were not completed in Year 2)."
+MAJ_HBSC_PSYCHOLOGY,6,2,"At least two of PS360, PS361, PS362, PS363, PS367, it is strongly recommended that one of these courses is completed during Year 3."
+MAJ_HBSC_PSYCHOLOGY,7,2,"Additional Requirements Electives must consist of least 4.0 senior credits Biology (BI), Chemistry (CH)"
+MAJ_HBSC_PSYCHOLOGY,8,2,"Computer Science (CP), Data Science (DATA), GG/GESC (Physical Geography only), select courses from the Department of Health Sciences (HE224, HE225, HE303, HE304, HE320, HE321, HE432) and the Department of Health Studies (HS202, HS204, HS206, HS220, HS300, HS304, HS308, HS315, HS324, HS326, HS340, HS409), Human Biology (HN), Mathematics (MA), Physics (PC)"
+MAJ_HBSC_PSYCHOLOGY,9,2,Statistics (ST) or Water Science (WASC)
+MAJ_HBSC_PSYCHOLOGY,10,2,and other approved senior science credits.
+MAJ_HBSC_PSYCHOLOGY,500,0,"Program Requirements Progression into Year 2 requires a minimum GPA of 5.00 in PS101 and PS102, and a minimum overall GPA of 4.00. Progression into subsequent years requires a minimum overall GPA of 4.00. Graduation requires a minimum GPA of 6.00 in Psychology courses, and a minimum overall GPA of 5.00."
+MAJ_HBSC_PSYCHOLOGY,501,0,Students must complete 2.0 elective credits from disciplines outside of the Faculty of Science and Health Studies courses noted above (Note: Manual determination of this requirement is needed. This cannot be determined electronically).
+MAJ_HBSC_PSYCHOLOGY,502,0,Students who wish to complete PS282 must first complete UU150.
+MAJ_HBSC_PSYCHOLOGY,503,0,"Students in the Honours BSc Psychology program may register for PS370, PS375, PS394, PS395 or PS487 only with a minimum 7.00 GPA in Psychology, a minimum overall 6.00 GPA and a grade of at least 4.00 in each of PS295 and PS296 or with permission of the department."
+MAJ_HBSC_PSYCHOLOGY,504,0,Students are able to graduate in honours if they achieve a GPA of 5.00 overall and 6.00 in PS courses. Refer to the Graduation/Degree Regulations for an alternate graduation option if honours degree requirements are not met.
+MAJ_HBSC_PSYCHOLOGY,505,0,Students who want to complete upper-year Chemistry courses must complete both CH110 and CH111.
+MAJ_HBSC_PSYCHOLOGY,506,0,Students who want to take most upper-year Computer Science courses must complete CP104 rather than CP103.
+MAJ_HBSC_PSYCHOLOGY,507,0,Students planning to pursue graduate studies in Psychology should consider moving into the BSc Psychology and Neuroscience program after Year 1.
+MAJ_HBA_PSYCHOLOGY,0,1,(5.0 credits)
+MAJ_HBA_PSYCHOLOGY,1,1,MUMI102 or UU150 or MUMT101 3.5 elective credits which must include at least 2.0 credits from a discipline outside of the Faculty of Science.
+MAJ_HBA_PSYCHOLOGY,2,2,(5.0 credits)
+MAJ_HBA_PSYCHOLOGY,3,2,One of PS270 or one of (PS275 or PS276)
+MAJ_HBA_PSYCHOLOGY,4,2,Either PS280 or PS282
+MAJ_HBA_PSYCHOLOGY,5,3,and 4 (5.0 credits in each year)
+MAJ_HBA_PSYCHOLOGY,6,3,"Any one of PS260, PS261, PS262, PS263, PS267 (which were not completed in Year 2)."
+MAJ_HBA_PSYCHOLOGY,7,3,"PS270 if not taken in Year 2 One of (PS275 or PS276) if not taken in Year 2 PS280 if not taken in Year 2 PS282 if not taken in Year 2 At least two of PS365, PS366, PS373, PS377, PS378, PS379, PS381, PS383, PS389, PS398 (it is strongly recommended that one of these courses is completed during Year 3)."
+MAJ_HBA_PSYCHOLOGY,8,3,"1.0 credit of PS410, PS472, PS474, PS476, PS487, PS492*"
+MAJ_HBA_PSYCHOLOGY,500,0,"The Honours BA Psychology consists of 20.0 credits, including at least 10.0 but not more than 11.0 credits in Psychology. The program shall include no more than 6.0 100-level credits and requires at least 14.0 senior level credits."
+MAJ_HBA_PSYCHOLOGY,501,0,"Additional Information Program Requirements Program Requirements Progression into Year 2 requires a minimum GPA 5.00 in PS101 and PS102, and a minimum overall GPA of 4.00. Progression into subsequent years requires a minimum overall GPA of 4.00. Graduation requires a minimum GPA of 7.00 in Psychology courses, and a minimum 5.00 GPA overall."
+MAJ_HBA_PSYCHOLOGY,502,0,"Students are required to include a psychology-based community service-learning experience in their program. This can be accomplished by doing one of the following on-campus courses: PS282, PS283, PS379 or PS383."
+MAJ_HBA_PSYCHOLOGY,503,0,"Students in the Honours BA Psychology program may register for PS360, PS361, PS362, PS363, PS367, PS370, PS375, PS394, or PS395 only with a minimum 7.00 GPA in Psychology, a minimum overall 6.00 GPA and a grade of at least 4.00 in each of PS295 and PS296 or with permission of the department."
+MAJ_HBA_PSYCHOLOGY,504,0,Students are able to graduate in honours if they achieve a GPA of 5.00 overall and 7.00 in PS courses. Refer to the Graduation/Degree Regulations for an alternate graduation option if honours degree requirements are not met.
+MAJ_HBA_PSYCHOLOGY,505,0,"Program is available on the Waterloo, Brantford, and Milton campuses."
+MAJ_HBSC_PSYCHOLOGY_AND_NEUROSCIENCE,0,1,(5.0 credits)
+MAJ_HBSC_PSYCHOLOGY_AND_NEUROSCIENCE,1,1,"Electives must include at least 1.0 credits from a discipline outside of the Faculty of Science, which may be completed in any year of study."
+MAJ_HBSC_PSYCHOLOGY_AND_NEUROSCIENCE,2,2,(5.0 credits)
+MAJ_HBSC_PSYCHOLOGY_AND_NEUROSCIENCE,3,2,"Three of: PS260, PS261, PS262, PS263, PS267 (at least one must be PS263 or PS267)."
+MAJ_HBSC_PSYCHOLOGY_AND_NEUROSCIENCE,4,2,"At least two of: BI226, BI302, CH202, CH250, CP104, CP164, or MA101 (CP104, CP164, or MA101 can be selected only if not used to meet Year 1 requirements)."
+MAJ_HBSC_PSYCHOLOGY_AND_NEUROSCIENCE,5,2,"One of: PS270, PS275, or PS276."
+MAJ_HBSC_PSYCHOLOGY_AND_NEUROSCIENCE,6,2,One of: PS280 or PS282.
+MAJ_HBSC_PSYCHOLOGY_AND_NEUROSCIENCE,7,3,"and 4 (5.0 credits in each year, including the following)"
+MAJ_HBSC_PSYCHOLOGY_AND_NEUROSCIENCE,8,3,"Two of: PS360, PS361, PS362, PS363, PS367 (at least one must be PS363 or PS367)."
+MAJ_HBSC_PSYCHOLOGY_AND_NEUROSCIENCE,9,3,"At least two of: PS460, PS461, PS462, PS463, PS467 (at least one must be PS463 or PS467)."
+MAJ_HBSC_PSYCHOLOGY_AND_NEUROSCIENCE,10,3,Either PS499* or 1.0 additional PS credit at the 300 or 400 level.
+MAJ_HBSC_PSYCHOLOGY_AND_NEUROSCIENCE,11,3,Additional 0.5 elective Psychology credit.
+MAJ_HBSC_PSYCHOLOGY_AND_NEUROSCIENCE,12,3,"Additional Requirements Electives must consist of least 4.0 senior credits Biology (BI), Chemistry (CH), Computer Science (CP), Data Science (DATA), GG/GESC (Physical Geography only), select courses from the Department of Health Sciences (HE224, HE225, HE303, HE304, HE320, HE321, HE432) and the Department of Health Studies (HS202, HS204, HS206, HS220, HS300, HS304, HS308, HS315, HS324, HS326, HS340, HS409), Human Biology (HN), Mathematics (MA), Physics (PC), Statistics (ST) or Water Science (WASC) and other approved senior science credits."
+MAJ_HBSC_PSYCHOLOGY_AND_NEUROSCIENCE,500,0,"Program Requirements Required Courses Progression into Year 2 requires a minimum GPA 5.00 in PS101 and PS102, and a minimum overall GPA of 5.00. Progression into subsequent years requires a minimum GPA of 5.00 in Psychology courses, and a minimum overall GPA of 5.00. Progression into year 3 also requires a 4.00 GP (C-) in each of PS295 and PS296. Graduation requires a minimum GPA of 6.00 in Psychology courses, and a minimum overall GPA of 6.00."
+MAJ_HBSC_PSYCHOLOGY_AND_NEUROSCIENCE,501,0,It is recommended that all students considering graduate work apply for the thesis course (PS499*). Students who do not take PS499* must substitute a 1.0 credit equivalent in psychology at the 300 or 400 level. Students are advised that admission to the Honours BSc Psychology and Neuroscience program does not guarantee admission to PS499*. Students who wish to complete a thesis (PS499*) must apply at the end of Year 3. Students typically must obtain a minimum GPA of 8.50 in psychology courses to be eligible to apply for PS499*.
+MAJ_HBSC_PSYCHOLOGY_AND_NEUROSCIENCE,502,0,Refer to the Graduation/Degree Regulations for an alternate graduation option if honours degree requirements are not met.
+MAJ_HBSC_PSYCHOLOGY_AND_NEUROSCIENCE,503,0,Students who want to take upper-year Chemistry courses must complete both CH110 and CH111.
+MAJ_HBSC_PSYCHOLOGY_AND_NEUROSCIENCE,504,0,Students who wish to take most upper-year Computer Science courses must complete CP104 rather than CP103.
+MAJ_HBA_PSYCHOLOGY_RESEARCH_SPECIALIST,0,1,and 2 (5.0 credits in each year - refer to Honours BA Psychology program)
+MAJ_HBA_PSYCHOLOGY_RESEARCH_SPECIALIST,1,3,(5.0 credits)
+MAJ_HBA_PSYCHOLOGY_RESEARCH_SPECIALIST,2,3,"PS394 and at least one of PS395, PS398 or PS487, usually completed in Year 3 At least two of PS360, PS361, PS362, PS363, PS367, PS370, or PS375, it is strongly recommended that one of these courses is completed during Year 3 PS410 (which may be completed in either Year 3 or 4)"
+MAJ_HBA_PSYCHOLOGY_RESEARCH_SPECIALIST,3,3,"At least two of PS460, PS461, PS462, PS463, PS467, PS470, PS475, PS480, or PS482, it is strongly recommended that one of these courses is completed during Year 3."
+MAJ_HBA_PSYCHOLOGY_RESEARCH_SPECIALIST,4,3,"to Year 4 is guaranteed with a 7.00 GPA in Psychology and a 6.00 GPA overall. For graduation, a 7.00 GPA in Psychology and 5.00 GPA overall are required."
+MAJ_HBA_PSYCHOLOGY_RESEARCH_SPECIALIST,5,3,"As noted above, students are required to include a psychology-based community service-learning experience in their program. This can be accomplished by doing one of the following on-campus courses: PS282, PS283, PS379 or PS383."
+MAJ_HBA_PSYCHOLOGY_RESEARCH_SPECIALIST,6,3,Students are able to graduate in honours if they achieve a GPA of 5.00 overall and 7.00 in PS courses. Refer to the Graduation/Degree Regulations for an alternate graduation option if honours degree requirements are not met.
+MAJ_HBA_PSYCHOLOGY_RESEARCH_SPECIALIST,7,3,It is recommended that all students considering graduate work apply for the thesis course (PS499*) at the end of Year 3. Students who do not take PS499* must substitute a 1.0 credit equivalent in psychology at the 300 or 400 level. Students are advised that admission to the Honours Psychology Research Specialist program does not guarantee admission to PS499*. Students will be required to apply to PS499* at the end of Year 3. Students typically must obtain a minimum GPA of 8.5 in senior psychology courses to be eligible to apply for PS499*.
+MAJ_HBA_PSYCHOLOGY_RESEARCH_SPECIALIST,8,4,(5.0 credits)
+MAJ_HBA_PSYCHOLOGY_RESEARCH_SPECIALIST,9,4,Either PS499* or 1.0 additional PS credit at the 300 or 400 level (refer to Note 4).
+MAJ_HBA_PSYCHOLOGY_RESEARCH_SPECIALIST,500,0,Program Requirements The Honours BA Psychology: Research Specialist program is entered at the start of Year 3 from the Honours BA Psychology program.
+MAJ_HBA_PSYCHOLOGY_RESEARCH_SPECIALIST,501,0,"At the end of Year 2 students must choose either to remain in the Honours BA Psychology program or enter the Research Specialist program. For the Honours BA Research Specialist program entry at Year 3 requires a 7.00 GPA in Psychology credits, a 4.0 GP (C-) in each of PS295 and PS296, and 6.00 GPA overall, or permission of the department. Progression from"
+MAJ_HBSC_BIOLOGY,0,1,"BI110, BI111, BI196, CH110 (or CH130), CH111 (or CH131)"
+MAJ_HBSC_BIOLOGY,1,1,"MA100 (or MA102), MA101 (or MA103), PC141 (or PC131) (PC141 is recommended)"
+MAJ_HBSC_BIOLOGY,2,3,. Admission to BI499‡ requires a minimum GPA in biology courses of 7.0 and will depend on the availability of supervisors. Admission decisions normally will be made by mid-March of Year 3.
+MAJ_HBSC_BIOLOGY,3,3,The following is a suggested schedule within which all program requirements can be fulfilled.
+MAJ_HBSC_BIOLOGY,500,0,"Course Schedule Progression into Year 2 requires a minimum GPA of 5.00 in BI110 and BI111, and a minimum overall GPA of 4.00. Progression into subsequent years requires a minimum overall GPA of 4.00. Graduation requires a minimum GPA of 5.00 in Biology courses, and a minimum overall GPA of 5.00."
+MAJ_HBSC_BIOLOGY,501,0,Electives (5.5 credits in the program) must include at least 2.5 credits at the senior level and at least 1.0 credit from outside of Biology of which 0.5 credit must be from a discipline outside of those offered by the Faculty of Science. Suggestions for 1st year electives include PC142 for students planning health-related careers. GG101 is recommended for students with interests in the environmental sciences or physical geography.
+MAJ_HBSC_BIOLOGY,502,0,"Some second-entry programs of study may require additional credits in Chemistry (e.g. in organic chemistry or biochemistry) or other disciplines for transfer. Students are advised, early in their studies, to familiarize themselves with transfer requirements of any program they are considering, and to make plans to include any appropriate courses among their electives."
+MAJ_HBSC_BIOLOGY,503,0,Senior HN and senior WASC courses count as senior BI courses to fulfill program requirements; grades earned are included in the cumulative GPA in Biology.
+MAJ_HBSC_BIOLOGY,504,0,"For students considering graduate studies, it is recommended that the BI499‡ thesis be taken in Year 4. Students wishing to complete the thesis course should apply to the department to take BI499‡ by mid-February of"
+MAJ_HBSC_BIOLOGY_AND_CHEMISTRY,0,1,Both PC131 and PC132 (or both PC141 and PC142)
+MAJ_HBSC_BIOLOGY_AND_CHEMISTRY,1,1,Both MA100 and MA101 (or both MA102 and MA103)
+MAJ_HBSC_BIOLOGY_AND_CHEMISTRY,2,3,"One of: CH311, CH312, CH332"
+MAJ_HBSC_BIOLOGY_AND_CHEMISTRY,3,4,"The BI and CH credits may include BI499‡ or CH490‡, but not both"
+MAJ_HBSC_BIOLOGY_AND_CHEMISTRY,500,0,Course Schedule Electives (2.5 credits in the program) must include at least 1.0 credit from outside of the major discipline(s) of which 0.5 credit must be from a discipline outside of those offered by the Faculty of Science.
+MAJ_HBSC_BIOLOGY_AND_CHEMISTRY,501,0,"Progression into Year 2 requires a minimum GPA of 5.00 in CH130, CH131, BI110, and BI111, and a minimum overall GPA of 4.00. Progression into subsequent years requires a minimum overall GPA of 4.00. Graduation requires a minimum GPA of 5.00 in Biology courses, a minimum 5.00 in Chemistry courses, and a minimum overall GPA of 5.00. Students who would like to switch into this program after Year 1, but who completed CH110/111 or CH120/121, must consult with the undergraduate advisor for the Chemistry and Biochemistry Department on a progression pathway and earning credit for CH130 and CH131."
+MAJ_HBSC_BIOLOGY_AND_CHEMISTRY,502,0,"To register for MA103 without having completed MA102 completed, a student must achieve a minimum score of 75% on the Calculus Placement Evaluation (CPE), and pass one of MA100, MA129, or Grade 12 Calculus)."
+MAJ_HBSC_BIOLOGY_AND_CHEMISTRY,503,0,Senior HN and senior WASC courses count as senior BI courses to fulfill program requirements; grades earned are included in the cumulative GPA in Biology.
+MAJ_HBSC_BIOLOGY_AND_CHEMISTRY,504,0,At least 3.0 credits in BI or CH at the 300 or 400 level must be successfully completed.
+MAJ_HBSC_BIOLOGY_AND_CHEMISTRY,505,0,"The following is a suggested schedule within which all program requirements can be fulfilled. While other sequences are possible, many of the required courses have one or more prerequisites and students are advised to be cautious in departing from the recommended schedule."
+MAJ_HBSC_BIOLOGY_AND_CHEMISTRY,506,0,Top Course Schedule
+MAJ_HBSC_BIOLOGY_AND_MATHEMATICS,0,1,"MA121, MA122, MA103, MA104 (unless MA102 is taken refer to Note 4 above)"
+MAJ_HBSC_BIOLOGY_AND_MATHEMATICS,1,2,"Either a 0.5 senior MA or ST elective credit, or MA104 if not taken in Year 1 (refer to Note 4 above)"
+MAJ_HBSC_BIOLOGY_AND_MATHEMATICS,2,4,MA323 and 1.5 senior MA or ST elective credits
+MAJ_HBSC_BIOLOGY_AND_MATHEMATICS,500,0,"Course Schedule Progression into Year 2 requires a minimum GPA of 5.00 in BI110 and BI111, successful completion of both MA103 and MA122, and a minimum overall GPA of 4.00. Progression into subsequent years requires a minimum overall GPA of 4.00. Graduation requires a minimum GPA of 5.00 in Biology courses, a minimum GPA of 5.00 in Mathematics courses, and a minimum overall GPA of 5.00.."
+MAJ_HBSC_BIOLOGY_AND_MATHEMATICS,501,0,Senior HN and senior WASC courses count as senior BI courses to fulfill program requirements; grades earned are included in the cumulative GPA in Biology.
+MAJ_HBSC_BIOLOGY_AND_MATHEMATICS,502,0,Electives must include at least 1.0 credit from outside of the major discipline(s) of which 0.5 credit must be from a discipline outside of those offered by the Faculty of Science.
+MAJ_HBSC_BIOLOGY_AND_MATHEMATICS,503,0,"Based on the results of the Calculus Preparation Evaluation, an entering student may be advised to complete MA102 prior to completing MA103; then MA102 would be completed in Fall term of Year 1, MA103 would be completed in Winter term of Year 1 and MA104 would be completed in Fall term of Year 2."
+MAJ_HBSC_BIOLOGY_AND_MATHEMATICS,504,0,Top Course Schedule
+MAJ_HBSC_BIOLOGY_AND_PSYCHOLOGY,0,1,1.0 credit elective (refer to Note 2)
+MAJ_HBSC_BIOLOGY_AND_PSYCHOLOGY,1,3,1.0 credit elective (see Note 2)
+MAJ_HBSC_BIOLOGY_AND_PSYCHOLOGY,2,4,1.0 credit elective (refer to Note 2)
+MAJ_HBSC_BIOLOGY_AND_PSYCHOLOGY,500,0,"Course Schedule Progression into Year 2 requires a minimum GPA of 5.00 in BI110 and BI111, a minimum GPA of 5.00 in PS101 and PS102, and a minimum overall GPA of 4.00. Progression into subsequent years requires a minimum overall GPA of 4.00. Graduation requires a minimum GPA of 5.00 in Biology courses, a minimum GPA of 7.00 in Psychology courses, and a minimum overall GPA of 5.00."
+MAJ_HBSC_BIOLOGY_AND_PSYCHOLOGY,501,0,"Electives must include at least 1.0 credit from outside of the major disciplines, of which 0.5 credit must be from a discipline outside the Faculty of Science."
+MAJ_HBSC_BIOLOGY_AND_PSYCHOLOGY,502,0,Students are encouraged to complete four of the six required 200-level BI courses in second year. These courses are prerequisites for the 300- and 400-level BI courses. Delays in completing 200-level requirements may limit course choices in years 3 and 4.
+MAJ_HBSC_BIOLOGY_AND_PSYCHOLOGY,503,0,Senior HN and senior WASC courses count as senior BI courses to fulfill program requirements; grades earned are included in the cumulative GPA in Biology.
+MAJ_HBSC_BIOLOGY_AND_PSYCHOLOGY,504,0,Students who wish to complete PS282 in senior years must first complete UU150.
+MAJ_HBSC_BIOLOGY_AND_PSYCHOLOGY,505,0,Senior BI electives must included a minimum of 1.0 credit at the 400-level. Senior PS electives must include a minimum of 1.0 credit at the 300- or 400-level.
+MAJ_HBSC_BIOLOGY_AND_PSYCHOLOGY,506,0,"For students considering graduate studies, it is recommended that a thesis (BI499‡ or PS499*) be taken in Year 4. Students wishing to take either thesis course are advised that these are limited enrolment courses; students must apply during the winter term of Year 3 to the appropriate department to take these courses. Refer to the appropriate course descriptions for application details."
+MAJ_HBSC_BIOLOGY_AND_PSYCHOLOGY,507,0,The following is a suggested schedule within which all program requirements can be fulfilled:
+MAJ_HBSC_BIOLOGY_AND_PSYCHOLOGY,508,0,Top Course Schedule
+MAJ_HBA_BIOLOGY,0,2,"BI206, BI226, BI236, BI256, BI266, and BI276 HP201 or HP202 (fulfills part of arts and humanities credit requirement)"
+MAJ_HBA_BIOLOGY,500,0,"Course Schedule Progression into Year 2 requires a minimum GPA of 5.00 in BI110 and BI111, and a minimum overall GPA of 4.00. Progression into subsequent years requires a minimum overall GPA of 4.00. Graduation requires a minimum GPA of 5.00 in Biology courses, and a minimum overall GPA of 5.00."
+MAJ_HBA_BIOLOGY,501,0,"Senior courses in Biology may involve statistics, or an understanding of organic chemistry. Year 1 students are encouraged to consider taking MA100 and MA101, and/or CH110 and CH111 to prepare for taking further courses in these disciplines, as in some cases, ST231 or CH202 are required for success in senior Biology courses."
+MAJ_HBA_BIOLOGY,502,0,Senior HN and senior WASC courses count as senior BI courses to fulfill program requirements; grades earned are included in the cumulative GPA in Biology.
+MAJ_HBA_BIOLOGY,503,0,At least 2.0 senior BI credits must be at the 300 or 400 level.
+MAJ_HBA_BIOLOGY,504,0,3.0 senior BI credits must have a lab and/or field work component (not including BI499‡).
+MAJ_HBA_BIOLOGY,505,0,3.0 arts and humanities credits must include 2.0 senior credits. Arts and Humanities credits may be satisfied with courses offered by:
+MAJ_HBA_BIOLOGY,506,0,Faculty of Arts Faculty of Education (EM courses)
+MAJ_HBA_BIOLOGY,507,0,Geography (Courses marked “Human Geography” only)
+MAJ_HBA_BIOLOGY,508,0,and/or MLUC (GC courses).
+MAJ_HBA_BIOLOGY,509,0,The following is a suggested schedule within which all program requirements can be fulfilled:
+MAJ_HBA_BIOLOGY,510,0,Top Course Schedule
+MAJ_HBSC_BIOCHEMISTRY_AND_BIOTECHNOLOGY,0,1,"BI110, BI111, CH130, CH131, both MA100 and MA101 (or both MA102 and MA103, or MA103 and a 0.5-credit elective - refer to Note 2)"
+MAJ_HBSC_BIOCHEMISTRY_AND_BIOTECHNOLOGY,1,1,"PC131 (or PC141), PC132 (or PC142)"
+MAJ_HBSC_BIOCHEMISTRY_AND_BIOTECHNOLOGY,2,2,1.0 elective (refer to Note 5)
+MAJ_HBSC_BIOCHEMISTRY_AND_BIOTECHNOLOGY,3,3,0.5 program elective credit (refer to Note 6)
+MAJ_HBSC_BIOCHEMISTRY_AND_BIOTECHNOLOGY,4,4,"CH450, CH452*, CH459 1.5 program elective credit (refer to Note 4)"
+MAJ_HBSC_BIOCHEMISTRY_AND_BIOTECHNOLOGY,500,0,"While the above schedule constitutes the recommended sequence satisfying program requirements, other sequences are possible. Many of the required courses have one or more prerequisites and students are advised to be cautious in departing from the recommended schedule."
+MAJ_HBSC_BIOCHEMISTRY_AND_BIOTECHNOLOGY,501,0,"To register for MA103 without having MA102 completed, a student must achieve a minimum 75% score on the Calculus Placement Evaluation (CPE) and pass one of MA100, MA129, or Grade 12 Calculus."
+MAJ_HBSC_BIOCHEMISTRY_AND_BIOTECHNOLOGY,502,0,"Progression into Year 2 requires a minimum GPA of 5.00 in CH130 and CH131, and an overall GPA of 4.00.Students who would like to transfer into this program after Year 1, but who completed CH110/111 or CH120/121, must consult with an academic advisor on a progression pathway and statisfying credit for CH130 and CH131. Progression into subsequent years requires a minimum overall GPA of 4.00. Graduation requires a minimum GPA of 5.00 in Chemistry and Biochemistry courses, and a minimum overall GPA of 5.00."
+MAJ_HBSC_BIOCHEMISTRY_AND_BIOTECHNOLOGY,503,0,Progression into Year 3 and Year 4 in the Biochemistry and Biotechnology Honours BSc program requires that all prerequisites for the advanced courses be fulfilled by the end of Year 2.
+MAJ_HBSC_BIOCHEMISTRY_AND_BIOTECHNOLOGY,504,0,Electives must include at least 1.0 credit from outside of the major discipline(s) of which 0.5 credit must be from a discipline outside of those offered by the Faculty of Science.
+MAJ_HBSC_BIOCHEMISTRY_AND_BIOTECHNOLOGY,505,0,Program electives (2.0 credit) must be from the following list:
+MAJ_HBSC_BIOCHEMISTRY_AND_BIOTECHNOLOGY,506,0,"CH213, CH215, CH225, CH301 CH302, CH303, CH332, CH340, CH358, CH360, CH419, CH432, CH440, CH453 BI326/CH454, CH456, CH458, CH480, CH495, BI236, BI276, BI336, BI374, BI393, BI441, BI476 Top"
+MAJ_HBSC_CHEMISTRY_AND_MATHEMATICS,0,1,"MA103 and MA104 (unless MA102 is taken refer to Note 7 below), MA121, MA122"
+MAJ_HBSC_CHEMISTRY_AND_MATHEMATICS,1,4,1.5 additional MA or ST elective credits at the 300 or 400 level (must include MA489 if CH490‡ is not taken)
+MAJ_HBSC_CHEMISTRY_AND_MATHEMATICS,500,0,"While the above schedule constitutes the recommended sequence by which all program requirements are satisfied, other valid sequences are possible. However, many of the required courses have one or more prerequisites and students are advised to be cautious in departing from the recommended schedule."
+MAJ_HBSC_CHEMISTRY_AND_MATHEMATICS,501,0,Electives must include at least 1.0 credit from outside of the major discipline(s) of which 0.5 credit must be from a discipline outside of those offered by the Faculty of Science.
+MAJ_HBSC_CHEMISTRY_AND_MATHEMATICS,502,0,"For progression into Year 2 of the program, the requirements include a minimum GPA of 5.00 in CH130 and CH131 and an overall GPA of 4.00. Progression to subsequent years requires a minimum overall GPA of 4.00. Graduation requires a minimum GPA of 5.00 in Chemistry (CH) courses, a minimum 5.00 GPA in Mathematics (MA) and Statistics (ST) courses, and a minimum overall GPA of 5.00. Students who would like to switch into this program after Year 1, but who completed CH110/111 or CH120/121, must consult with the undergraduate advisor for the Chemistry and Biochemistry Department on a progression pathway and earning credit for CH130 and CH131."
+MAJ_HBSC_CHEMISTRY_AND_MATHEMATICS,503,0,Students who are not planning to enroll in CH490‡ in Year 4 must enroll in CH390 in Year 3. Students who plan to enroll in CH490‡ in Year 4 are encouraged to enroll in CH390 in Year 3 but are not required to do so and may replace CH390 with a 0.5 CH elective credit.
+MAJ_HBSC_CHEMISTRY_AND_MATHEMATICS,504,0,"The program must include at least 1.0 400 level MA credit (including MA489, if taken)."
+MAJ_HBSC_CHEMISTRY_AND_MATHEMATICS,505,0,Senior honours students are expected to attend all department seminars.
+MAJ_HBSC_CHEMISTRY_AND_MATHEMATICS,506,0,"Based on the results of the Calculus Preparation Evaluation, an entering student may be advised to complete MA102 prior to completing MA103; then MA102 and MA103 would be completed in Year 1 and MA104 would be completed in Year 2."
+MAJ_HBSC_BIOCHEMISTRY_AND_BIOTECHNOLOGY_WITH_THESIS,0,1,"BI110, BI111, CH130, CH131, both MA100 and MA101 (or both MA102 and MA103, or MA103 and a 0.5-credit elective - refer to note 4)"
+MAJ_HBSC_BIOCHEMISTRY_AND_BIOTECHNOLOGY_WITH_THESIS,1,1,"PC131 (or PC141), PC132 (or PC142)"
+MAJ_HBSC_BIOCHEMISTRY_AND_BIOTECHNOLOGY_WITH_THESIS,2,3,0.5 program elective credit (refer to Note 6)
+MAJ_HBSC_BIOCHEMISTRY_AND_BIOTECHNOLOGY_WITH_THESIS,3,4,CH490‡ 1.5 program elective credit (refer to note 6)
+MAJ_HBSC_BIOCHEMISTRY_AND_BIOTECHNOLOGY_WITH_THESIS,500,0,"While the above schedule constitutes the recommended sequence satisfying program requirements, other sequences are possible. Many of the required courses have one or more prerequisites and students are advised to be cautious in departing from the recommended schedule."
+MAJ_HBSC_BIOCHEMISTRY_AND_BIOTECHNOLOGY_WITH_THESIS,501,0,"Requirements for admission to this program include (i) completion of at least 14.0 credits in the Honours BSc Biochemistry and Biotechnology program with a minimum GPA of 5.00 in Chemistry and Biochemistry courses and an overall GPA of 5.00 and (ii) admission to CH490‡. Admission to CH490‡, and thus to the Honours BSc Biochemistry and Biotechnology with Thesis program is not guaranteed. It will depend on the number of available faculty supervisors with preference given to students with a Chemistry and Biochemistry GPA of at least 7.0. Students must apply for admission to CH490‡ through the Department of Chemistry. Contact the chair of the department for information on application procedures and deadlines."
+MAJ_HBSC_BIOCHEMISTRY_AND_BIOTECHNOLOGY_WITH_THESIS,502,0,"Graduation from this program requires a minimum GPA of 5.0 in Chemistry and Biochemistry courses, an overall GPA of 5.0 and successful completion of CH490‡."
+MAJ_HBSC_BIOCHEMISTRY_AND_BIOTECHNOLOGY_WITH_THESIS,503,0,"To register for MA103 without having completed MA102, a student must achieve a minimum 75% score on the Calculus Placement Evaluation (CPE) and pass one of MA100, MA129, Grade 12 calculus."
+MAJ_HBSC_BIOCHEMISTRY_AND_BIOTECHNOLOGY_WITH_THESIS,504,0,Electives must include at least 1.0 credit from outside of the major discipline(s) of which 0.5 credit must be from a discipline outside of those offered by the Faculty of Science.
+MAJ_HBSC_BIOCHEMISTRY_AND_BIOTECHNOLOGY_WITH_THESIS,505,0,Program electives (0.5 credit) must be from the following list:
+MAJ_HBSC_BIOCHEMISTRY_AND_BIOTECHNOLOGY_WITH_THESIS,506,0,"CH213, CH215, CH225, CH301, CH302, CH303, CH332, CH340, CH358, CH360, CH419, CH432, CH440, CH453, BI326/CH454, CH358, CH452*, CH456, CH458, CH480, CH495, BI236, BI276, BI336, BI374, BI393, BI441, BI476 Top"
+MAJ_HBSC_CHEMISTRY_AND_PHYSICS,0,1,"MA103, MA104 (unless MA102 is taken refer to note 5 below)"
+MAJ_HBSC_CHEMISTRY_AND_PHYSICS,1,1,and MA104 would be completed in Year 2.
+MAJ_HBSC_CHEMISTRY_AND_PHYSICS,2,1,PC331 is recommended.
+MAJ_HBSC_CHEMISTRY_AND_PHYSICS,3,2,"PC212, PC237, PC242, 0.5 senior PC elective credit"
+MAJ_HBSC_CHEMISTRY_AND_PHYSICS,500,0,"The above is a suggested schedule within which all program requirements can be fulfilled. While other sequences are possible, many of the required courses have one or more prerequisites and students are advised to be cautious in departing from the recommended schedule."
+MAJ_HBSC_CHEMISTRY_AND_PHYSICS,501,0,Electives must include at least 1.0 credit from outside of the major discipline(s) of which 0.5 credit must be from a discipline outside of those offered by the Faculty of Science.
+MAJ_HBSC_CHEMISTRY_AND_PHYSICS,502,0,"Progression into Year 2 requires a minimum GPA of 5.00 in CH130, CH131, PC131 and PC132, and a minimum overall GPA of 4.00. Progression into subsequent years requires a minimum overall GPA of 4.00. Graduation requires a minimum GPA of 5.00 in Chemistry courses, a minimum GPA of 5.00 in Physics courses, and a minimum overall GPA of 5.00. Students who would like to switch into this program after Year 1, but who completed CH110/111 or CH120/121, must consult with the undergraduate advisor for the Chemistry and Biochemistry Department on a progression pathway and earning credit for CH130 and CH131."
+MAJ_HBSC_CHEMISTRY_AND_PHYSICS,503,0,"Students who are not planning to enroll in CH490‡ or [PC491 + PC492] in Year 4 must enroll in CH390 in Year 3. Students who are planning to enroll in CH490‡ or [PC491 + PC492] in Year 4 are encouraged to enroll in CH390 in Year 3 but are not required to do so and may replace CH390 with 0.5 CH credit at the 300 or 400 level. By the end of the program, a student must have credit for at least one of the following: CH390, CH490‡, [PC491 + PC492]. A student may have credit for only one of CH490‡ or [PC491 + PC492]."
+MAJ_HBSC_CHEMISTRY_AND_PHYSICS,504,0,"Based on the results of the Calculus Preparation Evaluation, an entering student may be advised to complete MA102 prior to completing MA103; then MA102 and MA103 would be completed in"
+MAJ_HBSC_CHEMISTRY,0,1,"both MA100 and MA101 (or both MA102 and MA103, or MA103 and a 0.5-credit elective - refer to Note 3)"
+MAJ_HBSC_CHEMISTRY,1,1,"PC131 (or PC141), PC132 (or PC142)"
+MAJ_HBSC_CHEMISTRY,2,2,One of: (MA287 and 1.0 elective credit) or (MA201 and MA205 and 0.5 elective credit) - refer to note 4
+MAJ_HBSC_CHEMISTRY,3,3,either CH340 or CH345
+MAJ_HBSC_CHEMISTRY,500,0,"While the above schedule constitutes the recommended sequence satisfying program requirements, other sequences are possible. Many of the required courses have one or more prerequisites and students are advised to be cautious in departing from the recommended schedule."
+MAJ_HBSC_CHEMISTRY,501,0,"Progression into Year 2 requires a minimum average GP of 5.00 in CH130, CH131, and an overall GPA of 4.00. Progression into subsequent years requires a minimum overall GPA of 4.00. Graduation requires a minimum GPA of 5.00 in Chemistry courses, and a minimum overall GPA of 5.00. Students who would like to switch into this program after Year 1, but who completed CH110/111 or CH120/121, must consult with the undergraduate advisor for the Chemistry and Biochemistry Department on a progression pathway and earning credit for CH130 and CH131."
+MAJ_HBSC_CHEMISTRY,502,0,"To register for MA103 without having completed MA102, a student must achieve a minimum 75% score on the Calculus Placement Evaluation (CPE) and pass one of MA100, MA129, Grade 12 Calculus."
+MAJ_HBSC_CHEMISTRY,503,0,Electives must include at least 1.0 credit from outside of the major discipline(s) of which 0.5 credit must be from a discipline outside of those offered by the Faculty of Science.
+MAJ_HBSC_CHEMISTRY_WITH_THESIS,0,1,"both MA100 and MA101 (or both MA102 and MA103, or MA103 and a 0.5-credit elective - refer to Note 4)"
+MAJ_HBSC_CHEMISTRY_WITH_THESIS,1,1,"PC131 (or PC141), PC132 (or PC142)"
+MAJ_HBSC_CHEMISTRY_WITH_THESIS,2,2,One of: (MA287 and 1.0 elective credit) or (MA201 and MA205 and 0.5 elective credit) - refer to note 4
+MAJ_HBSC_CHEMISTRY_WITH_THESIS,3,3,either CH340 or CH345
+MAJ_HBSC_CHEMISTRY_WITH_THESIS,4,4,CH490‡ (refer to Note 2)
+MAJ_HBSC_CHEMISTRY_WITH_THESIS,500,0,"While the above schedule constitutes the recommended sequence satisfying program requirements, other sequences are possible. Many of the required courses have one or more prerequisites and students are advised to be cautious in departing from the recommended schedule."
+MAJ_HBSC_CHEMISTRY_WITH_THESIS,501,0,Requirements for admission to this program include (i)
+MAJ_HBSC_CHEMISTRY_WITH_THESIS,502,0,completion of at least 14.0 credits in the Honours BSc Chemistry program with a minimum GPA of 5.0 in Chemistry courses and an overall GPA of 5.0 and (ii)
+MAJ_HBSC_CHEMISTRY_WITH_THESIS,503,0,"admission to CH490‡. Admission to CH490‡, and thus to the Honours BSc Chemistry with Thesis program is not guaranteed. It will depend on the number of available faculty supervisors with preference given to students with a Chemistry GPA of at least 7.0. Students must apply for admission to CH490‡ through the Department of Chemistry and Biochemistry. Contact the chair of the department for information on application procedures and deadlines."
+MAJ_HBSC_CHEMISTRY_WITH_THESIS,504,0,"Graduation from this program requires a minimum GPA of 5.0 in Chemistry courses, an overall GPA of 5.0 and successful completion of CH490‡."
+MAJ_HBSC_CHEMISTRY_WITH_THESIS,505,0,"To register for MA103 without having completed MA102, a student must achieve a minimum 75% score on the Calculus Placement Evaluation (CPE) and pass one of MA100, MA129, Grade 12 Calculus."
+MAJ_HBSC_CHEMISTRY_WITH_THESIS,506,0,Electives must include at least 1.0 credit from outside of the major discipline(s) of which 0.5 credit must be from a discipline outside of those offered by the Faculty of Science.
+MAJ_HBSC_COMPUTER_SCIENCE,0,1,(MA102 in Fall and MA103 in Winter) or
+MAJ_HBSC_COMPUTER_SCIENCE,500,0,"Based on the results of the Calculus Preparation Evaluation, an entering student may be required to complete MA102 prior to completing MA103)."
+MAJ_HBSC_COMPUTER_SCIENCE,501,0,The electives must include at least 3.0 senior CP credits among which at least 1.0 credit must be at the 400 level. The electives must also include at least 1.0 credit from a discipline outside of the Faculty of Science (HI132 recommended).
+MAJ_HBSC_COMPUTER_SCIENCE,502,0,"Progression into Year 2 requires a minimum GPA of 5.00 in CP104 and CP164 and an overall GPA of 4.00. Progression into subsequent years requires a minimum overall GPA of 4.00. Graduation requires a minimum GPA of 5.00 in Computer Science courses, and a minimum overall GPA of 5.00."
+MAJ_HBSC_COMPUTER_SCIENCE,503,0,Electives must not include UU201.
+MAJ_HBSC_COMPUTER_SCIENCE,504,0,Program is offered at Waterloo and Milton campuses.
+MAJ_HBSC_COMPUTER_SCIENCE,505,0,"This is an in-person hybrid program. Required courses will be taught using in-person, hyflex, or in-person hybrid modes of delivery."
+MAJ_HBSC_COMPUTER_SCIENCE_AND_PSYCHOLOGY,0,1,"CP104, CP164 (MA102 in Fall and MA103 in Winter) or MA103 in Fall MA123 (or MA122), PS101, PS102, 1.5 elective credits if MA103 is taken in Winter, (2.0 elective credits if MA103 is already taken in Fall)"
+MAJ_HBSC_COMPUTER_SCIENCE_AND_PSYCHOLOGY,1,3,0.5 senior CP elective
+MAJ_HBSC_COMPUTER_SCIENCE_AND_PSYCHOLOGY,2,4,"PS410, PS499* (or 1.0 300 or 400-level PS credit)"
+MAJ_HBSC_COMPUTER_SCIENCE_AND_PSYCHOLOGY,3,4,1.0 senior elective credits
+MAJ_HBSC_COMPUTER_SCIENCE_AND_PSYCHOLOGY,500,0,"Based on the results of the Calculus Preparation Evaluation, an entering student may be required to complete MA102 prior to completing MA103."
+MAJ_HBSC_COMPUTER_SCIENCE_AND_PSYCHOLOGY,501,0,"Progression into Year 2 requires a minimum GPA of 5.00 in CP104 and CP164, a minimum GPA of 5.00 in PS101 and PS102, and an overall GPA of at least 4.00. Progression into subsequent years requires a minimum overall GPA of 4.00. Graduation requires a minimum GPA of 5.00 in Computer Science courses, a minimum GPA of 7.00 in Psychology courses, and a minimum overall GPA of 5.00."
+MAJ_HBSC_COMPUTER_SCIENCE_AND_PSYCHOLOGY,502,0,The senior CP electives must include at least 1.0 credit at the 400 level.
+MAJ_HBSC_COMPUTER_SCIENCE_AND_PSYCHOLOGY,503,0,"For students considering graduate studies, it is recommended that a thesis (PS499* or CP493/CP494) be taken in Year 4. Students wishing to take PS499* are advised that this is a limited enrolment course; students must apply during the winter term of Year 3 to Psychology to take this course. Refer to the course description for application details."
+MAJ_HBSC_COMPUTER_SCIENCE_AND_PSYCHOLOGY,504,0,Electives must not include UU201.
+MAJ_HBSC_COMPUTER_SCIENCE_AND_PSYCHOLOGY,505,0,The following is a suggested schedule within which all program requirements can be fulfilled.
+MAJ_HBA_COMPUTER_SCIENCE,0,0,"3.5 additional senior Computer Science credits, which must include at least 1.5 credit at the 400 level (See Note 3)"
+MAJ_HBA_COMPUTER_SCIENCE,1,0,2.0 elective credits outside the Faculty of Science (See Note 4)
+MAJ_HBKINESIOLOGY,0,1,"(2.0 required KP credits, 1.0 required non-KP credits, 2.0 non-KP elective credits)"
+MAJ_HBKINESIOLOGY,1,1,"Required non-KP electives of one of the following pairings is required PS101, PS102, BI110, BI111, CH110, CH111, PC141, PC142, GG101, GG102 CP102 and [CP104 or CP103] 2.0 non-KP elective credit, which could come from the above courses or other course offerings inside or outside the Faculty of Science."
+MAJ_HBKINESIOLOGY,2,2,"(2.5 required KP credits, 2.5 non-KP elective credits)"
+MAJ_HBKINESIOLOGY,3,2,"KP224, KP225, KP226, and KP251"
+MAJ_HBKINESIOLOGY,4,3,"(3.5 KP credits, 1.5 non-KP elective credits)"
+MAJ_HBKINESIOLOGY,5,3,1.5 non-KP electives
+MAJ_HBKINESIOLOGY,6,4,"(3.0 KP credits, 2.0 non-KP elective credits)"
+MAJ_HBKINESIOLOGY,7,4,2.0 non-KP electives
+MAJ_HBSC_MATHEMATICS_AND_DATA_ANALYTICS,0,1,"and CP164 both GL101 and GL102, both PC131 and PC132"
+MAJ_HBSC_MATHEMATICS_AND_DATA_ANALYTICS,1,2,1.0 senior science credit
+MAJ_HBSC_MATHEMATICS_AND_DATA_ANALYTICS,500,0,"Suggested Schedule Progression into Year 2 requires a successful completion of MA103 and one of (MA122 or MA123), and an overall GPA of 4.00. Progression into subsequent years requires a minimum overall GPA of 4.00. Graduation requires a minimum GPA of 5.00 in all Mathematics and Statistics courses, and a minimum overall GPA of 5.00."
+MAJ_HBSC_MATHEMATICS_AND_DATA_ANALYTICS,501,0,CP104 and CP164 are recommended as electives.
+MAJ_HBSC_MATHEMATICS_AND_DATA_ANALYTICS,502,0,Electives must include at least 1.0 credit from a discipline outside of those offered by the Faculty of Science.
+MAJ_HBSC_MATHEMATICS_AND_DATA_ANALYTICS,503,0,"See suggested schedule in which all program requirements can be fulfilled, below. Based on the results of the Calculus Placement Evaluation (CPE), an entering student may be advised to complete MA102 prior to completing MA103. In that case, MA102 would be completed in Fall term of Year 1, MA103 would be completed in Winter of Year 1."
+MAJ_HBSC_MATHEMATICS_AND_DATA_ANALYTICS,504,0,Top Suggested Schedule
+MAJ_HBSC_MATHEMATICS,0,1,"MA103, MA104 (unless MA102 is taken refer to Note 4 above), MA121, MA122 both CH110 and CH111 both CP104 and CP164 both GL101 and GL102 both PC131 and PC132"
+MAJ_HBSC_MATHEMATICS,1,2,both CH110 and CH111 both CP104 and CP164 both DATA100 and DATA200 both GL101 and GL102 both PC131 and PC132 MA104 if not taken in Year 1 (refer to Note 4 above) or 0.5 non-MA/ST elective credit
+MAJ_HBSC_MATHEMATICS,2,3,1.0 senior science credit
+MAJ_HBSC_MATHEMATICS,3,4,1.0 senior science credit
+MAJ_HBSC_MATHEMATICS,500,0,"Suggested Schedule Progression into Year 2 requires a successful completion of both MA103 and MA122, and an overall GPA of 4.00. Progression into subsequent years requires a minimum overall GPA of 4.00. Graduation requires a minimum GPA of 5.00 in all Mathematics and Statistics courses, and a minimum overall GPA of 5.00."
+MAJ_HBSC_MATHEMATICS,501,0,CP104 is recommended as an elective.
+MAJ_HBSC_MATHEMATICS,502,0,Electives must include at least 1.0 credit from a discipline outside of those offered by the Faculty of Science.
+MAJ_HBSC_MATHEMATICS,503,0,"The following is a suggested schedule within which all program requirements can be fulfilled. Based on the results of the Calculus Placement Evaluation, an entering student may be advised to complete MA102 prior to completing MA103; then MA102 would be completed in Fall term of Year 1, MA103 would be completed in Winter term of Year 1 and MA104 would be completed in Fall term of Year 2."
+MAJ_HBSC_MATHEMATICS,504,0,One of CP103 and CP104 is a prerequisite for DATA200.
+MAJ_HBSC_MATHEMATICS,505,0,Top Suggested Schedule
+MAJ_HBSC_FINANCIAL_MATHEMATICS_AND_ANALYTICS,0,2,both BI110 and BI111 both CH110 and CH111 both GL101 and GL102 both PC131 and PC132
+MAJ_HBSC_FINANCIAL_MATHEMATICS_AND_ANALYTICS,500,0,"Suggested Schedule Progression into Year 2 requires a successful completion of both MA103 and (MA122 or MA123), and an overall GPA of 4.00. Progression into subsequent years requires a minimum overall GPA of 4.00. Graduation requires a minimum GPA of 5.00 in all Mathematics and Statistics courses, and a minimum overall GPA of 5.00."
+MAJ_HBSC_FINANCIAL_MATHEMATICS_AND_ANALYTICS,501,0,"EC260, CP104 and CP164 are recommended."
+MAJ_HBSC_FINANCIAL_MATHEMATICS_AND_ANALYTICS,502,0,Electives must include at least 0.5 Laurier credit from a discipline outside of those offered by the Faculty of Science or the Lazaridis School of Business and Economics.
+MAJ_HBSC_FINANCIAL_MATHEMATICS_AND_ANALYTICS,503,0,"The following is a suggested schedule within which all program requirements can be fulfilled. Based on the results of the Calculus Placement Evaluation, an entering student may be advised to complete MA102 prior to completing MA103; then MA102 would be completed in Fall term of Year 1, MA103 would be completed in Winter term of Year 1."
+MAJ_HBSC_FINANCIAL_MATHEMATICS_AND_ANALYTICS,504,0,"Due to the exclusion between MA200 and (MA104 and MA201), students may only choose between two options: (both MA104 and MA201), or (MA200)."
+MAJ_HBSC_FINANCIAL_MATHEMATICS_AND_ANALYTICS,505,0,Top Suggested Schedule
+MAJ_HBSC_COMPUTER_SCIENCE_AND_MATHEMATICS,500,0,"While the above schedule constitutes the recommended sequence by which all program requirements are satisfied, other valid sequences are possible. However, many of the required courses have one or more prerequisites and students are advised to be cautious in departing from the recommended schedule."
+MAJ_HBSC_COMPUTER_SCIENCE_AND_MATHEMATICS,501,0,"The program must include at least 1.5 elective credits of senior CP courses, at least 1.0 credit of which must be at the 400 level."
+MAJ_HBSC_COMPUTER_SCIENCE_AND_MATHEMATICS,502,0,The program must include at least 1.0 credit of 400 level MA and/or ST courses.
+MAJ_HBSC_COMPUTER_SCIENCE_AND_MATHEMATICS,503,0,"Progression into Year 2 requires a minimum GPA of 5.00 in CP104 and CP164, successful completion of both MA103 and MA122, and an overall GPA of 4.00. Progression into subsequent years requires a minimum overall GPA of 4.00. Graduation requires a minimum GPA of 5.00 in Computer Science courses, a minimum GPA of 5.00 in Mathematics and Statistics courses, and a minimum overall GPA of 5.00."
+MAJ_HBSC_COMPUTER_SCIENCE_AND_MATHEMATICS,504,0,Senior honours students are expected to attend all department seminars.
+MAJ_HBSC_COMPUTER_SCIENCE_AND_MATHEMATICS,505,0,"Based on the results of the Calculus Preparation Evaluation, an entering student may be advised to complete MA102 prior to completing MA103; then MA102 and MA103 would be completed in Year 1 and MA104 would be completed in Year 2."
+MAJ_HBSC_COMPUTER_SCIENCE_AND_MATHEMATICS,506,0,CP214 may not be used to fulfill senior CP credits in the Honours BSc Computer Science and Mathematics program.
+MAJ_HBSC_COMPUTER_SCIENCE_AND_MATHEMATICS,507,0,Electives must not include UU201.
+MAJ_HBA_MATHEMATICS,0,1,"MA103, MA104 (unless MA102 is taken refer to Note 4 above), MA121, MA122"
+MAJ_HBA_MATHEMATICS,500,0,"Schedule Progression into Year 2 requires a minimum successful completion of both MA103 and MA122, and an overall GPA of 4.00. Progression into subsequent years requires a minimum overall GPA of 4.00. Graduation requires a minimum GPA of 5.00 in Mathematics and Statistics courses, and a minimum overall GPA of 5.00."
+MAJ_HBA_MATHEMATICS,501,0,CP104 is recommended as an elective.
+MAJ_HBA_MATHEMATICS,502,0,Electives must include at least 1.0 credit from a discipline outside of those offered by the Faculty of Science.
+MAJ_HBA_MATHEMATICS,503,0,"The following is a suggested schedule within which all program requirements can be fulfilled. Based on the results of the Calculus Preparation Evaluation, an entering student may be advised to complete MA102 prior to completing MA103; then MA102 and MA103 would be completed in Year 1 and MA104 would be completed in Year 2:"
+MAJ_HBA_MATHEMATICS,504,0,Top Schedule
+MAJ_HBA_FINANCIAL_MATHEMATICS_AND_ANALYTICS,500,0,Suggested Schedule Electives must include at least 0.5 Laurier credit from a discipline outside of those offered by the Faculty of Science or the School of Business and Economics.
+MAJ_HBA_FINANCIAL_MATHEMATICS_AND_ANALYTICS,501,0,"Progression into Year 2 requires a minimum successful completion of both MA103 and (MA122 or MA123), and an overall GPA of 4.00. Progression into subsequent years requires a minimum overall GPA of 4.00. Graduation requires a minimum GPA of 5.00 in Mathematics and Statistics courses, and a minimum overall GPA of 5.00."
+MAJ_HBA_FINANCIAL_MATHEMATICS_AND_ANALYTICS,502,0,"EC260, CP104, and CP164 are recommended."
+MAJ_HBA_FINANCIAL_MATHEMATICS_AND_ANALYTICS,503,0,"Based on the results of the Calculus Preparation Evaluation, an entering student may be advised to complete MA102 prior to completing MA103; then MA102 would be completed in Fall term of Year 1, MA103 would be completed in Winter term of Year 1."
+MAJ_HBA_FINANCIAL_MATHEMATICS_AND_ANALYTICS,504,0,"Due to the exclusion between MA200 and (MA104 and MA201), students may only choose between two options: (both MA104 and MA201) and (MA200)."
+MAJ_HBSC_HEALTH_SCIENCES,0,1,(5.0 credits)
+MAJ_HBSC_HEALTH_SCIENCES,1,2,(5.0 credits)
+MAJ_HBSC_HEALTH_SCIENCES,2,2,At most 1.0 elective credits (Refer to Notes 2 and 3)
+MAJ_HBSC_HEALTH_SCIENCES,3,3,(5.0 credits)
+MAJ_HBSC_HEALTH_SCIENCES,4,4,(5.0 credits)
+MAJ_HBSC_HEALTH_SCIENCES,5,4,"2.0 credits selected from: HE410, HE411, HE430, HE431, HE432, HE434, HE435, HE440, HE450, HE490*"
+MAJ_HBSC_HEALTH_SCIENCES,500,0,"Students working towards applying to professional programs (e.g., medicine, dental school, pharmacy, etc.)in the future and/or are interested in writing the MCAT, DAT or OAT are highly recommended to take MA101, MA104, PC141 (orPC131) and PC142 (or PC132) among their electives. Consult the relevant degree program or the HE Undergraduate Academic Advisor for further guidance."
+MAJ_HBSC_HEALTH_SCIENCES,501,0,"0.5 credit in English and 0.5 credit in Philosophy are required. English is recommended in year 1 and Philosophy in years 2, 3, or 4."
+MAJ_HBSC_HEALTH_SCIENCES,502,0,"For students working towards applying to a professional program (e.g., medicine, dental school, pharmacy, etc.),CH203 and CH250 are highly recommended."
+MAJ_HBSC_HEALTH_SCIENCES,503,0,"Students must select 0.5 credit from one of the following psychology courses to satisfy this requirement (PS263, PS268, PS270, PS280, PS282, PS285, PS275, PS276, PS377)."
+MAJ_HBSC_HEALTH_SCIENCES,504,0,"Depending on career objectives, students may wish to concentrate their electives in order to qualify for a Minor or Option as part of the Health Sciences BSc. In particular, with one additional senior BI course, students will qualify for a Minor in Biology. Students wishing to obtain a Minor or Option in a discipline other than Biology, particularly if it is offered by a department outside the Faculty of Science, should discuss their plans well in advance with the HE Undergraduate Academic Advisor."
+MAJ_HBSC_ENVIRONMENTAL_SCIENCE,0,1,1.0 credit of electives (refer to notes 2 and 3)
+MAJ_HBSC_ENVIRONMENTAL_SCIENCE,1,2,"BI206GESC251, GESC254, GESC258, GG281, GG282 1.0 credit from BI256, BI266, BI276 (refer to Note 6)"
+MAJ_HBSC_ENVIRONMENTAL_SCIENCE,2,2,"0.5 credit from CH233, CH234 (refer to Note 6)"
+MAJ_HBSC_ENVIRONMENTAL_SCIENCE,3,3,"0.5 credit from BI256, BI266, BI276 (not taken in year 2 refer to note 4)"
+MAJ_HBSC_ENVIRONMENTAL_SCIENCE,4,3,"0.5 credit from CH233, CH234 (not taken in year 2 refer to Note 4)"
+MAJ_HBSC_ENVIRONMENTAL_SCIENCE,5,3,2.0 credits of approved senior program electives (refer to Notes 6 and 7)
+MAJ_HBSC_ENVIRONMENTAL_SCIENCE,6,3,1.0 credit of electives (refer to Notes 2 and 3)
+MAJ_HBSC_ENVIRONMENTAL_SCIENCE,7,4,ENVX460* 3.0 credits of approved senior program electives (refer to Notes 6 and 7)
+MAJ_HBSC_ENVIRONMENTAL_SCIENCE,8,4,1.0 credit of electives (refer to Notes 2 and 3)
+MAJ_HBSC_ENVIRONMENTAL_SCIENCE,9,1,ES110 (not in the course catalogue)
+MAJ_HBSC_ENVIRONMENTAL_SCIENCE,10,1,GL101 (not in the course catalogue)
+MAJ_HBSC_DATA_SCIENCE,0,1,Elective (0.5 credit) or MA102 Elective (0.5 credit) or EC140 Elective (0.5 credit)
+MAJ_HBSC_DATA_SCIENCE,1,2,Elective (0.5 credit)
+MAJ_HBSC_DATA_SCIENCE,2,2,Elective (0.5 credit)
+MAJ_HBSC_DATA_SCIENCE,3,3,CP/DATA/MA/ST senior elective (0.5 credit)
+MAJ_HBSC_DATA_SCIENCE,4,3,Elective (0.5 credit)
+MAJ_HBSC_DATA_SCIENCE,5,3,DATA200 or CP422 or BU425 Elective (0.5 credit)
+MAJ_HBSC_DATA_SCIENCE,6,4,CP/DATA/MA/ST senior elective (1.0 credit)
+MAJ_HBSC_DATA_SCIENCE,7,4,Electives (1.0 credit)
+MAJ_HBSC_DATA_SCIENCE,8,4,CP/DATA/MA/ST senior electives (1.0 credit)
+MAJ_HBSC_DATA_SCIENCE,9,4,Electives (1.0 credit)
+MAJ_HBSC_DATA_SCIENCE,500,0,"Recommended Schedule Recommended Schedule with Co-op Progression into Year 2 requires a minimum GPA of 5.00 in CP104 and CP164, successful completion of both MA103, successful completion of one of MA122 or MA123, and an overall GPA of 4.00. Progression into subsequent years requires a minimum overall GPA of 4.00."
+MAJ_HBSC_DATA_SCIENCE,501,0,"Graduation requires a minimum GPA of 5.00 in Mathematics (MA), Statistics (ST) and data (DATA) courses, a minimum GPA of 5.00 in Computer Science courses, and a minimum overall GPA of 5.0."
+MAJ_HBSC_DATA_SCIENCE,502,0,Electives must include at least 0.5 credit from a discipline outside of those offered by the Faculty of Science.
+MAJ_HBSC_DATA_SCIENCE,503,0,EC140 - Introduction to Macroeconomics is recommended as an elective.
+MAJ_HBSC_DATA_SCIENCE,504,0,"A Data Science BSc student cannot obtain a combined BSc major or minor in Mathematics, Financial Mathematics, Statistics, or Computer Science."
+MAJ_HBSC_DATA_SCIENCE,505,0,A maximum of two Data Science Concentrations are permitted as part of the Honours BSc Data Science degree.
+MAJ_HBSC_DATA_SCIENCE,506,0,"Based on the results of the Calculus Preparation Evaluation, an entering student may be advised to complete MA102 prior to completing MA103; then MA102 would be completed in Fall term of Year 1 and MA103 would be completed in Winter term of Year 1."
+MAJ_HBSC_DATA_SCIENCE,507,0,CP214 may not be used to fulfill senior CP credits in the Honours BSc Data Science program.
+MAJ_HBSC_DATA_SCIENCE,508,0,Electives must not include UU201.
+MAJ_HBSC_DATA_SCIENCE,509,0,Top Recommended Schedule Honours BSc Data Science Fall Term Winter Term
+MAJ_HBSC_SCIENCE,0,1,MA100 and MA101 (or MA102 and MA103)
+MAJ_HBSC_SCIENCE,1,1,"3.0 from: (BI110 and BI111), (CH110 and CH111), (CP104 and CP164), (GG101 and GL102), (PC141 and PC142 or PC131 and PC132), (PS101 and PS102)"
+MAJ_HBSC_SCIENCE,2,2,"2.5 senior Science credits (See Notes 1, 2)"
+MAJ_HBSC_SCIENCE,3,3,"3.0 senior Science credits (See Notes 1, 2)"
+MAJ_HBSC_SCIENCE,4,4,"3.0 senior Science credits (See Notes 1, 2)"
+MAJ_HBSC_SCIENCE,500,0,"5.5 senior (200, 300, or 400-level) Science credits (See Program Note 1 and 2); 4.0 senior (200, 300, or 400-level) elective credits (Any discipline; See Program Note 4); 3.0 elective credits (Any course; See Program Notes 3 and 4)"
+MAJ_HBSC_SCIENCE,501,0,Suggested Schedule
+MAJ_HBSC_PARAMEDICINE,0,0,The program consists of 20.0 credits.
+MAJ_HBSC_PARAMEDICINE,1,0,Transfer credit awarded in recognition of prior education and work experience (10.0 credits):
+MAJ_HBSC_PARAMEDICINE,2,0,"6.0 junior miscellaneous credits 3.0 senior level Paramedicine (PARA) credits 1.0 senior miscellaneous elective credits One of HS200 - Social Determinants of Health or SY215 - Sociology of Health and Illness Any additional senior (200-, 300-, or 400-level) courses (See Elective Course Notes)"
+MAJ_HBSC_PARAMEDICINE,3,0,Evolution of the Field of Paramedicine (not in the course catalogue)
+MAJ_HBSC_PARAMEDICINE,4,0,Paramedicine in Canada and Around the World (not in the course catalogue)
+MAJ_HBSC_PARAMEDICINE,5,0,Emerging Issues & Critical Topics in Paramedicine (not in the course catalogue)
+MAJ_HBSC_PARAMEDICINE,6,0,The Health & Wellbeing of Paramedics (not in the course catalogue)
+MAJ_HBSC_PARAMEDICINE,7,0,Understanding and Caring for Diverse Populations (not in the course catalogue)
+MAJ_HBSC_PARAMEDICINE,8,0,The Paramedic Identity: Who are we? (not in the course catalogue)
+MAJ_HBSC_PARAMEDICINE,9,0,Ethical and Legal Considerations in Paramedicine (not in the course catalogue)
+MAJ_HBSC_PARAMEDICINE,10,0,The Business of Paramedicine (not in the course catalogue)
+MAJ_HBSC_PARAMEDICINE,500,0,"Elective Course Notes Progression requires an overall GPA of 4.00. Graduation requires a minimum GPA of 7.00 in all Paramedicine (PARA) courses, and a minimum overall GPA of 5.00."
+MAJ_HBSC_PARAMEDICINE,501,0,All courses must be completed at Laurier.
+MAJ_HBSC_PARAMEDICINE,502,0,Top Elective Course Notes Interested students may wish to use elective courses to focus on a particular theme or skillset. Suggested lists below are not official Minors/Options.
+MAJ_HBSC_PARAMEDICINE,503,0,Leadership:
+MAJ_HBSC_PARAMEDICINE,504,0,(students interested in pursuing a leadership role in their profession may choose to take the following courses as electives. The following courses do not represent Laurier's Minor in Leadership or Leadership Option)
+MAJ_HBSC_PARAMEDICINE,505,0,OL/MB200 OL201 - Applying Leadership Experience OL202 - Designing Leadership Experience OL224/PD224 - Organizational Leadership OL270 - Leadership: Understanding Followers and Leaders OL300 - Leadership Ethics OL485 - Expanding Leadership Potential Research Methods:
+MAJ_HBSC_PARAMEDICINE,506,0,(Students wishing to pursue further education are advised to take the following course The following does not represent an official Research Specialization)
+MAJ_HBSC_PARAMEDICINE,507,0,OL/HS/CC233 - Introduction to Social Science Research Methods Other Recommended electives:
+MAJ_HBSC_PARAMEDICINE,508,0,"(The following elective online courses may appeal to students in this program. Students will either have the necessary pre-requisites based on the required course list (e.g. HS200), or the course only requires senior student status as a pre-requisite.)"
+MAJ_HBSC_PARAMEDICINE,509,0,"ES274 - One Earth, One Health HS208 - Autism: Advocacy, Policy and Practice HS211 - Occupational Health and Safety HS219 - Critical Disabilities Studies HS/SOJE227 - Aging: Realities and Myths HS302 - Issues in Mental Health HS303 - Environment and Health PARA402 - Paramedics as Leaders PP217 - Medical Ethics PP247 - Business Ethics PS263 - Behavioural Neuroscience PS268 - Drugs and Behaviour PS270 - Social Psychology PS280 - Psychopathology RE313 - Grief, Death and Dying SAFE200 - Public Safety Administration and Government Relations SAFE203 - Critical Infrastructures SAFE210 - An Introduction to Public Safety SAFE402 - Trauma-Informed Communication SY224 - Sociology of Work SY241 - Sociology of Crime: Structural Perspectives SY242 - Sociology of Crime: Interpretive Perspectives Top"
+MAJ_HBA_HUMAN_RIGHTS,0,4,HR402 - Cross-Cultural Perspectives on Human Rights or HR460 - Special Seminar in Human Rights and Human Diversity 5. At least 4.0 additional credits of senior HR-designated courses.
+MAJ_HBA_HUMAN_RIGHTS,1,4,Degree Program Electives: Additional credits toward the degree total of 20.0 credits.
+MAJ_HBA_HUMAN_RIGHTS,500,0,Honours Programs.
+MAJ_HBA_DIGITAL_MEDIA_AND_JOURNALISM,0,0,The Honours Degree in Digital Media and Journalism requires 20.0 credits of which no more than 7.0 credits may be at the 100 level. 4.0 required credits form the Certificate in Digital Media Production.
+MAJ_HBA_DIGITAL_MEDIA_AND_JOURNALISM,1,0,Digital Media and Journalism Required Courses – Total of 9.5 credits (required)
+MAJ_HBA_DIGITAL_MEDIA_AND_JOURNALISM,2,0,Certificate in Digital Media Production Courses - Total of 4.0 credits (required)
+MAJ_HBA_DIGITAL_MEDIA_AND_JOURNALISM,3,0,Degree Program Electives: An additional 6.5 credits toward the degree total of 20.0 credits.
+MAJ_HBA_DIGITAL_MEDIA_AND_JOURNALISM,4,0,DMJN101 (not in the course catalogue)
+MAJ_HBA_DIGITAL_MEDIA_AND_JOURNALISM,5,0,DMJN313 (not in the course catalogue)
+MAJ_HBA_DIGITAL_MEDIA_AND_JOURNALISM,500,0,Refer to the University Regulations chapter for progression and course regulations and the earlier section regarding Regulations for All Honours Programs.
+MAJ_HBA_DIGITAL_MEDIA_AND_JOURNALISM,501,0,Students in the Honours Digital Media and Journalism program are excluded from completion of the Issue Advocacy and Media Studies Options.
+MAJ_HBA_HISTORY_FACULTY_OF_LIBERAL_ARTS,0,4,"Degree Program Electives: An additional 9.0 credits toward the degree total of 20.0 credits, only 6.0 of which can be at the 100 level."
+MAJ_HBA_HISTORY_FACULTY_OF_LIBERAL_ARTS,500,0,YC200 is considered a HI elective and can be used to meet HI credit and GPA requirements in the Brantford program.
+MAJ_HBA_LAW_AND_SOCIETY,0,0,"1.5 Additional senior credits either in LY-designated courses or selected from t CC203, CC301, CC313, HR313, CC325, HR325, CC326, HR326, HR327, EN241, EN304, HI258, HI292, HI293, HI320, HI344, HI345, HI375, HI397, HR320, YC320, HR260, SOJE260, HR328, HR401, HS219, HR219, PP201, PP213, SOJE202, SOJE253, SOJE255, SOJE355, UX307, YC310, YC319, HR319 [Students should be aware that some of these courses have prerequisites. Although these prerequisites may be waived by the program or department administering the course, it is the responsibility of the student to make such arrangements]."
+MAJ_HBA_LAW_AND_SOCIETY,1,0,Degree Program Electives: An additional 10.0 credits toward the degree total of 20.0 credits.
+MAJ_HBA_LAW_AND_SOCIETY,500,0,Programs.
+MAJ_HBA_LAW_AND_SOCIETY,501,0,Students completing the honours Law and Society program are excluded from completing the Honours BA Criminology program. Students may hold a minor in Criminology.
+MAJ_HBA_YOUTH_AND_CHILDREN_S_STUDIES,0,0,"PS101, PS102 and UU150 must be completed as prerequisites for required senior level Psychology courses."
+MAJ_HBA_YOUTH_AND_CHILDREN_S_STUDIES,1,0,A) Required Courses: 5.5 credits YC300* - Youth and Children’s Studies Community Service Learning B) Additional Requirements: 4.5 credits (9 x 0.5-credit courses) including a minimum of 1.5 credit at the 300 level and 0.5 credit at the 400 level:
+MAJ_HBA_YOUTH_AND_CHILDREN_S_STUDIES,2,0,"ID courses that were not completed from the Required Courses list may also be co CC200, EN201, EN285, EN286, LY216, PS283, YC230 YC302/ID302 - Indigenous Children and Families and/or ID303 - Indigenous Pedagogy may be completed if they are not being counted towards section A requirements."
+MAJ_HBA_YOUTH_AND_CHILDREN_S_STUDIES,3,0,Students should be aware that some other discipline courses have prerequisites that must be completed prior to registration.
+MAJ_HBA_YOUTH_AND_CHILDREN_S_STUDIES,4,0,Degree Program Electives: An additional 8.5 credits are required toward the degree total of 20.0 credits.
+MAJ_HBA_YOUTH_AND_CHILDREN_S_STUDIES,5,0,Turning Points in Education: Past and Present (not in the course catalogue)
+MAJ_HBA_YOUTH_AND_CHILDREN_S_STUDIES,6,0,Youth Politics and the Global History of Social Justice (not in the course catalogue)
+MAJ_HBA_YOUTH_AND_CHILDREN_S_STUDIES,500,0,Refer to the University Regulations chapter for progression and course regulations and the earlier section regarding Regulations for All Honours Programs.
+MAJ_HBA_YOUTH_AND_CHILDREN_S_STUDIES,501,0,"YC490 - Directed Research may be completed to fulfill a category requirement that best reflects the content of the course, subject to approval of the program co-ordinator."
+MAJ_HBDESIGN,0,0,Required BDes Courses: (13.5 credits)
+MAJ_HBDESIGN,1,0,UX400* - Capstone Design Project (1.0 credit)
+MAJ_HBDESIGN,2,0,MB381 - Information Systems Project Management or OL481 - Project Management An additional 6.5 credits toward the degree total of 20.0 credits.
+MAJ_HBDESIGN,500,0,Co-operative Education Students must achieve a cumulative GPA of 4.00 (C-) overall in the User Experience Design program to progress into Year 2 and Year 3. Students who do not meet Honours progression requirements are permitted to proceed to Year 4 only at the discretion of the User Experience Design Program Co-ordinator.
+MAJ_HBDESIGN,501,0,Students who do not meet progression requirements will be placed in the General Bachelor of Arts without Designation. Students who do not meet Honours progression requirements after completion of 15.0 credits and who meet graduation requirements for the General Bachelor of Arts Degree without Designation may choose to graduate from the Faculty of Liberal Arts with the General Bachelor of Arts Degree without Designation.
+MAJ_HBDESIGN,502,0,Students must achieve a 5.00 (C) overall and an Honours GPA of 7.00 (B-) in the User Experience Design program in order to graduate with the Honours Bachelor of Design in User Experience Design degree.
+MAJ_HBDESIGN,503,0,"Top Co-operative Education Although graduation requirements may be met after four years of full-time study, UXD students have the option of completing an additional year with an accredited co-operative education program."
+MAJ_HBDESIGN,504,0,"The competitive co-op admission and job application process and employer interviews are held during Year 3 (along with coursework), and the minimum 12 month (and maximum 16-month) paid work term is scheduled in Year 4. Successful completion of the co-operative education in Year 4 will be noted on the transcript and degree. Completion of UXD academic requirements will be required for graduation from the program after Year 5."
+MAJ_HBDESIGN,505,0,Consult the Program Co-ordinator for further information.
+MAJ_HBA_HUMANITIES_WITH_LEADERSHIP_FOUNDATIONS,0,0,"The Honours BA Humanities with Leadership Foundations degree consists of 20.0 credits, with no more than 7.0 credits at the 100 level."
+MAJ_HBA_HUMANITIES_WITH_LEADERSHIP_FOUNDATIONS,1,0,Required Courses (11.0 credits)
+MAJ_HBA_HUMANITIES_WITH_LEADERSHIP_FOUNDATIONS,2,0,"Humanities with Leadership Foundations (1.0 MB200/OL200 _ OL485 - Expanding Leadership Potential or OL401 - Leadership Skills: Practice and Application 5.0 credits chosen from English, History, and Philosophy at the 200 or 300 level minimum of 0.5 credits (1 course) from each DD312a – Using Games to Change the World Degree Program Electives: An additional 9.0 credits toward the degree total of 20.0 credits."
+MAJ_HBA_HUMANITIES_WITH_LEADERSHIP_FOUNDATIONS,3,0,"All students in the program must successfully complete the Foundations curriculum: BF190, BF199, BF290, BF299."
+MAJ_HBA_HUMANITIES_WITH_LEADERSHIP_FOUNDATIONS,4,0,Introductory Humanities Seminar (not in the course catalogue)
+MAJ_HBA_HUMANITIES_WITH_LEADERSHIP_FOUNDATIONS,5,0,Advanced Topics in Humanities with Leadership Foundations (not in the course catalogue)
+MAJ_HBA_HUMANITIES_WITH_LEADERSHIP_FOUNDATIONS,6,0,HR223 or DMJN223 (not in the course catalogue)
+MAJ_HBA_HUMANITIES_WITH_LEADERSHIP_FOUNDATIONS,7,0,Special Topics in HMLD (not in the course catalogue)
+MAJ_HBA_HUMANITIES_WITH_LEADERSHIP_FOUNDATIONS,8,0,"Workers, Unions and Social Justice (not in the course catalogue)"
+MAJ_HBA_HUMANITIES_WITH_LEADERSHIP_FOUNDATIONS,9,0,"Migrant Labour, Global and Local (not in the course catalogue)"
+MAJ_HBA_HUMANITIES_WITH_LEADERSHIP_FOUNDATIONS,10,0,Class and Work: Legal and Economic Perspectives (not in the course catalogue)
+MAJ_HBUSINESS_ADMINISTRATION_BBA,0,0,"Choose Laurier: High School Applicant Inquiries Program Counselling: bbaadvising@wlu.ca The BBA is an in-person, full-time, accredited business program based on the concept that a general education involving an exposure to the liberal arts and sciences is essential for a career in management and for the complete development of an individual. The management portion of the BBA program emphasizes two main objectives for its students: first, on graduation, to prepare for meaningful responsibility immediately and second, to build a foundation for a career in management. The BBA program consists of 20.0 credits (or equivalent)."
+MAJ_HBUSINESS_ADMINISTRATION_BBA,1,0,Probation: refer to the Academic Regulations section of the Undergraduate University Regulations chapter. Students completing Year 1 are not eligible for probation.
+MAJ_HBUSINESS_ADMINISTRATION_BBA,2,0,Progression and Graduation Requirements for the BBA Program: refer to the Progression section of the Undergraduate University Regulations chapter.
+MAJ_HBA_ECONOMICS,0,0,"3.5 senior credits in Economics, including at least 2.0 credits in Economics at the 300 or 400 level plus 1.0 senior credit either in Economics, Business or in a related field as approved by the department."
+MAJ_HBA_ECONOMICS,500,0,Progression Requirements Progression requires a minimum cumulative GPA of 5.00 in Economics and a minimum overall GPA of 4.00. Refer to the Progression section of the Undergraduate University Regulations.
+MAJ_HBA_ECONOMICS,501,0,Graduation requires a minimum cumulative GPA of 7.00 in Economics and a minimum overall GPA of 5.00.
+MAJ_HBA_ECONOMICS,502,0,"A student who has successfully completed all of the courses of their Honours BA Economics program, but who has not achieved the GPA required for graduation from that program, may elect to receive a BA degree (without General or Honours) which denotes the major of the honours program and a maximum of two eligible options/minors. An overall GPA of 4.0 and a major GPA of 5.00 must be met."
+MAJ_HBA_ECONOMICS,503,0,"Top To remain eligible for Lazaridis School Co-operative Education, a student in this program must maintain a cumulative GPA of at least 7.00 in Economics courses and a cumulative overall GPA of at least 6.00. In addition to the GPA requirements, a student must complete 5.0 credits by August 31 of each year in the program."
+MAJ_HBA_ECONOMICS_AND_ACCOUNTING,0,0,"Any four of: BU466, BU467, BU477, BU486, BU487, BU497."
+MAJ_HBA_ECONOMICS_AND_ACCOUNTING,1,0,"2.5 senior Economics credits, including at least 1.5 credits at the 300 or 400 level."
+MAJ_HBA_ECONOMICS_AND_ACCOUNTING,500,0,"Progression Requirements Progression requires a cumulative GPA of 7.00 in Economics and Business courses combined, and an overall GPA of 6.00."
+MAJ_HBA_ECONOMICS_AND_ACCOUNTING,501,0,"Graduation requires a cumulative GPA of 7.00 in Economics and Business courses combined, and a cumulative overall GPA of 6.00."
+MAJ_HBA_ECONOMICS_AND_ACCOUNTING,502,0,"Top To remain eligible for Lazaridis School Co-operative Education, a student must complete 5.0 credits by August 31 of each year in the program."
+MAJ_HBA_ECONOMICS_AND_FINANCIAL_MANAGEMENT,0,0,"BU127, BU231, BU247, BU283, BU357 or BU387, BU393 Any four of: BU353, BU400, BU403, BU410, BU413, BU416, BU419, BU423, BU429, BU430, BU433, BU443, BU449, BU453, BU460, BU463, BU473, BU483, BU493."
+MAJ_HBA_ECONOMICS_AND_FINANCIAL_MANAGEMENT,1,0,"2.5 senior Economics credits, including at least 1.5 credits at the 300 or 400 level."
+MAJ_HBA_ECONOMICS_AND_FINANCIAL_MANAGEMENT,500,0,"Progression Requirements Progression requires a cumulative GPA of 7.00 in Economics and Business courses combined, and an overall GPA of 6.00."
+MAJ_HBA_ECONOMICS_AND_FINANCIAL_MANAGEMENT,501,0,"Graduation requires a cumulative GPA of 7.00 in Economics and Business courses combined, and a cumulative overall GPA of 6.00."
+MAJ_HBA_ECONOMICS_AND_FINANCIAL_MANAGEMENT,502,0,"Top To remain eligible for Lazaridis School Co-operative Education, a student must complete 5.0 credits by August 31 of each year in the program."
+MAJ_HBA_ECONOMICS_AND_DATA_ANALYTICS,0,0,"MA103, CP103 or CP104, DATA100, DATA200, MA122 or MA123, MA200, ST259, ST260, ST362, MA371, ST494, and an additional 0.5-credit ST course at the 300 or 400 level."
+MAJ_HBA_ECONOMICS_AND_DATA_ANALYTICS,1,0,"3.5 senior credits in Economics, including at least 2.0 credits in Economics at the 300 or 400 level"
+MAJ_HBA_ECONOMICS_AND_DATA_ANALYTICS,500,0,"Program Notes Progression Requirements Progression requires a minimum cumulative GPA of 5.00 in Economics, and a minimum overall GPA of 4.00. Refer to the Progression section of the Undergraduate University Regulations."
+MAJ_HBA_ECONOMICS_AND_DATA_ANALYTICS,501,0,"Graduation requires a minimum cumulative GPA of 7.00 in Economics, a minimum cumulative GPA of 5.00 in CP/DATA/MA/ST courses, and a minimum overall GPA of 5.00."
+MAJ_HBA_ECONOMICS_AND_DATA_ANALYTICS,502,0,"A student who has successfully completed all of the courses of their Honours BA Economics and Data Analytics program, but who has not achieved the GPA required for graduation from that program, may elect to receive a BA degree (without General or Honours) which denotes the major of the honours program and a maximum of two eligible options/minors. An overall GPA of 4.0 and a major GPA of 5.00 must be met Top To remain eligible for Lazaridis School Co-operative Education, a student in this program must maintain a cumulative GPA of at least 7.00 in Economics courses and a cumulative overall GPA of at least 6.00. In addition to the GPA requirements, a student must complete 5.0 credits by August 31 of each year in the program."
+MAJ_HBA_ECONOMICS_AND_DATA_ANALYTICS,503,0,The Honours BA Economics and Data Analytics program cannot be combined with any option or minor offered by the Department of Mathematics.
+MAJ_HBA_ECONOMICS_AND_DATA_ANALYTICS,504,0,"Students in this program cannot take EC285 to meet degree requirements, and must instead take ST259 and ST260 as prerequisites for EC295."
+MAJ_HBA_ECONOMICS_AND_DATA_ANALYTICS,505,0,Top Program Notes Students who intend on taking senior-level computer science electives are encouraged to take CP104 rather than CP103 to meet program requirements.
+MAJ_HBA_ECONOMICS_AND_DATA_ANALYTICS,506,0,"Based on the results of the Calculus Placement Evaluation, an entering student may be advised to complete MA102 prior to completing MA103."
+MAJ_HBBUSINESS_TECHNOLOGY_MANAGEMENT_MILTON,0,0,MB105 (not in the course catalogue)
+MAJ_HBBUSINESS_TECHNOLOGY_MANAGEMENT_MILTON,1,0,MB106 (not in the course catalogue)
+MAJ_HBBUSINESS_TECHNOLOGY_MANAGEMENT_MILTON,2,0,MB115 (not in the course catalogue)
+MAJ_HBBUSINESS_TECHNOLOGY_MANAGEMENT_MILTON,3,0,MB202 (not in the course catalogue)
+MAJ_HBBUSINESS_TECHNOLOGY_MANAGEMENT_MILTON,4,0,MB203 (not in the course catalogue)
+MAJ_HBBUSINESS_TECHNOLOGY_MANAGEMENT_MILTON,5,0,MB215 (not in the course catalogue)
+MAJ_HBBUSINESS_TECHNOLOGY_MANAGEMENT_MILTON,6,0,MB216 (not in the course catalogue)
+MAJ_HBBUSINESS_TECHNOLOGY_MANAGEMENT_MILTON,7,0,MB235 (not in the course catalogue)
+MAJ_HBBUSINESS_TECHNOLOGY_MANAGEMENT_MILTON,8,0,MB237 (not in the course catalogue)
+MAJ_HBBUSINESS_TECHNOLOGY_MANAGEMENT_MILTON,9,0,MB305 (not in the course catalogue)
+MAJ_HBBUSINESS_TECHNOLOGY_MANAGEMENT_MILTON,10,0,MB307 (not in the course catalogue)
+MAJ_HBBUSINESS_TECHNOLOGY_MANAGEMENT_MILTON,11,0,MB315 (not in the course catalogue)
+MAJ_HBBUSINESS_TECHNOLOGY_MANAGEMENT_MILTON,12,0,MB318 (not in the course catalogue)
+MAJ_HBBUSINESS_TECHNOLOGY_MANAGEMENT_MILTON,13,0,MB335 (not in the course catalogue)
+MAJ_HBBUSINESS_TECHNOLOGY_MANAGEMENT_MILTON,14,0,MB375 (not in the course catalogue)
+MAJ_HBBUSINESS_TECHNOLOGY_MANAGEMENT_MILTON,15,0,MB381 (not in the course catalogue)
+MAJ_HBBUSINESS_TECHNOLOGY_MANAGEMENT_MILTON,16,0,MB385 (not in the course catalogue)
+MAJ_HBBUSINESS_TECHNOLOGY_MANAGEMENT_MILTON,17,0,MB425 (not in the course catalogue)
+MAJ_HBBUSINESS_TECHNOLOGY_MANAGEMENT_MILTON,18,0,MB486 (not in the course catalogue)
+MAJ_HBBUSINESS_TECHNOLOGY_MANAGEMENT_MILTON,19,0,MB487 (not in the course catalogue)
+MAJ_HBBUSINESS_TECHNOLOGY_MANAGEMENT_MILTON,500,0,Additional Information Progression Requirements Co-operative Education Progression Requirements Progression to Year 2: Requires completion of all 5.0 required and elective credits of Year 1 with a minimum cumulative GPA of 7.00 (B-) in all Business (MB and BU) courses and a minimum cumulative GPA of 5.00 (C) in all non-business courses. Course and GPA requirements for Business and non-Business courses must be achieved by August 31. Total course repeats may not exceed a maximum of 1.0 credit exclusively during Year 1. All credits taken during Year 1 will be included in the GPA requirements for progression into Year 2.
+MAJ_HBBUSINESS_TECHNOLOGY_MANAGEMENT_MILTON,501,0,"Progression to Year 3: Requires completion of all 5.0 required and elective credits of Year 2 with a minimum cumulative GPA of 7.00 in all Business (MB and BU) courses and a minimum cumulative GPA of 5.00 in all non-business courses. These course and GPA requirements must be achieved by April 30. Course repeats may not exceed a maximum of 2.0 credits for the duration of the program, including repeats from Year 1."
+MAJ_HBBUSINESS_TECHNOLOGY_MANAGEMENT_MILTON,502,0,"Progression to Year 4: Requires completion of all 5.0 required and elective credits of Year 3 with a minimum cumulative GPA of 7.00 in all Business (MB and BU) courses and a minimum cumulative GPA of 5.00 in all non-business courses. These course and GPA requirements must be achieved by December 31. Course repeats may not exceed a maximum of 2.0 credits for the duration of the program, including repeats from Year 1."
+MAJ_HBBUSINESS_TECHNOLOGY_MANAGEMENT_MILTON,503,0,"Graduation: Requires completion of all 5.0 required and elective courses of Year 4 with a minimum cumulative GPA of 7.00 in all Business (MB and BU) courses and a minimum cumulative GPA of 5.00 in all non-business courses. Students who have not met the course and GPA requirements to graduate must meet the requirements within one calendar year. If they do not do so, they must re-apply to enter the Honours Business Technology Management program. Course repeats may not exceed a maximum of 2.0 credits for the duration of the program, including repeats from Year 1. A student who has passed all the courses of the BBTM program but who has not obtained the necessary GPA may elect to receive a Bachelor of Arts General degree without designation."
+MAJ_HBBUSINESS_TECHNOLOGY_MANAGEMENT_MILTON,504,0,Top 1. Honours BTM students are excluded from completing the Business Technology Management Option and the Management Option 2. Program is offered at the Milton and Brantford campuses.
+MAJ_HBBUSINESS_TECHNOLOGY_MANAGEMENT_MILTON,505,0,"Top Co-operative Education ""Co-operative education,"" a form of work-integrated learning, is a model of education that integrates and alternates a student's academic learning with workplace learning in fields relevant to the student's academic and personal goals."
+MAJ_HBBUSINESS_TECHNOLOGY_MANAGEMENT_MILTON,506,0,Both work and academic terms are full-time and follow a formalized sequence. The time spent in the workplace comprises at least 30% of the time spent in academic study. Co-op work terms are approximately the length of each study term. Students are exposed to the work environment during more than one season of the year and their co-op programs begin and end on an academic term.
+MAJ_HBBUSINESS_TECHNOLOGY_MANAGEMENT_MILTON,507,0,"Co-op students in the Business Technology Management program begin their alternating work and study terms after completing the first academic term of Year 3. Students in the program accumulate 12 months of practical work experience through one eight-month and one four-month work term, and graduate in just over four years."
+MAJ_HBBUSINESS_TECHNOLOGY_MANAGEMENT_MILTON,508,0,"The only entry point for BTM co-op is at the beginning of second year. Students who withdraw or are removed from their academic program are not eligible to continue in co-op, even if they are later reinstated into that program."
+MAJ_HBBUSINESS_TECHNOLOGY_MANAGEMENT_MILTON,509,0,"Co-op students follow the same academic program as regular students. Because of the alternating pattern of work and study terms, there may be some differences in the scheduling of individual courses."
+MAJ_HBBUSINESS_TECHNOLOGY_MANAGEMENT_MILTON,510,0,Students prepare for the job search by attending workshops and individual counselling sessions.
+MAJ_HBBUSINESS_TECHNOLOGY_MANAGEMENT_MILTON,511,0,Each work term is developed in collaboration with the employer and approved by the Department of Co-operative Education as a suitable learning environment that will engage the student in productive work. Students apply to employers with whom they are interested in working. Employers are encouraged to interview on campus. Although employment cannot be guaranteed every effort is made to ensure that suitable employment is available for students admitted to the option.
+MAJ_HBBUSINESS_TECHNOLOGY_MANAGEMENT_MILTON,512,0,"The student's performance in the workplace is supervised and evaluated by the student's employer. Co-op staff members monitor each student's progress during the work term. The co-op curriculum supports student learning goals, personal evaluation and reflection; students are required to set goals each term and write work term reports. Students are compensated by their employers for work performed."
+MAJ_HBBUSINESS_TECHNOLOGY_MANAGEMENT_MILTON,513,0,A co-op fee is payable in each academic term of Year 2 and Year 3.
+MAJ_HBBUSINESS_TECHNOLOGY_MANAGEMENT_MILTON,514,0,"To obtain the co-op designation, students must complete all the requirements of both their academic program and the option. Students completing the option will have the notation ""Co-operative Education"" appended to their transcript and noted on their degree."
+MAJ_HBBUSINESS_TECHNOLOGY_MANAGEMENT_MILTON,515,0,"Application Procedure Students on study permits may apply to and be admitted into co-op programs at Laurier. Note, however, that there may be a limit on the number of spaces available to international students."
+MAJ_HBBUSINESS_TECHNOLOGY_MANAGEMENT_MILTON,516,0,Students in the BTM program who have met all academic requirements of Year 1 indicate their intention to participate in Co-op by enrolling online by the second Monday of classes in Year 2.
+MAJ_HBBUSINESS_TECHNOLOGY_MANAGEMENT_MILTON,517,0,"For further information, contact:"
+MAJ_HBBUSINESS_TECHNOLOGY_MANAGEMENT_MILTON,518,0,Department of Co-operative Education:
+MAJ_HBBUSINESS_TECHNOLOGY_MANAGEMENT_MILTON,519,0,"Wilfrid Laurier University 192 King Street North Waterloo, Ontario N2L 3C5 Telephone: (519) 884-0710 ext. 4484 Top"
+MAJ_BMUSIC_THERAPY,0,3,"0.5 credit from MUST308, MUST309 0.5 credit unrestricted electives."
+MAJ_BMUSIC_THERAPY,1,4,(3.5 credits)
+MAJ_BMUSIC_THERAPY,2,4,MUMT441° MUMT442° 0.5 credit unrestricted elective MUMT451‡ - Music Therapy Internship I YEAR 5 (1.5 credits)
+MAJ_BMUSIC_THERAPY,3,4,MUMT452‡ - Music Therapy Internship II
+MAJ_BMUSIC_THERAPY,4,3,MUMT301 (not in the course catalogue)
+MAJ_BMUSIC_THERAPY,5,3,MUMT304 (not in the course catalogue)
+MAJ_BMUSIC_THERAPY,6,3,MUMT305 (not in the course catalogue)
+MAJ_BMUSIC_THERAPY,7,3,MUMT321 (not in the course catalogue)
+MAJ_BMUSIC_THERAPY,8,3,MUMT341 (not in the course catalogue)
+MAJ_BMUSIC_THERAPY,9,4,MUMT401 (not in the course catalogue)
+MAJ_BMUSIC_THERAPY,10,4,MUMT421 (not in the course catalogue)
+MAJ_BMUSIC_THERAPY,11,3,0.5 credit MUPS at the 300-level (some of its courses are not in the course catalogue)
+MAJ_BMUSIC_THERAPY,500,0,"Entrance Pathways Students in the BMUS program may apply to the BMT program after Year 2, having completed 10.0 credits, including the following courses, or equivalent:"
+MAJ_BMUSIC_THERAPY,501,0,"MUMT101; One of: MUST100° or MUST101°; One of: MUST103 or MUST 104; MUST102°; MUST201°; MUST202°; Guitar facility: one of MUST209 or any MUPS273– 275 course. (Requirement may be satisfied by audition, demonstrating Guitar skills equivalent to MUST209.)"
+MAJ_BMUSIC_THERAPY,502,0,"MUAC101; MUAC102; Either: (MUAC211 and MUAC251) or (MUAC221 and MUAC271); One of: MUAC252 or MUAC272 2.0 credits of MUPS courses on a principal instrument (MUPS1xxD and MUPS2xxD); 1.0 credits of MUEN courses (excluding MUEN395* and MUEN495*); PS101; PS102; PS275; and one of PS276 or PS377 Top BMT Requirements Students intending to complete the BMT program must normally be registered fulltime throughout; in special instances, parttime study may be allowed."
+MAJ_BMUSIC_THERAPY,503,0,"Students in this program will be registered for the first two years in the Honours BMus program. Progression from Year 1 to Year 2 will be governed by the BMus specific music therapy program begins, will be limited and admission decisions will be based on the following:"
+MAJ_BMUSIC_THERAPY,504,0,"a) Overall achievement in Music with a minimum cumulative GPA of 7.00, a minimum cumulative GPA of 5.00 in Psychology courses, and a minimum overall GPA of 6.00 is required."
+MAJ_BMUSIC_THERAPY,505,0,b) An individual audition that will assess students' musical skills through:
+MAJ_BMUSIC_THERAPY,506,0,"i) performance of a song (own choice), singing and accompanying themselves on piano or guitar; ii) performance of two contrasting pieces on their major instrument; iii) improvisation on their major instrument (piano or guitar may also be used)"
+MAJ_BMUSIC_THERAPY,507,0,c) An individual interview that will:
+MAJ_BMUSIC_THERAPY,508,0,i) assess students' understanding of the music therapy profession through their responses to interview questions; ii) assess students' appropriateness for interpersonal interactions through their responses to interview questions; iii) documented experiences (work or volunteer) in community and/or healthcare settings.
+MAJ_BMUSIC_THERAPY,509,0,requirements listed in 2(a) and 2(b) are not guaranteed admission into Year 3 of the undergraduate music therapy program.
+MAJ_BMUSIC_THERAPY,510,0,"Students begin working with clients in Year 3 of the music therapy program. The Faculty of Music takes seriously its responsibility for the well-being and safety of these clients. The suitability of a student for interpersonal interactions with clients is an important factor in the faculty's decision to approve a student for Year 3 of the music therapy program. Thus, the recommendation of the music therapy faculty, based on the interview in 2(c)"
+MAJ_BMUSIC_THERAPY,511,0,may override successful completion of the requirements in 2(a) and 2(b).
+MAJ_BMUSIC_THERAPY,512,0,"For progression to Year 4 and for graduation, a minimum cumulative GPA of 7.00 in all Music courses, a minimum cumulative GPA of 5.00 is required in all Psychology courses, and a minimum overall GPA of 6.00 is required."
+MAJ_BMUSIC_THERAPY,513,0,"Normally, if a student receives a grade of 'unsatisfactory' in any Year 3 or Year 4 practicum, the student will not be permitted to continue in the program. If, at the advice of the music therapy faculty, a student in this situation is allowed to continue in the program, the student must complete an extra practicum with a grade of 'Satisfactory'."
+MAJ_BMUSIC_THERAPY,514,0,"Non-music minor: students may, in consultation with the department concerned, elect to organize their nonmusic electives to meet the requirements for a minor. Psychology courses required in the music therapy program may be counted towards the minor in psychology."
+MAJ_BMUSIC_THERAPY,515,0,"(Refer to regulations governing MINORS in the FACULTY OF ARTS, Faculty of Education, FACULTY OF SCIENCE, SCHOOL OF BUSINESS AND ECONOMICS - ECONOMICS DEPARTME NT and MARTIN LUTHER UNIVERSITY COLLEGE.)"
+MAJ_BMUSIC_THERAPY,516,0,"For students with prior university education, admission will be based on transcripts, an audition and an interview; the number of transfer credits will be determined by the faculty. A minimum of 10.0 credits must be completed at Wilfrid Laurier University."
+MAJ_BMUSIC_THERAPY,517,0,Failure to obtain the required standards in any year of the program will necessitate withdrawal from the program.
+MAJ_HBMUSIC,0,0,"The Honours Bachelor of Music program at Laurier offers a four-year honours degree, or a four-year honours degree with up to two areas of specialization (or concentration). Areas of specialization appear on the transcript."
+MAJ_HBMUSIC,1,0,"The Honours Bachelor of Music consists of 20.0 credits, of which at least 13.0 credits must be at the senior level. The program must include a minimum of 9.5 senior Music credits, but no more than 17.0 credits of Music courses."
+MAJ_HBMUSIC,2,0,MUST Courses: (1.5 credits - Musical Skills and Techniques - See Additional Note 2)
+MAJ_HBMUSIC,3,0,MUST100° or MUST101° MUST102° MUST201° MUST202° MUPS Courses: (2.5-3.0 credits - Applied Study)
+MAJ_HBMUSIC,4,0,"2.5-3.0 credits of MUPS courses on a major instrument, including 1.0 credit at the 100-level, 1.0 credit at the 200-level and 0.5 credit at the 300-level."
+MAJ_HBMUSIC,5,0,"Students may register for additional MUPS credits, however a maximum of 2.0 senior (200-level or above) MUPS credits may be applied toward an Honours BMus degree, unless graduating with a Specialization in Performance. Consult the BMus With Specialization pages of the Calendar for details."
+MAJ_HBMUSIC,6,0,MUEN Courses: (1.5 credits - Ensemble)
+MAJ_HBMUSIC,7,0,1.5 credits from MUENX11-X39 series courses. Keyboard majors may substitute one of MUST381 or MUST382 toward this requirement.
+MAJ_HBMUSIC,8,0,MUAC/MUCE Courses: (4.5 credits - Academic Studies or Community/Education)
+MAJ_HBMUSIC,9,0,"0.5 credit from MUAC212, MUAC222, MUCE201, MUCE203, MUCE221 2.0 credits, either Classical Stream (MUAC211, MUAC251, MUAC252, MUAC351) or Contemporary/Commercial Stream (MUAC221, MUAC271, MUAC272, MUAC371)"
+MAJ_HBMUSIC,10,0,Elective courses: (10 credits)
+MAJ_HBMUSIC,11,0,At least 3.0 additional Music credits at the senior level for a minimum of 9.5 senior level Music credits At least 3.0 credits from outside the Faculty of Music An additional 4.0 credits (unrestricted) to a minimum degree total of 20.0 credits. Students are reminded that they may apply no more than 7.0 junior (100-level) credits toward a Bachelor of Music degree.
+MAJ_HBMUSIC,12,0,"1.0 additional credits MUAC courses at the senior level (200-, 300-, or 400-level) (some of its courses are not in the course catalogue)"
+MAJ_HBA_CHRISTIANITY_INTERFAITH_DIALOGUE_AND_COMMUNITY_ENGAGEMENT,0,0,"We understand critical consciousness as the ongoing questioning and challenging of principles, learnings, and biases in the service of actively embracing diversity, engaging difference, and including marginalized realities and viewpoints. As we seek to understand life’s meaning and purpose, critical consciousness provides a deeper awareness of the world and one’s place in it by considering the widest breadth of voices and perspectives."
+MAJ_HBA_CHRISTIANITY_INTERFAITH_DIALOGUE_AND_COMMUNITY_ENGAGEMENT,1,0,"We understand humility as a genuine and visceral appreciation for and dependence on others and the earth. Humility is expressed through an active love for self, others, and the world, orienting individuals to hold themselves and the common good in sacred trust. A humble person is engaged in the world, lives for others, and acts with compassion for all creation."
+MAJ_HBA_CHRISTIANITY_INTERFAITH_DIALOGUE_AND_COMMUNITY_ENGAGEMENT,2,0,"We understand faithfulness as an existential orientation towards the sacred. Faithfulness is expressed in practices grounded in the hope that is within, rooted in one’s faith tradition, spiritual practice, or ethical system. In the context of Christianity, this is expressed in the love of God, self, and one’s neighbour."
+MAJ_HBA_CHRISTIANITY_INTERFAITH_DIALOGUE_AND_COMMUNITY_ENGAGEMENT,3,0,"The Honours Christianity, Interfaith Dialogue, and Community Engagement program consists of 20.0 credits, of which not more than 6.0 may be at the 100 level. The program must include at least 10.0 but no more than 12.0 credits in Christianity, Interfaith Dialogue, and Community Engagement."
+MAJ_HBA_CHRISTIANITY_INTERFAITH_DIALOGUE_AND_COMMUNITY_ENGAGEMENT,4,0,"GC304, GC401* In addition to the Christianity, Interfaith Dialogue, and Community Engagement course requirements above, students must also complete 1.0 credit in non-English language study. Language courses may be taken (a) at WLU, (b) at other recognized universities in Canada on a letter of permission or (c) abroad on a letter of permission and with the prior written consent of the Christianity, Interfaith Dialogue, and Community Engagement Program Director. Courses taught in English may not be counted as a substitute for this requirement. Christianity, Interfaith Dialogue, and Community Engagement Majors may count up to 1.0 credit of senior language study toward the senior Christianity, Interfaith Dialogue, and Community Engagement credit requirements for the degree. For Christianity, Interfaith Dialogue, and Community Engagement Majors who take 100 level language courses during Year 2, Year 3 or Year 4, and who have already accumulated 6.0 junior credits, these courses (up to a maximum of 1.0 credit) will not be counted toward the maximum 6.0 limit on 100 level credits. Students who are actively in the process of learning English as a second language in the course of their studies at Laurier may apply to have this language credit waived by the Christianity, Interfaith Dialogue, and Community Engagement Department."
+MAJ_HBA_CHRISTIANITY_INTERFAITH_DIALOGUE_AND_COMMUNITY_ENGAGEMENT,5,0,"Of the credits taken outside the Christianity, Interfaith Dialogue, and Community Engagement program at least 7.0 credits must be taken in courses from departments within the Faculty of Arts. At least 3.0 of these credits must be from courses at the 200 level or above which focus on understanding the student's own social and cultural context (for example, Canadian students must takes courses studying Canadian history, literature, politics, etc.). These courses should be selected in consultation with the program director after completing a statement of learning goals. The student is responsible for fulfilling all prerequisites for selected courses."
+MAJ_HBA_CHRISTIANITY_INTERFAITH_DIALOGUE_AND_COMMUNITY_ENGAGEMENT,6,0,"In addition, 2.0 additional credits may be taken in Christianity, Interfaith Dialogue, and Community Engagement or any other discipline. These courses should be selected in consultation with the program director."
+MAJ_HBA_CHRISTIANITY_INTERFAITH_DIALOGUE_AND_COMMUNITY_ENGAGEMENT,7,0,"It is recommended that each student undertake a Community Engagement Experience in a context other than the student's own native context. To apply for the GCE and enroll in GC398, students must be in either the honours or combined honours program, have completed at least 2.0 GC credits at the 200 level, and have attained at least a 7.00 (B-) average in their GC courses. Students who complete the GCE are expected to enroll in GC399, ""Post-Placement,"" in the following fall term."
+MAJ_HBA_LEADERSHIP,0,0,Student must complete all required courses (7.0 credits) plus a minimum of 3.0 optional OL credits.
+MAJ_HBA_LEADERSHIP,1,0,Required Courses: (7.0 credits)
+MAJ_HBA_LEADERSHIP,2,0,"One of: OL401 - Leadership Skills: Practice and Application OR OL485 - Expanding Leadership Potential Degree Program Electives: An additional 10.0 credits toward the degree total of 20.0 credits, only 6.0 of which can be at the 100 level"
+MAJ_HBA_CRIMINOLOGY,0,1,"2.0 required credits: CC100, CC102, CC210, and EN241"
+MAJ_HBA_CRIMINOLOGY,1,2,"1.0 required credit: CC/HS/OL233, and CC290 0.5 required credit: One of either CC/PD291, CC292, or LY205"
+MAJ_HBA_CRIMINOLOGY,2,3,"1.5 required credits: CC390, CC327, and CC328"
+MAJ_HBA_CRIMINOLOGY_AND_POLICING,0,0,"1.5 senior-level credit chosen from: PD301, PD302, PD303, PD304, PD305, PD306, CC312/HS312/PD312 0.5 400 level of PD chosen from: PD401, PD402, PD403, PD404 An additional 7.0 credits towards the degree total of 20.0 credits."
+MAJ_HBA_HEALTH_STUDIES,0,0,Required Health Studies Courses: (6.0 credits)
+MAJ_HBA_HEALTH_STUDIES,1,0,Degree Program Electives: An additional 9.5 credits toward the degree total of 20.0 credits.
+MAJ_HBA_HEALTH_STUDIES,500,0,Refer to the University Regulations chapter for progression and course regulations and the earlier section regarding Regulations for All Honours Programs.
+MAJ_HBA_HEALTH_STUDIES,501,0,Students completing the Honours Health Studies program are excluded from completing the Honours Health Management program.
+MAJ_HBARTS_AND_SCIENCE_IN_APPLIED_HEALTH_SCIENCES,0,0,"Students must complete all required courses Health Studies courses (9.0 credits), a minimum of 1.5 additional Health Studies credits and 2.0 additional Applied Health Sciences credits."
+MAJ_HBARTS_AND_SCIENCE_IN_APPLIED_HEALTH_SCIENCES,1,0,Required Courses: (9.0 credits)
+MAJ_HBARTS_AND_SCIENCE_IN_APPLIED_HEALTH_SCIENCES,2,0,"Plus 2.0 Additional Applied Health Sciences credits selected from the following CH202, CH250, HS103, HS206, HS304, HS308, HS315, HS326, HS333, HS334, HS340, HS409 Plus 1.5 Additional Health Studies credits selected from the following HS203, HS208, HS211, HS219, HS227, SOJE227, HS250, HS266, HS302, HS303, HS307, HS321, HS325, HS331, HS344, HS405, HS408, HS412"
+MAJ_HBARTS_AND_SCIENCE_IN_APPLIED_HEALTH_SCIENCES,500,0,"For progression and graduation, a minimum cumulative overall GPA of 6.0 is required."
+MAJ_HBARTS_AND_SCIENCE_IN_APPLIED_HEALTH_SCIENCES,501,0,"Students who successfully completed all credits of the program (20.0), but who cannot graduate because their GPA is insufficient, have the option of receiving a General Bachelor of Arts and Science degree if they have achieved a minimum cumulative overall GPA of 4.00."
+MAJ_HBARTS_AND_SCIENCE_IN_APPLIED_HEALTH_SCIENCES,502,0,Students in Honours Bachelor of Arts and Science in Applied Health Sciences are excluded from completing the Health Studies minor.
+MAJ_HBA_PSYCHOLOGY_FACULTY_OF_HUMAN_AND_SOCIAL_SCIENCES,0,1,(5.0 credits)
+MAJ_HBA_PSYCHOLOGY_FACULTY_OF_HUMAN_AND_SOCIAL_SCIENCES,1,2,(5.0 credits)
+MAJ_HBA_PSYCHOLOGY_FACULTY_OF_HUMAN_AND_SOCIAL_SCIENCES,2,2,PS270 or one of (PS275 or PS276)
+MAJ_HBA_PSYCHOLOGY_FACULTY_OF_HUMAN_AND_SOCIAL_SCIENCES,3,2,Either PS280 or PS282
+MAJ_HBA_PSYCHOLOGY_FACULTY_OF_HUMAN_AND_SOCIAL_SCIENCES,4,3,and 4 (5.0 credits in each year)
+MAJ_HBA_PSYCHOLOGY_FACULTY_OF_HUMAN_AND_SOCIAL_SCIENCES,5,3,"Any one of PS260, PS261, PS262, PS263, PS267, which was not taken in Year 2 PS270 if not taken in Year 2 One of (PS275 or PS276) if not taken in Year 2 PS280 if not taken in Year 2 PS282 if not taken in Year 2 At least two of PS365, PS366, PS373, PS377, PS378, PS379, PS381, PS383, PS389, PS398 (it is strongly recommended that one of these courses is completed during Year 3)"
+MAJ_HBA_PSYCHOLOGY_FACULTY_OF_HUMAN_AND_SOCIAL_SCIENCES,6,3,"1.0 credit of PS410, PS472, PS474, PS476, PS487, PS492*."
+MAJ_HBA_PSYCHOLOGY_FACULTY_OF_HUMAN_AND_SOCIAL_SCIENCES,500,0,"Program Requirements Progression into Year 2 requires a minimum GPA 5.00 in PS101 and PS102, and a minimum overall GPA of 4.00. Progression into subsequent years requires a minimum overall GPA of 4.00. Graduation requires a minimum GPA of 7.00 in Psychology courses, and a minimum 5.00 GPA overall."
+MAJ_HBA_PSYCHOLOGY_FACULTY_OF_HUMAN_AND_SOCIAL_SCIENCES,501,0,"Students are required to include a psychology-based community service-learning experience in their program. This can be accomplished by doing one of the following on-campus courses: PS282, PS283, PS379 or PS383."
+MAJ_HBA_PSYCHOLOGY_FACULTY_OF_HUMAN_AND_SOCIAL_SCIENCES,502,0,"Students in the Honours BA Psychology program may register for PS360, PS361, PS362, PS363, PS367, PS370, PS375, PS394, or PS395 only with a minimum 7.00 GPA in Psychology, a minimum overall 6.00 GPA and a grade of at least 4.00 in each of PS295 and PS296 or with permission of the department."
+MAJ_HBA_PSYCHOLOGY_FACULTY_OF_HUMAN_AND_SOCIAL_SCIENCES,503,0,Students are able to graduate in honours if they achieve a GPA of 5.00 overall and 7.00 in PS courses. Refer to the Graduation/Degree Regulations for an alternate graduation option if honours degree requirements are not met.
+MAJ_HBA_GAME_DESIGN_AND_DEVELOPMENT,0,0,"Any DD course at the 200-, 300-, or 400-level not listed above C. Degree Program Electives: An additional 7.5 credits toward the degree total of 20.0 credits."
+MAJ_HBA_GAME_DESIGN_AND_DEVELOPMENT,1,0,Critical Play (not in the course catalogue)
+MAJ_HBA_GAME_DESIGN_AND_DEVELOPMENT,2,0,Critical Game Design I (not in the course catalogue)
+MAJ_HBA_GAME_DESIGN_AND_DEVELOPMENT,3,0,Visual Design for Games (not in the course catalogue)
+MAJ_HBA_GAME_DESIGN_AND_DEVELOPMENT,4,0,Playful Programming (not in the course catalogue)
+MAJ_HBA_GAME_DESIGN_AND_DEVELOPMENT,5,0,Games as Art (not in the course catalogue)
+MAJ_HBA_GAME_DESIGN_AND_DEVELOPMENT,6,0,Introduction to Critical Game Studies (not in the course catalogue)
+MAJ_HBA_GAME_DESIGN_AND_DEVELOPMENT,7,0,Meaningful Interactions (not in the course catalogue)
+MAJ_HBA_GAME_DESIGN_AND_DEVELOPMENT,8,0,Critical Game Design II (not in the course catalogue)
+MAJ_HBA_GAME_DESIGN_AND_DEVELOPMENT,9,0,Web Game Development (not in the course catalogue)
+MAJ_HBA_GAME_DESIGN_AND_DEVELOPMENT,10,0,The Business of Game Development (not in the course catalogue)
+MAJ_HBA_GAME_DESIGN_AND_DEVELOPMENT,11,0,Ethics in Game Design (not in the course catalogue)
+MAJ_HBA_GAME_DESIGN_AND_DEVELOPMENT,12,0,Games for Change (not in the course catalogue)
+MAJ_HBA_GAME_DESIGN_AND_DEVELOPMENT,13,0,Environmental Storytelling (not in the course catalogue)
+MAJ_HBA_GAME_DESIGN_AND_DEVELOPMENT,14,0,Critical Game Design III (not in the course catalogue)
+MAJ_HBA_GAME_DESIGN_AND_DEVELOPMENT,15,0,Solo Critical Game Development (not in the course catalogue)
+MAJ_HBA_GAME_DESIGN_AND_DEVELOPMENT,16,0,Gamification and Game-Based Learning (not in the course catalogue)
+MAJ_HBA_GAME_DESIGN_AND_DEVELOPMENT,17,0,Capstone in Critical Game Design I (not in the course catalogue)
+MAJ_HBA_GAME_DESIGN_AND_DEVELOPMENT,18,0,Capstone in Critical Game Design II (not in the course catalogue)
+MAJ_HBA_GAME_DESIGN_AND_DEVELOPMENT,500,0,Program Note Refer to the University and course regulations and the earlier section regarding Regulations for All Honours Programs.
+MAJ_HBA_GAME_DESIGN_AND_DEVELOPMENT,501,0,Students who do not meet progression requirements will be placed in the General Bachelor of Arts without designation. Students who do not meet Honours progression requirements after completion of 15.0 credits and who meet graduation requirements for the General Bachelor of Arts Degree without designation may choose to graduate from the Faculty of Human and Social Sciences with the General Bachelor of Arts Degree without designation.
+MAJ_HBA_GAME_DESIGN_AND_DEVELOPMENT,502,0,Students must achieve a 5.0 (C) overall and an Honours GPA of 7.00 (B-) in the Game Design and Development program in order to graduate with the Honours Bachelor of Arts in Game Design and Development degree.
+MAJ_HBA_GAME_DESIGN_AND_DEVELOPMENT,503,0,Top Program Note OL140 is strongly recommended as preparation for OL224.
+MAJ_HBA_GAME_DESIGN_AND_DEVELOPMENT,504,0,In-Person Hybrid program Top
+MAJ_HBA_POLICING,0,0,than 7.0 credits may be at the 100.
+MAJ_HBA_POLICING,1,0,"Program Requirements: 10.0 credits The program requires 10.0 Laurier Policing (PD) credits, (including a 0.5-credit of prerequisites). A 0.5-credit of the PD courses listed below must be successfully completed before enrolling in additional PD courses:"
+MAJ_HBA_POLICING,2,0,Degree Program Electives: An additional 10.0 credits toward the degree total of 20.0 credits.
+MAJ_HBA_POLICING,3,0,"An additional 9.0 credits are required from the following PD courses, as well as (some of its courses are not in the course catalogue)"
+MAJ_HBA_PUBLIC_SAFETY,0,0,Required Courses: (10.0 credits)
+MAJ_HBA_PUBLIC_SAFETY,1,0,An additional 10.0 credits for the degree total of 20.0 credits
+MAJ_HBA_MULTIDISCIPLINARY_STUDIES_FACULTY_OF_HUMAN_AND_SOCIAL_SCIENCES,0,0,"The Honours BA Multidisciplinary Studies program consists of 20.0 credits, of which no more than 7.0 credits may be at the 100-level."
+MAJ_HBA_MULTIDISCIPLINARY_STUDIES_FACULTY_OF_HUMAN_AND_SOCIAL_SCIENCES,1,0,A minimum of 9.0 senior credits in courses offered by the Faculty of Arts and the Faculty of Human and Social Sciences (See Note 6: “Subjects of Major Discipline”)
+MAJ_HBA_MULTIDISCIPLINARY_STUDIES_FACULTY_OF_HUMAN_AND_SOCIAL_SCIENCES,2,0,A minimum of 3.0 credits at the 300- or 400-level (including AF495)
+MAJ_HBA_MULTIDISCIPLINARY_STUDIES_FACULTY_OF_HUMAN_AND_SOCIAL_SCIENCES,3,0,Completion of a minor or option AF495 (not in the course catalogue)
+MAJ_HBA_MULTIDISCIPLINARY_STUDIES_FACULTY_OF_HUMAN_AND_SOCIAL_SCIENCES,500,0,Progression requires a minimum 4.0 overall GPA.
+MAJ_HBA_MULTIDISCIPLINARY_STUDIES_FACULTY_OF_HUMAN_AND_SOCIAL_SCIENCES,501,0,Students are able to graduate in honours if they achieve a GPA of 5.00 overall and 7.00 in all courses offered by the Faculty of Arts and the Faculty of Human and Social Sciences. Refer to the Graduation/Degree Regulations for an alternate graduation option if honours degree requirements are not met.
+MAJ_HBA_MULTIDISCIPLINARY_STUDIES_FACULTY_OF_HUMAN_AND_SOCIAL_SCIENCES,502,0,"Students are eligible for a maximum of two Minors/Options, in accordance with Faculty Regulations."
+MAJ_HBA_MULTIDISCIPLINARY_STUDIES_FACULTY_OF_HUMAN_AND_SOCIAL_SCIENCES,503,0,"Students may only complete a maximum of 4.0 credits in Business (BU), Business Technology Management (MB), or Entrepreneurship (ENTR)"
+MAJ_HBA_MULTIDISCIPLINARY_STUDIES_FACULTY_OF_HUMAN_AND_SOCIAL_SCIENCES,504,0,Program is offered at Waterloo and Brantford campuses. Courses may also be completed online.
+MAJ_HBA_MULTIDISCIPLINARY_STUDIES_FACULTY_OF_HUMAN_AND_SOCIAL_SCIENCES,505,0,"Subjects of Major discipline are defined as all courses taken in: Anthropology (AN), Arabic (AB), Archaeology and Heritage Studies (AR), Communication Studies (CS), Criminology (CC), Cultural Studies (KS), Digital Humanities (DH), English (EN), Faculty of Arts (AF), Film Studies (FS), French (FR), Game Design and Development (DD), German (GM), Gladue Principles (ISHS200*), Global Crime and Justice (UNDC), Global Studies (GS), Health Studies (HS), History (HI), History and Philosophy of Science (HP), Italian (IT), Languages and Literatures (LL), Leadership (OL), Medieval and Medievalism Studies (ML), Muslim Studies (MZ), North American Studies (NO), Philosophy (PP), Policing (PD), Political Science (PO), Psychology (PS), Public Safety (SAFE), Religion and Culture (RE), Social Entrepreneurship (SE), Sociology (SY), Spanish (SP), Women and Gender Studies (WS), and Interdisciplinary Courses (UU)."
+MAJ_HBSOCIAL_WORK_FOUR_YEAR_PROGRAM,0,1,SK111(fall)
+MAJ_HBSOCIAL_WORK_FOUR_YEAR_PROGRAM,1,1,SK121(winter)
+MAJ_HBSOCIAL_WORK_FOUR_YEAR_PROGRAM,2,1,1.0 credit selected from 100-level credits 5.0 credits
+MAJ_HBSOCIAL_WORK_FOUR_YEAR_PROGRAM,3,2,"SK221, SK223, SK224, 0.5 senior ID credit 5.0 credits"
+MAJ_HBSOCIAL_WORK_FOUR_YEAR_PROGRAM,4,3,SK311 (fall)
+MAJ_HBSOCIAL_WORK_FOUR_YEAR_PROGRAM,5,3,SK313 (fall)
+MAJ_HBSOCIAL_WORK_FOUR_YEAR_PROGRAM,6,3,SK314 (fall)
+MAJ_HBSOCIAL_WORK_FOUR_YEAR_PROGRAM,7,3,SK315 (fall)
+MAJ_HBSOCIAL_WORK_FOUR_YEAR_PROGRAM,8,3,SK320 (winter)
+MAJ_HBSOCIAL_WORK_FOUR_YEAR_PROGRAM,9,3,SK321 (winter)
+MAJ_HBSOCIAL_WORK_FOUR_YEAR_PROGRAM,10,3,"SK399‡ (winter, 1.5 credits)"
+MAJ_HBSOCIAL_WORK_FOUR_YEAR_PROGRAM,11,3,5.0 credits
+MAJ_HBSOCIAL_WORK_FOUR_YEAR_PROGRAM,12,4,1.5 additional 400 level SK credits SK499‡ (fall 1.5 credits)
+MAJ_HBSOCIAL_WORK_FOUR_YEAR_PROGRAM,13,4,5.0 credits
+MAJ_HBSOCIAL_WORK_FOUR_YEAR_PROGRAM,14,2,SK210 (not in the course catalogue)
+MAJ_HBSOCIAL_WORK_FOUR_YEAR_PROGRAM,15,2,SK211 (not in the course catalogue)
+MAJ_HBSOCIAL_WORK_FOUR_YEAR_PROGRAM,16,2,SK212 (not in the course catalogue)
+MAJ_HBSOCIAL_WORK_FOUR_YEAR_PROGRAM,500,0,Probation Alternate Graduation Option Progression and Graduation requirements Four-Year BSW Program Structure Year Courses Credit total Not all 400 level SK courses will be offered every term.
+MAJ_HBSOCIAL_WORK_FOUR_YEAR_PROGRAM,501,0,Students may request to complete SK399‡ & SK499‡ placement courses in the Spring term; course codes to register are approved by the BSW program administrator upon approval.
+MAJ_HBSOCIAL_WORK_FOUR_YEAR_PROGRAM,502,0,"Majors, Minors and Options: No other majors can be combined with the BSW. Minors and options are permitted."
+MAJ_HBSOCIAL_WORK_FOUR_YEAR_PROGRAM,503,0,Top Probation Refer to the Academic Regulations section of the Undergraduate University Top Alternate Graduation Option BSW students who do not meet Bachelor of Social Work GPA graduation requirements would be eligible to graduate from a Laurier Brantford faculty with a General BA without designation.
+MAJ_HBSOCIAL_WORK_FOUR_YEAR_PROGRAM,504,0,"Top Progression and Graduation requirements Progression is assessed at every 4.0 credit attempts. To progress, a student must have a minimum cumulative GPA of 7.0 in all Social Work (SK) courses, and a minimum cumulative GPA of 5.0 in all non-Social Work courses. Graduation requires a minimum GPA of 7.0 in all Social Work (SK) courses, and a minimum GPA of 5.0 in all non-Social Work courses."
+MAJ_HBSOCIAL_WORK_FOUR_YEAR_PROGRAM,505,0,"Before progression to Field Placement (SK399‡), all required pre-field placement Year 3 Social Work courses (SK313, SK314, SK315) must be completed with a minimum grade of 7.0 (B-) in each course."
+MAJ_HBSOCIAL_WORK_FOUR_YEAR_PROGRAM,506,0,Students must successfully pass SK399‡ - Field 1 (360 hrs in 12 wks) in order to progress to SK499‡.
+MAJ_HBSOCIAL_WORK_FOUR_YEAR_PROGRAM,507,0,Course repeats may not exceed a maximum of 2.0 credits for the duration of the program (including Year 1).
+MAJ_HBA_PUBLIC_SAFETY_AND_LEADERSHIP,0,0,Required Leadership courses: (7.0 credits)
+MAJ_HBA_PUBLIC_SAFETY_AND_LEADERSHIP,1,0,An additional 5.0 Leadership (OL) credits Required Public Safety courses: (7.0 credits)
+MAJ_HBA_PUBLIC_SAFETY_AND_LEADERSHIP,2,0,An additional 3.5 Public Safety (SAFE or PD) credits Ad additional 6.0 credits toward the degree total of 20.0 credits.

@@ -13,6 +13,7 @@ import androidx.core.view.WindowInsetsCompat;
 import com.example.laurierpathway.R;
 import com.example.laurierpathway.ui.dashboard.DashboardActivity;
 import com.example.laurierpathway.ui.explore.ExploreActivity;
+import com.example.laurierpathway.ui.planner.ProgramPickerActivity;
 import com.example.laurierpathway.ui.quiz.QuizActivity;
 
 public final class BottomNavHelper {
@@ -20,6 +21,7 @@ public final class BottomNavHelper {
     public static final int TAB_HOME    = 0;
     public static final int TAB_EXPLORE = 1;
     public static final int TAB_QUIZ    = 2;
+    public static final int TAB_PLANNER = 3;
 
     private BottomNavHelper() {}
 
@@ -46,6 +48,8 @@ public final class BottomNavHelper {
         TextView labelHome = activity.findViewById(R.id.nav_label_home);
         TextView labelExplore = activity.findViewById(R.id.nav_label_explore);
         TextView labelQuiz = activity.findViewById(R.id.nav_label_quiz);
+        View tabPlanner = activity.findViewById(R.id.nav_tab_planner);
+        TextView labelPlanner = activity.findViewById(R.id.nav_label_planner);
 
         if (tabHome == null || tabExplore == null || tabQuiz == null) {
             return;
@@ -62,6 +66,9 @@ public final class BottomNavHelper {
         }
         if (labelQuiz != null) {
             labelQuiz.setTextColor(activeTab == TAB_QUIZ ? activeColor : inactiveColor);
+        }
+        if (labelPlanner != null) {
+            labelPlanner.setTextColor(activeTab == TAB_PLANNER ? activeColor : inactiveColor);
         }
 
         tabHome.setOnClickListener(v -> {
@@ -81,6 +88,15 @@ public final class BottomNavHelper {
                 navigateWithoutStackThrashing(activity, QuizActivity.class);
             }
         });
+
+        // The Degree Path Planner, reachable without taking the quiz first.
+        if (tabPlanner != null) {
+            tabPlanner.setOnClickListener(v -> {
+                if (activeTab != TAB_PLANNER) {
+                    navigateWithoutStackThrashing(activity, ProgramPickerActivity.class);
+                }
+            });
+        }
     }
 
     private static void navigateWithoutStackThrashing(Activity current, Class<? extends Activity> target) {

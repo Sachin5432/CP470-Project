@@ -19,17 +19,19 @@ import java.util.Set;
  * <p><b>How the matching works, in three steps.</b>
  *
  * <ol>
- *   <li><b>Total each tag.</b> The student answers 8 activity items per tag on a 0-4 scale
- *       (0 = strongly dislike, 4 = strongly like). Adding up one tag's 8 responses gives an
- *       interest score of 0..32 for that tag.</li>
+ *   <li><b>Score each tag 0-100.</b> Every one of the 25 items feeds one interest tag and is
+ *       answered 0-4 (subject strength: struggled .. one of my best; activity: strongly
+ *       dislike .. strongly like). A tag's score is the points it earned as a percentage of
+ *       the points it could have earned:
+ *       <pre>tag% = round(100 * sum(responses for the tag) / (scoredItems * 4))</pre>
+ *       A subject marked "didn't take it" is left out of both sums, so not having taken
+ *       Philosophy neither helps nor hurts ARTS. Tags have different item counts (ARTS has
+ *       five, TECH three), which is why this step works in percentages.</li>
  *   <li><b>Score each program.</b> A program lists the tags it covers, e.g. "TECH,DATA".
- *       Its match is the student's average interest across those tags, as a percentage of
- *       the maximum:
- *       <pre>match% = round(100 * sum(interest in the program's tags) / (tagCount * 32))</pre>
- *       In plain English: <i>of the subjects this program covers, how interested is the
- *       student on average?</i> Dividing by the number of tags is what makes a one-tag
- *       program comparable with a three-tag one.</li>
- *   <li><b>Sort.</b> Highest match first. Ties break on the student's interest in the
+ *       Its match is the average of those tag scores:
+ *       <pre>match% = round(sum(tag% for the program's tags) / tagCount)</pre>
+ *       Averaging is what makes a one-tag program comparable with a three-tag one.</li>
+ *   <li><b>Sort.</b> Highest match first. Ties break on the student's score for the
  *       program's <i>first</i> tag, then alphabetically by programId - so the ordering is
  *       fully deterministic and the unit tests can rely on it.</li>
  * </ol>
@@ -40,37 +42,52 @@ import java.util.Set;
  * <p><b>Known limitation</b> (documented rather than worked around): programs that list the
  * same set of tags score identically and are separated only by the alphabetical tie-break.
  * The quiz identifies the <i>field</i> a student fits, not the single best program inside
- * that field. That is the accepted cost of keeping the logic to three explainable steps.
+ * that field.
+ *
+ * <p>All rounding is integer half-up, so results are exact and platform-independent.
  *
  * <p>Pure Java - no Android imports - so this whole class runs under plain JUnit.
  */
 public final class QuizScorer {
 
-    public static final int ITEM_COUNT  = QuizQuestionBank.TOTAL_ITEMS;              // 56
-    public static final int MAX_PER_TAG = QuizQuestionBank.ITEMS_PER_TAG
-                                        * QuizQuestionBank.MAX_RESPONSE;             // 32
+    public static final int ITEM_COUNT = QuizQuestionBank.TOTAL_ITEMS;   // 25
 
     private QuizScorer() {}
+
+    /** round(100 * num / den), half-up, for non-negative ints. den must be positive. */
+    private static int percent(int num, int den) {
+        return (200 * num + den) / (2 * den);
+    }
 
     // ---------------------------------------------------------------- step 1
 
     /**
-     * Step 1: total the student's responses for each tag.
+     * Step 1: score each tag 0..100 from the student's responses.
      *
-     * @param responses length-56 array, each value 0..4, indexed by {@code Item.id}
-     * @return tag to interest score (0..32), iteration order matching
-     *         {@link QuizQuestionBank#TAG_ORDER}
+     * @param responses length-25 array indexed by {@code Item.id}. Each value is 0..4, or
+     *                  {@link QuizQuestionBank#NOT_TAKEN} on a subject item
+     * @return tag to score (0..100), iteration order matching {@link QuizQuestionBank#TAG_ORDER}
      * @throws IllegalArgumentException if responses is null, the wrong length, or holds a
-     *         value outside 0..4
+     *         value the item does not accept (including UNANSWERED)
      */
     public static Map<String, Integer> toInterest(int[] responses) {
         validate(responses);
-        Map<String, Integer> interest = new LinkedHashMap<>();
+        Map<String, Integer> points = new LinkedHashMap<>();
+        Map<String, Integer> possible = new LinkedHashMap<>();
         for (String tag : QuizQuestionBank.TAG_ORDER) {
-            interest.put(tag, 0);
+            points.put(tag, 0);
+            possible.put(tag, 0);
         }
         for (QuizQuestionBank.Item item : QuizQuestionBank.allItems()) {
-            interest.put(item.tag, interest.get(item.tag) + responses[item.id]);
+            int r = responses[item.id];
+            if (r == QuizQuestionBank.NOT_TAKEN) continue;     // not scored at all
+            points.put(item.tag, points.get(item.tag) + r);
+            possible.put(item.tag, possible.get(item.tag) + QuizQuestionBank.MAX_RESPONSE);
+        }
+        Map<String, Integer> interest = new LinkedHashMap<>();
+        for (String tag : QuizQuestionBank.TAG_ORDER) {
+            int max = possible.get(tag);
+            interest.put(tag, max == 0 ? 0 : percent(points.get(tag), max));
         }
         return interest;
     }
@@ -83,12 +100,11 @@ public final class QuizScorer {
             throw new IllegalArgumentException(
                     "responses must have length " + ITEM_COUNT + " but was " + responses.length);
         }
-        for (int i = 0; i < responses.length; i++) {
-            int r = responses[i];
-            if (r < QuizQuestionBank.MIN_RESPONSE || r > QuizQuestionBank.MAX_RESPONSE) {
-                throw new IllegalArgumentException("response at index " + i + " was " + r
-                        + ", must be " + QuizQuestionBank.MIN_RESPONSE
-                        + ".." + QuizQuestionBank.MAX_RESPONSE);
+        for (QuizQuestionBank.Item item : QuizQuestionBank.allItems()) {
+            int r = responses[item.id];
+            if (!item.accepts(r)) {
+                throw new IllegalArgumentException("response for item " + item.id + " ("
+                        + item.kind + ") was " + r);
             }
         }
     }
@@ -124,9 +140,7 @@ public final class QuizScorer {
             Integer v = interest.get(tag);
             if (v != null) sum += v;
         }
-        int max = tags.size() * MAX_PER_TAG;
-        if (max <= 0) return 0;
-        return Math.round(100f * sum / max);
+        return (2 * sum + tags.size()) / (2 * tags.size());   // round(sum / n), half-up
     }
 
     /** Step 2 straight from raw responses. */
@@ -268,11 +282,30 @@ public final class QuizScorer {
         return new ArrayList<>(tags.subList(0, limit));
     }
 
-    /** Convenience for the UI: a tag's interest as a percentage of 32. */
+    /** Convenience for the UI: a tag's 0..100 score from an interest map. */
     public static int tagPercent(Map<String, Integer> interest, String tag) {
         if (interest == null) return 0;
         Integer v = interest.get(tag);
-        if (v == null) return 0;
-        return Math.round(100f * v / MAX_PER_TAG);
+        return v == null ? 0 : v;
+    }
+
+    /**
+     * The subjects the student rated Strong (3) or better, strongest first, ties in quiz
+     * order. Shown on the results screen so the student sees their own record reflected.
+     */
+    public static List<String> strongSubjects(int[] responses, int limit) {
+        validate(responses);
+        List<String> out = new ArrayList<>();
+        if (limit <= 0) return out;
+        for (int level = QuizQuestionBank.MAX_RESPONSE; level >= 3; level--) {
+            for (QuizQuestionBank.Item item
+                    : QuizQuestionBank.itemsOfKind(QuizQuestionBank.Kind.SUBJECT)) {
+                if (responses[item.id] == level) {
+                    out.add(item.text);
+                    if (out.size() == limit) return out;
+                }
+            }
+        }
+        return out;
     }
 }

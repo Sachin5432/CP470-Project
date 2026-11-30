@@ -92,12 +92,14 @@ public final class CourseTagMap {
         m.put("KS",   ARTS + "," + DESIGN);
         m.put("CS",   ARTS + "," + DESIGN);
         m.put("MX",   ARTS + "," + DESIGN);
+        m.put("DMJN", ARTS + "," + DESIGN);   // Digital Media and Journalism, as MX
         m.put("YC",   ARTS + "," + HEALTH);
         m.put("PD",   ARTS + "," + HEALTH);
         m.put("SAFE", ARTS + "," + TECH);
         m.put("UU",   ARTS + "," + HEALTH);
         // Music
         m.put("MU",   ARTS);
+        m.put("MUMI", ARTS);                  // Music minor courses
         m.put("MUAC", ARTS);
         m.put("MUCE", ARTS);
         m.put("MUCP", ARTS);

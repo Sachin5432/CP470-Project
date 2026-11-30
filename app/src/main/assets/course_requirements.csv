@@ -1,0 +1,2292 @@
+courseCode,prerequisites,corequisites,exclusions
+AN100,,,AN101.
+AN200,AN100 or AN226 or AN228,,
+AN201,,,
+AN202,,,
+AN210,,,
+AN211,,,
+AN224,,,
+AN226,,,AN110
+AN228,,,AN120
+AN229,,,AN329
+AN232,,,
+AN237,,,"AN337, GS337."
+AN238,Registration Status: Year 3 or Year 4,,AN349
+AN239,,,AN232G
+AN241,"One of AN100, AN110 or AN120 (or the former AN101).",,AN232b.
+AN242,,,
+AN243,,,
+AN244,Registration Status: Year 3 or Year 4,,"AN221, AN341"
+AN245,Registration Status: Year 3 or Year 4,,AN324
+AN261,,,AN461
+AN300,Registration Status: Year 3 or Year 4,,AN410.
+AN307,,,
+AN312,Registration Status: Year 3 or Year 4,,
+AN314,"AN100, AN110 or AN120, or by permission of instructor",,AN307U.
+AN316,"One of AN100, AN110, or AN120 (or the former AN101).",,
+AN322,Registration Status: Year 3 or Year 4,,
+AN326,Registration Status: Year 3 or Year 4,,
+AN327,Registration Status: Year 3 or Year 4,,
+AN328,Registration Status: Year 3 or Year 4,,
+AN333,,,
+AN334,Registration Status: Year 3 or Year 4,,"AN213, AN323."
+AN336,Registration Status: Year 3 or Year 4,,
+AN340,Registration Status: Year 3 or Year 4,,
+AN342,Registration Status: Year 3 or Year 4,,
+AN343,Registration Status: Year 3 or Year 4,,AN307p.
+AN344,Registration Status: Year 3 or Year 4,,
+AN345,Registration Status: Year 3 or Year 4,,AN307r.
+AN346,Registration Status: Year 3 or Year 4,,
+AN347,Registration Status: Year 3 or Year 4,,
+AN348,Registration Status: Year 3 or Year 4,,
+AN350,Registration Status: Year 3 or Year 4,,AN307T
+AN351,,,RE350
+AN355,,,
+AN356,Registration Status: Year 3 or Year 4,,AN456
+AN365,Registration Status: Year 3 or Year 4,,"AN458d, AN465."
+AN450,AN200.,,
+AN452,"AN300, AN450 and one of the following: AN100, AN110, AN120 (or the former AN101). An equivalent methods course in another program may count as AN300 after consultation with the undergraduate advisor.",,AN400
+AN455,Registration status: Year 3 or Year 4 Honours Anthropology.,,
+AN458,Registration Status: Year 4,,
+AN467,Registration Status: Year 4,,
+AN491,AN300 (or AN410); registration status: Year 4 Honours Anthropology and permission of department; must have B+ standing in AN.,,
+AR101,,,AR100*.
+AR102,,,AR100*.
+AR104,,,CL101.
+AR105,,,CL102.
+AR201,,,"CL204, CL205."
+AR203,,,"AN102, AR103."
+AR205,,,"AR305, NE205."
+AR216,,,"CL216, KP216."
+AR217,"AR101, AR102.",,
+AR219,Permission of the department.,,AR306*.
+AR221,,,"AR214, AR215, CL214, CL215."
+AR222,,,"AN240/AR240, AN241, AR235."
+AR225,,,"CL225, HI225."
+AR226,,,"CL226, HI226."
+AR228,,,AR390I.
+AR229,,,
+AR230,,,AR290A
+AR246,,,
+AR250,,,
+AR252,,,
+AR290,,,
+AR332,,,"CL332, NE332."
+AR333,,,CL390D.
+AR336,"AR101, AR102.",,
+AR337,,,
+AR338,,,
+AR341,AR101 and AR102,,
+AR342,,,AR345*.
+AR344,"AR101, AR102.",,AR244.
+AR364,,,
+AR370,,,AR220.
+AR371,,,"AR421, AR390b."
+AR372,,,AR390c.
+AR373,AR370,,
+AR380,"AR101, AR102; permission of the department.",,
+AR382,"AR101, AR102; Permission of Department",,
+AR390,,,
+AR440,Registration status: Year 3 or Year 4 Archaeology.,,
+AR452,AR219 * and permission of the department.,,
+AR460,"AR101, AR102.",,AR360.
+AR462,AR219 * and AR460 (AR360) or permission of the department.,,"AN460*, AR460*, CL462, NE462."
+BI110,"At least one of OAC or Grade 12U Biology, Chemistry, or Physics (OAC or Grade 12U Biology is strongly recommended).",,SC100.
+BI111,"At least one of OAC or Grade 12U Biology, Chemistry, or Physics (OAC or Grade 12U Biology recommended); or BI110.",,
+BI196,Registration status: Year 1 or Year 2,BI110 or BI111,BI296
+BI206,BI111,,"BI301, BI409"
+BI226,BI111,,HS206
+BI236,BI110 and BI111.,,
+BI256,BI111.,,
+BI266,BI111.,,
+BI276,BI110 and BI111.,,
+BI300,BI256 or BI266 (CH111 and a statistics course are recommended).,,
+BI302,BI226.,,
+BI303,BI206,,
+BI305,BI236 (BI338 is recommended).,,BI401
+BI306,BI206,,"BI301, BI409"
+BI307,"BI206; one of (CH111, 131, GG101)",WASC302 strongly recommended,
+BI308,"BI206, BI256 and one of (BI393, GESC258, ST231, ST260); OR two of (PS260, PS261, PS262, PS263, PS269) and PS296.",,
+BI309,BI206 or BI301; a statistics course is recommended.,,
+BI317,BI236,,"HE303, HE434, BI417, HE440G"
+BI326,"BI393 or ST231 (or equivalent), AND one of BI226 or BI236 or registration status: Year 3 or Year 4 of the Honours BSc Biochemistry and Biotechnology program.",,BI402
+BI330,"One of BI236, BI256, HN204, HN210.",,
+BI336,BI226; BI236 or co-requisite,One of CH354 or CH356,BI338
+BI341,"BI226, BI236, BI276",,CH341
+BI349,BI236. (BI338 strongly recommended.),,BI436.
+BI356,BI256,,BI396Z
+BI358,BI256.,,BI396Y
+BI359,BI256.,,BI396s.
+BI363,BI266.,,
+BI366,"BI226, BI236, BI266",,BI396X
+BI367,BI266.,,
+BI368,BI266,,
+BI369,BI266.,,
+BI374,BI276 and either BI226 or BI236. (CH111 is recommended.),,
+BI376,BI276.,,BI396R.
+BI390,"Registration status: an Honours Biology program, Honours Environmental Science, or Honours Water Science and Environmental Health; prior completion of at least 10.0 credits; and permission of the department.",,
+BI391,"Registration status: any Honours Biology program, prior completion of at least 10.0 credits and permission of the department.",,
+BI392,BI390 and permission of the department.,,
+BI393,Prior completion of at least 2.0 credits of senior BI; ST231 or PS296 are recommended.,,HS324.
+BI394,"Any Honours Biology Program, prior completion of at least 10.0 credits and permission of the department.",,
+BI396,"BI111, completion of at least 1.0 senior credit in biology, permission of the department.",,
+BI400,BI300 or WASC302 or BI306,,WASC402
+BI405,BI301 or BI306 (BI309 and a statistics course are recommended),,
+BI407,"BI308 or one of PS360, PS361, PS362, PS363.",,
+BI416,,,
+BI426,BI226.,,
+BI431,"PC141 and one of BI338, BI358 or BI368.",,
+BI439,BI330. (BI338 strongly recommended.),,
+BI441,BI341 (OR BI338 or BI346 or CH351),,
+BI449,BI256.,,
+BI451,BI256. BI358 strongly recommended.,,
+BI456,BI358.,,
+BI458,BI256 and either BI306 or BI301.,,
+BI459,"One of BI256, (BI216/HE211), HN220 / KP222 or KP220.",,
+BI463,BI368 or BI369.,,"BI365, BI396J."
+BI464,BI266.,,
+BI468,BI266.,,
+BI470,,,
+BI475,BI374 or (BI206 and BI276),BI309 is strongly recommended.,
+BI476,BI374.,,
+BI484,BI256.,,"HE440H, HS308."
+BI488,BI256.,,
+BI491,Registration Status: Year 3 or Year 4 in an Honours Biology Major,,BI496C
+BI495,Registration status: Year 4 Honours Biology and permission of both the department and the instructor.,,
+BI496,"BI111 (or BI100*), completion of at least 3.0 senior credits in biology, permission of the department",,
+BI499,"Registration status: Year 4 in an Honours Biology, Water Science and Environmental Health, or Environmental Science program; permission of the department.",,
+BU111,,,MB105
+BU121,,,
+BU127,,,"BU227, MB207."
+BU205,,,"BU255, EC205, EC255, EC285, ST260."
+BU223,"BU111, BU127, and BU205 (or EC205), or EC285, or any of ST230, ST231, ST260, PS296, SY382, (or a program-specific equivalent).",,"Honours BBA program, BU283, MB307. Students may not take BU223 following the completion of BU283. If taken in that order, credit will be lost for BU283."
+BU225,"One of: BU205 (or EC205), EC285, MA141, PS296, ST230, ST231, ST260, SY382 or equivalent.",,"BU375, Honours BBA program, MB305, Honours BTM (Brantford) program. Students may not take BU225 following the completion of BU375. If taken in that order, credit will be lost for BU375."
+BU231,,,MB237.
+BU233,,,Honours BBA (Bachelor of Business Administration) and BBTM (Bachelor of Business Technology Management) programs.
+BU247,"BU127, (formerly BU227).",,MB217.
+BU252,BU111.,,"MB202, BU352"
+BU255,MA103 or MA129 (or permission of the instructor). Restricted to Honours BBA students.,,"BBA/BMATH program, BU205, EC205, EC255, EC285, MB235, ST260."
+BU275,EC255 or BU255 (or ST260). Restricted to Honours BBA students.,,"BBA/BMATH and BBA/BCS (UW) programs, CO250 (UW)."
+BU283,"BU127, EC120 and EC140.","One of the following courses: BU205, BU255, or EC285.","BU383, MB307."
+BU288,BU111,,"MSCI 211(UW), PS284, OL140, OL224."
+BU301,,,ENTR200
+BU321,BU111,BU352 or BU252,BU461r.
+BU331,"One of: BU301, SC200, SE200, MU200, ENTR200",,ENTR300
+BU351,BU231,,BU461Z
+BU353,BU393 or EC370.,,
+BU354,BU111 or MB105,,PS284.
+BU357,BU127.,,
+BU362,BU352 or BU252,,
+BU375,CO 250 (UW) and STAT 231 (UW) or BU275.,,"MB305, BU385, BU395."
+BU381,BU283. Students in Honours BBA or Honours BA Economics and Accounting.,,"MB486, BU481"
+BU387,"BU127 and BU247 or equivalent, or one credit in financial accounting.",,
+BU393,BU283 (or BU383).,,
+BU397,BU387.,,
+BU398,BU288.,,MB335.
+BU400,BU393 and EC260 or EC270,,
+BU401,Permission of the instructor. Application and interview required.,,BU461u
+BU403,BU393 and EC260 or EC270,,
+BU405,BU375 (or BU395).,,
+BU408,BU354.,,
+BU409,BU362.,,BU492h.
+BU410,BU400 or permission of the instructor.,,
+BU411,BU398.,,
+BU412,BU362.,,
+BU413,BU393.,,
+BU414,BU354.,,
+BU415,,Registration status: Year 4 standing in the Honours BBA program.,"BU486; MB425; CompSci 330, CompSci 490 (University of Waterloo)."
+BU416,BU393.,,
+BU418,BU354.,,
+BU419,Registration status: Year 4 or Year 5.,BU353.,BU493q.
+BU421,BU288.,BU354.,BU428.
+BU422,"BU362 and one of: BU205 (EC205), BU255 (EC255), EC285, ST260 or STAT 231 (UW).",,
+BU423,BU393.,,ACTSC 446 (UW).
+BU425,"One of: BU275, EC295, ST230, ST260, CO 250 (UW), STAT 230 (UW).",,BU495q.
+BU429,BU393.,BU353.,
+BU430,BU393 and EC260 or EC270,,
+BU431,BU252 and BU354,,BU461x
+BU432,BU362.,,
+BU433,BU393 and EC250 or EC290,,
+BU435,BU375 (or BU395).,,
+BU441,ENTR300 or BU331,,ENTR301
+BU442,BU362.,BU432.,BU492j.
+BU443,BU393 and EC260 or EC270,,
+BU445,BU375 (or BU395).,,
+BU448,BU354.,,
+BU449,"BU393, EC260 or EC270",,
+BU451,BU231.,,
+BU452,BU362.,,
+BU453,BU393 and EC260 or EC270,,
+BU455,BU375 (or BU395).,,
+BU459,BU362.,,BU492k.
+BU460,"BU393 and EC260 or EC270. Enrolment requires an application and interview process. Selection is competitive based on grades, aptitude and experience.",BU403.,
+BU461,Permission of the department.,,
+BU462,BU362.,,
+BU463,BU393 and EC260 or EC270,,
+BU464,BU288 and BU354.,,
+BU466,BU357.,,
+BU467,"BU247, BU255 (or ED255) or EC285 or ST260 or STAT 231 (UW), and BU375 or EC295.",,
+BU468,"BU288 or BU388, BU398 (or permission of the instructor).",,MB335.
+BU469,BU362 or permission of the instructor.,,
+BU470,(BU252 or BU352) and BU362.,,
+BU472,BU362.,,
+BU473,BU393 and EC260 or EC270,,
+BU474,BU398.,,
+BU477,BU397.,,
+BU479,BU362.,,BU492g.
+BU480,"Approval by the Associate Dean of Business: Academic Programs, the BBA director and approval of the topic by the appropriate area co-ordinator.",Year 4 standing in the Honours BBA program and permission of the instructor.,
+BU482,BU362.,,
+BU483,BU393.,,
+BU485,BU375 (or BU395).,,
+BU486,BU397.,BU477.,BU415; CS 330 and CS 490 (University of Waterloo).
+BU487,BU397.,,
+BU488,BU398.,,
+BU489,BU398.,,
+BU490,"Approval by the Associate Dean of Business: Academic Programs, the BBA director and approval of the topic by the appropriate area co-ordinator.",Year 4 standing in the Honours BBA program and permission of the instructor.,
+BU491,BU381 or BU481,,
+BU492,Permission of the department.,,
+BU493,Permission of the department.,,
+BU495,Permission of the department.,,
+BU496,Permission of the department.,,
+BU497,Permission of the department.,,
+BU498,Permission of the department.,,
+BU499,Approval by the BBA director and approval of the topic by the appropriate area co-ordinator.,Year 4 standing in the Honours BBA program and permission of the instructor.,
+CC100,,,
+CC102,,,
+CC200,,,
+CC202,,,
+CC203,,,LY203.
+CC205,,,CC405a.
+CC207,CC102,,"CC302, CC407"
+CC208,CC100,,
+CC209,CC100 and registration status: senior student.,,
+CC210,CC100.,,
+CC211,CC100 or CC102.,,
+CC212,,,
+CC222,CC102 Location Brantford,,
+CC225,"CC100, CC102",,
+CC233,,,
+CC240,CC100,,CC411E Location Brantford
+CC290,CC100 or LY100.,,
+CC291,CC100 or CC102 and registration status: senior student.,,"PD100, PD291."
+CC292,CC100 or CC102 and registration status: senior student.,,
+CC295,CC100,,
+CC301,CC100 or LY100 and registration status: senior student.,,CT301.
+CC303,CC100 and registration status: senior student.,,
+CC304,CC100 or CC102 or HS201.,,
+CC306,CC100 or CC102 and registration status: senior student.,,
+CC308,CC100 and registration status: senior student.,,
+CC309,,,"CC204, ID308, LY308"
+CC310,CC100.,,CC405j and CC406.
+CC311,CC100 or registration in Journalism; and registration status: senior student.,,"CC403, JN311, MX311."
+CC312,CC100 or CC102 and registration status: senior student.,,PD312 / HS312
+CC313,CC100 or CC102 or CT260/ HR260.,,"HR313, LY313."
+CC314,CC100 or CC102 and registration status: senior student.,,
+CC316,"CC100 and CC205, or permission from the Criminology program co-ordinator.",,
+CC318,CC100 or CC102 and registration status: senior student.,,
+CC319,CC100 and registration status: senior student.,,CC405L.
+CC324,,,
+CC325,,,
+CC326,,,
+CC327,CC233 / OL233 or PS295.,,
+CC328,CC233,,
+CC330,CC100; Senior Student status; and registration in Honours Criminology program,,
+CC331,"CC100, CC295",,
+CC340,CC240,,
+CC390,CC290,,
+CC401,CC390,,SY318.
+CC402,Registration Status: Year 4 Honours Criminology program,,
+CC403,"Registration Status: Senior student, CC290",,
+CC404,Registration status: Year 4 Criminology.,,
+CC408,CC102 and registration status: Year 4 Honours CC or permission of the department.,,
+CC409,CC100 and registration status: Year 4 Criminology,,CC411B Location Brantford
+CC410,At least 1.0 senior CC credit and permission of the instructor.,,
+CC411,Registration status: Year 4 Criminology.,,
+CC412,Registration status: Year 4 Criminology.,,
+CC413,Registration status: Year 4 Criminology.,,
+CC414,CC327; CC328; Registration Status: Year 4,,
+CC415,CC291 / PD291 and registration status: Year 4 Criminology.,,
+CC416,CC390 and registration status: Year 4 Criminology.,,
+CC420,At least 1.0 senior CC credit and permission of their instructor.,,
+CC425,CC100 and a grade of B- or higher in either of CC327 or PS296; registration status Year 4 Criminology,,
+CC426,CC100 and CC233 / HS233 / OL233 or PS295 and registration status: Year 4 Criminology or Policing.,,"PD400, PD426."
+CC430,CC100 and registration status: Year 4 Criminology,,CC412G Location Brantford
+CC431,CC390,,CC412H
+CC440,CC240,,CC411E Location Brantford
+CC441,CC240,,
+CC444,CC102,,
+CC498,,,
+CC499,Registration status: Year 4 Honours CC.,,
+CH110,OAC Chemistry or Grade 12U Chemistry OR SC102.,,"CH100*, CH101*, CH120, CH130, SC100."
+CH111,CH110 or CH130,,"CH100*, CH101, CH121, CH131."
+CH130,OAC Chemistry or Grade 12U Chemistry or SC102.,,"CH110, CH120, SC100."
+CH131,CH130,,"CH111, CH121"
+CH202,CH111 or CH131.,,"CH204, CH206"
+CH203,CH202 or CH206,,"CH205, CH207"
+CH205,CH202 or CH204 or CH206.,,"BSc Honours Chemistry (and Chemistry Combination) programs, BSc Honours Biology (and Biology Combination) programs, CH203, CH207."
+CH206,CH131,,"CH202, CH204"
+CH207,CH206,,"CH203, CH205"
+CH212,CH111 or CH131; and MA287 (or MA201 and MA205),,
+CH225,CH111 or CH131; Registration Status: Honours Chemistry program*,,
+CH226,CH225.,,
+CH233,CH111 or CH131,,
+CH234,CH111 or CH131,,
+CH250,CH202 or CH206,CH203 recommended.,
+CH261,CH111 or CH131,,
+CH262,CH261.,,CH220*.
+CH271,Registration Status: Software Engineering program,,
+CH301,CH203 or CH207.,,CH302.
+CH302,CH203 or CH205 or CH207.,,"CH301, Honours BSc Chemistry program."
+CH303,CH203 or CH205 or CH207.,,CH403.
+CH306,"CH203 or CH205 or CH207, (CH213 or CH215 recommended).",,
+CH311,CH212,,"CH213, CH215, and CH312"
+CH312,CH212,,"CH213, CH215, CH311"
+CH313,CH213 (or CH215) or CH312 (or CH311),,
+CH327,"CH250, (CH203 or CH205 or CH207)",,
+CH328,CH225.,,
+CH332,"(CH203 or CH205 or CH207), CH250 and CH212",CH350 recommended.,
+CH340,CH111 or CH131; (CH203 or CH207 recommended).,,
+CH345,"CH111 or CH131, (CH225 is recommended).",,CH240.
+CH350,CH250 and [ CH203 or CH205 or CH207 ].,,
+CH354,CH250 and (CH203 or CH205 or CH207).,,
+CH355,"CH250, CH262.",,
+CH356,CH250 and (CH203 or CH205 or CH207).,CH350 recommended.,
+CH357,(One of CH203 or CH207); CH262.,CH350,"CH351°, CH352°."
+CH358,CH250.,,CH455
+CH360,CH262.,,
+CH390,Registration status: Year 3 Honours Chemistry (or Honours Chemistry combination) or Year 4 Honours Biochemistry and Biotechnology or permission of the department.,,"BI490, BI492, BI399."
+CH404,CH301 or CH302.,,CH403.
+CH419,CH250 and (CH203 or CH205 or CH207).,CH350 recommended.,
+CH432,"CH212, CH350.",,
+CH440,Any two senior chemistry courses. CH202 and CH225 are recommended.,,
+CH450,CH350.,,
+CH452,CH355; CH357; BI341 / CH341; GPA of 5.0 in Chemistry and Biochemistry courses; Registration Status: Honours BSc Biochemistry and Biotechnology program.,,
+CH453,CH250 and (CH203 or CH205 or CH207),,
+CH454,,,BI402
+CH456,CH250 and (CH203 or CH205 or CH207),CH350 recommended.,
+CH458,"CH250 and [ CH203 or CH205, or CH207 ].",,
+CH459,CH350.,,CH353.
+CH480,Permission of the department.,,
+CH490,"CH390 (recommended); Registration status: Year 4 Honours Chemistry with Thesis or Year 4 Honours Biochemistry and Biotechnology with Thesis, or permission of both the department and instructor.",,
+CH495,Registration status: Year 4 Honours Chemistry (or Honours Chemistry combination) and permission of both the department and the instructor.,,
+CMEG300,"Year 3, Year 4 or Year 5 Arts registration status, or permission of Geography and Environmental Studies.",,AF300.
+CMEG301,CMEG300.,,AF301.
+CMEG305,CMEG300 (AF300) and CMEG301 (AF301).,,AF305.
+CP102,,,"BU115, BU155, MB115; registration in BA or BSc programs in computer science, data science or physics; Comp Sc 100 (U of Waterloo)."
+CP103,,,"CP104; GENG131; registration in Computer Science Software Engineering, or Data Science programs"
+CP104,,,"CP103, GENG131"
+CP164,CP104 or GENG131,,"CP114, GENG135"
+CP202,CP102 or CP103 or CP104,,SENG438; Registration in BA or BSc programs in computer science or data science.
+CP212,"CP102 and previous programming experience, or CP103, or CP104",,
+CP213,CP164 (or CP114).,,
+CP214,CP164 or GENG131,,GENG132; MA238; May not be used for credit toward the Honours BSc Data Science program or Honours BSc Computer Science and Mathematics program.
+CP216,CP220 / PC220 (or CP120/PC120) and CP164 (or CP114),,
+CP220,CP164 or GENG135,,CP120/PC120.
+CP221,CP220 / PC220 (recommended PC212),,
+CP264,CP164 or GENG135,,"CP217, GENG231"
+CP305,(MA122 or MA123) and one of (CP104 or PC321 or CP/ PC351),,"PC305, CP400U, PC400C"
+CP310,Permission of the department.,,
+CP312,[ CP264 or GENG231 or (CP114 and CP213)] and (CP214 or GENG132 or MA238),,
+CP315,CP104; MA103; MA205; and one of (MA122 or MA123).,,"MA307, MA371."
+CP316,CP216 and (CP320 or PC320 or SENG232),,
+CP317,CP213 or CP264 (or CP217).,,SENG232 and SENG331
+CP319,,,
+CP320,"CP164 (or CP114), CP220 / PC220 (or CP120/PC120).",,CP300/PC300.
+CP321,CP213.,,
+CP322,CP312.,,
+CP340,CP213.,,
+CP351,,,
+CP363,CP164 or GENG135,,
+CP364,,,
+CP367,CP264.,,CP217.
+CP372,CP213 and (CP264 or GENG231 or CP386),,
+CP373,CP264,,"MB300, GENG231"
+CP374,CP213.,"CP372, CP386.",
+CP386,CP216 and CP264 (or CP217).,,SENG330
+CP395,Registration status: Year 3 or 4 of an Honours Computer Science or Honours Computing & Computer Electronics program and permission of both the department and the instructor.,,
+CP400,Permission of the department.,,
+CP411,CP264 (or CP114 and CP217); and one of (MA122 or MA123).,,
+CP412,CP312; and CP214 or MA238.,,
+CP414,CP312; and CP214 or MA238.,,SENG433
+CP421,"CP312, CP317.",,
+CP422,CP317.,,
+CP423,,CP476.,
+CP431,CP264 (proficiency in C is the only actual prerequisite) (or CP217).,,"CP331, CP400N."
+CP460,(MA120 or MA121 or CP214); [ CP213 or CP264 or (CP104 and a 0.5 MA credit at the 200 level and permission of the,,SENG435
+CP463,"ST230 (or MA240 or equivalent), CP213.",,
+CP464,CP316 and CP319 / PC319.,,
+CP465,CP363.,,
+CP467,"CP213, ST230 (or equivalent).",,
+CP468,CP213.,,
+CP469,CP317 and Registration status: Honours Computer Science or Honours Computing and Computer Electronics.,,
+CP470,"CP213, CP317.",,CP400Q.
+CP471,"CP213 or CP264, CP216.",,
+CP472,CP213 or CP264 (or CP217).,,
+CP476,"CP363, and either CP372 (co-requisite) or CP364.",CP372.,SENG438
+CP480,"CP213, CP372 or CP364 / PC364.",,CP400P.
+CP493,"Registration status: Year 4 Honours Computer Science or Data Science, and permission of the department.",,
+CP494,CP493 and permission of the department.,,
+CP495,Registration status: Year 4 Honours Computer Science or Honours Computing & Computer Electronics and permission of both the department and the instructor.,,
+CS100,,,
+CS101,,,
+CS202,CS100 or CS101.,,
+CS203,"CS100 and CS101 (with a grade point of at least 5.0 in each of CS100, CS101).",,
+CS204,CS100 or CS101.,,
+CS205,Registration status: senior student.,,
+CS206,CS100 or CS101.,,
+CS208,Registration status: senior student,,CS240A
+CS213,CS100 or CS101.,,
+CS235,"CS100 and CS101 (with a grade point of at least 5.0 in each of CS100, CS101).",,
+CS240,CS100 or CS101 and registration status: senior student,,
+CS250,CS100 or CS101.,,
+CS251,CS100 or CS101.,,
+CS255,Registration Status: Senior student,,"KS255, KS240B, CS240D"
+CS260,CS100 or CS101.,,
+CS270,CS100 or CS101,,
+CS288,,,
+CS304,"CS203, CS235.",,
+CS310,"CS203, CS235.",,
+CS312,"CS100, CS203, CS235.",,
+CS315,"CS203, CS235.",,
+CS322,"CS203, CS235.",,
+CS325,"CS203, CS235.",,
+CS326,CS203 and CS235 OR KS203,,"CS340H Digital Intimacies, KS326"
+CS333,"CS203, CS235.",,
+CS340,"CS203, CS235 and registration status: senior student in the Communication Studies program.",,
+CS341,"CS203, CS235.",,
+CS350,"CS203, CS235.",,
+CS351,"CS203, CS235.",,
+CS352,"CS203, CS235.",,
+CS353,CS203 and CS235 or permission of the instructor.,,
+CS355,CS203 and CS235,,
+CS360,CS203; CS235.,,CS340M.
+CS361,CS203 and CS235,,CS340N
+CS371,CS203 and CS235.,,
+CS380,CS203 and CS235,,
+CS390,CS203 and CS235,,
+CS400,"CS203, CS235, 0.5 credit in any Year 3 CS course, and registration status: Honours Communication Studies, or permission of the department.",,
+CS411,"One of: CS304, CS315, CS333, CS341, CS352.",,
+CS412,"Any one of: CS304, CS322, CS325, CS341.",,
+CS413,"Any one of: CS312, CS341, CS351, CS352.",,
+CS414,"One of: CS310, CS350, CS353.",,
+CS415,"One of: CS315, CS333, CS350, or CS352.",,
+CS416,"One of: CS325, CS353, or CS371.",,
+CS429,Permission of the department. (Open to communication studies majors only.),,
+DATA100,,,
+DATA200,"DATA100; and one of (CP103, CP104, or MA207) Note: Students in Honours BSc Data Science must take CP104","One of ST230, ST231, ST260, or equivalent.",
+DATA490,"Permission of the Departments of Mathematics, and Physics and Computer Science.",,
+DATA495,"Permission of the Departments of Mathematics, and Physics and Computer Science.",,
+DH100,,,
+DH200,,,
+DH201,,,DH299A
+DH299,Registration status: senior student standing.,,
+DH300,,,
+DH301,DH201 (or DH299A),,
+DH399,By permission of the Department.,,
+EC120,,,EC101.
+EC140,,,EC102.
+EC207,"EC120, EC140.",,
+EC210,"EC120, EC140",,
+EC223,"EC120, EC140.",,
+EC227,"EC120, EC140.",,
+EC229,"EC120, EC140",,EC310G
+EC233,"EC120, EC140.",,
+EC234,"EC120, EC140",,EC310F
+EC236,"EC120, EC140.",,EC310r.
+EC238,"EC120, EC140.",,
+EC239,"EC120, EC140.",,
+EC246,"EC120, EC140.",,EC310t.
+EC247,"EC120, EC140.",,
+EC248,"EC120, EC140.",,
+EC249,"EC120, EC140.",,EC349.
+EC250,"EC120, EC140.",Year 2 of the Honours BBA program.,EC240.
+EC260,"EC120, EC140.",Registration status: Year 2 of the Honours BBA program.,EC220.
+EC270,"EC120, EC140, MA129.","Registration status: Honours Economics, Honours Applied Economics or permission of the department.",
+EC281,EC120 and EC140.,Registration status: Honours Economics or permission of the department.,EC310A (Fall 2016 offering).
+EC285,,Year 2 standing in Honours Economics or Honours Applied Economics or permission of the department.,"BU205, EC205; EC235; BU255, EC255; MA141 or MA240; ST260."
+EC290,"EC120, EC140.",Registration in Honours Economics or permission of the department.,
+EC295,(BU255 /EC255 or EC285 or ST260); and (MA103 or MA110 or MA129).,Registration status: Year 2 in Honours Economics or Honours Applied Economics or permission of the department.,"EC245, MA242."
+EC301,EC260 or EC270.,,"EC244/EC294, EC310e/EC360e."
+EC303,EC260 or EC270.,,
+EC304,EC260 or EC270.,,
+EC305,EC260 or EC270.,,EC310Z.
+EC306,EC260 or EC270.,,
+EC307,"Any one of the following: EC250, EC260, EC270, EC290.",,EC310p.
+EC310,"EC120, EC140.",,
+EC313,EC260 or EC270.,,EC213.
+EC315,"BU255 (or EC255) or EC295; EC260 or EC270; EC250 or EC290, or permission of the department.",,
+EC316,EC260 or EC270.,,EC310X.
+EC318,"EC120, EC140; one of EC260 or EC270.",,EC218.
+EC322,EC260 or EC270.,,EC310u.
+EC325,EC260 or EC270.,,EC310f/EC360f.
+EC327,"Any one of: EC250, EC260, EC270, EC290.",,
+EC328,EC260 or EC270; BU205 (EC205) or BU255 (EC255) or EC285,,EC228.
+EC335,EC260 or EC270; EC285 (or EC235) or BU205 (or EC205) or BU255 (or EC255).,,
+EC337,"EC290, EC295",,EC310D
+EC345,EC260 or EC270; EC250 or EC290; MA129 or MA110 or MA103.,,
+EC348,EC270 or EC260; EC295 or BU255 (EC255); EC281 or permission of the department.,,EC310C.
+EC370,EC270.,"Registration status: Honours Economics, Honours Applied Economics or permission of the department.",
+EC390,EC290.,Registration in Honours Economics or permission of the department.,"EC243, EC340."
+EC395,EC295 or EC245 or ST362,Registration status: Honours Economics program or permission of the department.,
+EC406,"EC370, EC395",,EC410B
+EC407,"EC370, EC395",,EC410F
+EC408,"EC370, EC390, EC395",,EC410G
+EC410,,Registration status: Year 4 of an Honours Economics or Honours Applied Economics Program or permission of the department.,
+EC438,"EC370, EC395",,EC410H
+EC439,"EC370, EC395",,EC410C
+EC450,EC390.,Registration status: Year 4 of an Honours Economics program or permission of the department.,
+EC455,ST362 or EC295.,,MA492.
+EC470,EC370.,Registration status: Year 4 of an Honours Economics program or permission of the department.,
+EC480,,Registration status: Year 4 of an Honours Economics program or permission of the department and permission of the faculty member who will supervise the research.,
+EC481,"EC281, EC370, EC390, EC395.",Registration status: Honours Economics program or permission of the department.,
+EC490,EC370 and EC390.,Registration status: Year 4 of an Honours Economics program or permission of the department.,
+EC491,EC481.,Registration status: Economics Research Specialization or permission of the department.,
+EC495,EC395.,Registration status: Research Specialization or permission of the Economics department.,EC355.
+EN101,,,
+EN107,,,
+EN111,,,
+EN112,,,
+EN113,,,
+EN119,,,
+EN165,,,
+EN190,,,
+EN200,,,
+EN201,,,
+EN206,,,
+EN209,,,
+EN210,,,
+EN211,,,
+EN213,,,EN 209j.
+EN214,,,EN209f.
+EN218,,,
+EN220,,,EN130.
+EN222,,,
+EN225,,,
+EN231,,,EN209w.
+EN233,,,"EN232*, EN351."
+EN234,,,"EN232*, EN351."
+EN235,,,EN310
+EN237,,,EN209r.
+EN238,,,EN309t.
+EN239,,,
+EN240,,,EN110.
+EN241,,,EN303
+EN245,,,"EN122*, EN244*."
+EN246,,,"EN122*, EN244*."
+EN249,,,
+EN250,,,
+EN252,,,
+EN255,,,
+EN261,,,EN209t
+EN263,,,
+EN265,,,EN215.
+EN266,,,EN216.
+EN267,,,EN217.
+EN271,,,EN209n.
+EN272,,,
+EN280,,,
+EN281,,,EN209d.
+EN282,,,
+EN285,,,
+EN286,,,
+EN301,,,EN291.
+EN304,BF299 (or CT220).,,
+EN309,,,
+EN313,,,EN309C.
+EN322,,,
+EN324,,,EN309r.
+EN330,,,EN309z.
+EN334,,,EN309s
+EN335,,,EN309m.
+EN343,,,
+EN344,,,
+EN345,,,
+EN346,,,
+EN347,,,
+EN350,,,EN292
+EN351,,,EN293
+EN364,,,
+EN369,,,
+EN370,,,EN331*.
+EN371,,,EN331*.
+EN372,,,
+EN381,,,EN309K.
+EN388,,,EN355*.
+EN390,,,EN352*.
+EN392,,,EN352*.
+EN393,,,EN353*.
+EN394,,,EN354*.
+EN395,,,"EN309x, EN354*."
+EN396,,,"EN230*, EN357*."
+EN397,,,"EN230*, EN357*."
+EN399,,,"EN309v, EN362*."
+EN400,"Registration in Year 4 of Honours English or Combined Honours English, or permission of the department.",,
+EN409,"Registration in Year 4 of Honours English or Combined Honours English, or permission of the department.",,
+EN410,"Registration in Year 4 of Honours English or Combined Honours English, or permission of the department.",,
+EN420,"Registration in Year 4 of Honours English or Combined Honours English, or permission of the department.",,
+EN430,"Registration in Year 4 of Honours English or Combined Honours English, or permission of the department.",,
+EN440,"Registration in Year 4 of Honours English or Combined Honours English, or permission of the department.",,
+EN450,"Registration in Year 4 of Honours English or Combined Honours English, or permission of the department.",,
+EN460,"Registration in Year 4 of Honours English or Combined Honours English, or permission of the department.",,
+EN470,"Registration in Year 4 of Honours English or Combined Honours English, or permission of the department.",,
+EN480,"One of EN369, EN370, or EN371, or permission from instructor via submission of a portfolio.",,
+EN489,"Registration status: Year 4 Honours English with a cumulative GPA in English of at least 9.00 or, in exceptional cases, with special permission of the department.",,
+ENVX120,"At least one of Grade 12U Biology, Chemistry, Physics, Earth and Space Sciences",,
+ENVX240,ENVX120,,
+ENVX340,ENVX240,,
+ENVX460,"ENVX340, and Registration status: Year 4 Honours Environmental Science",,
+ENVX495,Registration status: Year 4 Honours Environmental Science and permission of the program committee and the instructor.,,ENVX490.
+FR101,Contact Languages Department for an override at langandlitadvising@wlu.ca.,,"Grade 11 French, Grade 12 French, French immersion (except with permission of the department)."
+FR102,"FR101, Grade 11 French (or permission of the department).",,"Grade 12 French, or French immersion (except with permission of the department)."
+FR150,"FR102, Grade 12 Core, or Extended French, or Immersion French or permission of the department.",,Graduation from a French secondary school.
+FR151,FR150.,,Graduation from a French secondary school.
+FR220,FR150 or Permission of the Department.,,
+FR222,FR150,,FR220A; FR220B
+FR225,FR150 or permission of the department.,,
+FR233,FR150 or permission of the department.,,FREN 296 UW.
+FR234,FR150 or permission of the department.,,FREN 297 UW.
+FR235,FR150 or permission of the department.,,FREN 297 UW.
+FR237,FR150 or permission of the department.,,
+FR238,FR150 or permission of the department.,,
+FR240,FR150.,,
+FR242,FR150,,
+FR250,"FR151, graduation from a French high school, or permission of the department.",,FREN 251 UW; FREN 252 UW.
+FR251,"FR250, or permission of the department.",,FREN 252 UW.
+FR260,"FR250 or FR251, or permission of the department.",,
+FR261,FR150,,
+FR270,FR151.,,
+FR280,FR250 or permission of the department.,,
+FR285,FR150 or permission of the department.,,
+FR288,FR150 or permission of the department.,,
+FR289,FR150 Location Travel,,
+FR290,"FR250, or permission of the department.",,
+FR300,FR251 or permission of the department.,,
+FR330,"FR251 or equivalent, or permission of the department.",,
+FR331,FR251.,,
+FR332,FR250 or permission of the department.,,FREN 452 UW.
+FR334,FR250 or permission of the department.,,
+FR335,FR250 or permission of the department.,,
+FR337,FR250 or permission of the department.,,
+FR338,FR250 or permission of the department.,,
+FR360,"FR251, or permission of the department.",,FREN 351 UW.
+FR370,FR250 or permission of department.,,
+FR385,FR250 or permission of the department.,,
+FR433,FR250 or permission of the department.,,FREN 452 UW.
+FR434,FR250 or permission of the department.,,
+FR435,FR250 or permission of the department.,,
+FR437,FR250 or permission of the department.,,
+FR438,FR250 or permission of the department.,,
+FR439,Permission of the department.††,,
+FR440,Permission of the department.,,
+FR460,FR350; or FR250 and FR251 with permission of the department.,,
+FR470,FR360 or permission of the department.,,FREN 452 UW.
+FR485,"FR250, or permission of the department.",,
+FS100,,,"FS101, FS102"
+FS105,,,FS103
+FS110,,,FS366
+FS200,0.5 credit of 100-level Film Studies (FS),,"FS240, FS341"
+FS205,0.5 credit of 100-level Film Studies (FS),,"FS240, FS341"
+FS209,,,
+FS222,,,
+FS234,,,FS243.
+FS235,,,FS243.
+FS237,,,"FS343T, FS309M"
+FS238,,,
+FS239,,,
+FS244,,,
+FS245,,,
+FS246,,,GM246.
+FS249,,,
+FS250,,,"FR348, FR385, FR480."
+FS251,,,FS351.
+FS252,,,FS352.
+FS253,,,FS353.
+FS254,,,FS343m.
+FS257,,,FS357
+FS258,,,FS350.
+FS260,,,FS343Q.
+FS261,,,"FS343X, FS309F."
+FS264,,,FS343n.
+FS265,,,
+FS270,,,
+FS272,,,FS209B
+FS275,,,FS209a.
+FS277,,,"FS309g, FS374"
+FS280,,,FS309h.
+FS300,0.5 credit 100-level Film Studies (FS),,FS342
+FS301,,,FS300.
+FS309,,,
+FS329,,,
+FS330,,,"FS337, IT324 and IT337."
+FS332,,,"FS309S, FS443K"
+FS333,,,FS343t.
+FS336,,,FS309P
+FS338,,,FS343c and FS309j.
+FS339,,,FS309Q
+FS340,1.0 credit in FS courses,,FS341
+FS342,"Two of FS100, FS101, FS102, FS103, FS105",,
+FS344,1.0 credit in FS courses or permission of the department.,,
+FS345,"Two of FS100, FS101, FS102, FS103, FS105",,
+FS346,"Two of FS100, FS101, FS102, FS103, FS105",,"FS343s, FS362, WS346"
+FS348,"Two of FS100, FS101, FS102, FS103, FS105",,FS447a.
+FS349,"Two of FS100, FS101, FS102, FS103, FS105",,
+FS354,"Two of FS100, FS101, FS102, FS103, FS105",,
+FS355,,,
+FS360,,,FS343f.
+FS361,,,FS343g.
+FS363,"Two of FS100, FS101, FS102, FS103, FS105",,FS343u.
+FS365,,,FS335/SP335.
+FS367,,,FS443E
+FS370,,,FS309b and FS343d.
+FS371,FS370 (or FS309b).,,FS309c.
+FS377,FS277,,FS374
+FS380,,,
+FS381,,,
+FS382,FS380,,
+FS443,,,
+FS444,,,
+FS446,,,
+FS489,Registration status: Year 4 Honours Film Studies with a cumulative GPA in Film Studies of at least 9.00 or with permission of the department.,,
+GC101,,,GC101*.
+GC102,,,GC101*.
+GC171,,,
+GC201,,,
+GC202,,,GC202*.
+GC203,,,
+GC204,,,
+GC205,,,
+GC221,,,GC380L.
+GC223,,,"GC280B, GC480A."
+GC230,,,
+GC231,,,
+GC232,,,
+GC233,,,
+GC234,,,
+GC235,,,GC280A Location Waterloo
+GC236,,,GC280M
+GC237,,,
+GC241,,,GC380k.
+GC252,,,
+GC261,,,GC280G
+GC270,,,GC371.
+GC272,,,
+GC275,,,
+GC280,,,
+GC301,,,
+GC302,,,
+GC303,,,
+GC304,,,
+GC311,,,GC380D
+GC330,,,
+GC341,,,
+GC342,,,
+GC343,,,
+GC345,,,
+GC346,,,GC141
+GC351,,,
+GC352,,,
+GC353,,,
+GC354,,,
+GC355,,,
+GC361,,,
+GC362,,,GC380I
+GC363,,,GC380E
+GC371,,,GC380J
+GC372,,,
+GC373,,,
+GC374,,,GC380f.
+GC378,,,GC380Y.
+GC379,,,GC380G
+GC380,,,
+GC398,GC101 and registration status: Year 3 or Year 4 of Christian Studies & Global Citizenship program recommended.,,
+GC399,GC398.,,
+GC401,"Registration in the Christian Studies and Global Citizenship program, with all required GC coursework completed.",,
+GC480,,,
+GESC251,,,
+GESC254,,,
+GESC258,,,
+GESC290,"GG101 and GG102, or ES110, or both ES101 and ES102.",,"ES290, GG290."
+GESC291,,,
+GESC297,,,
+GESC360,,,
+GESC362,,,
+GESC391,"ES110, or both ES101 and ES102, or GG101, or GG102.",,
+GESC398,,,
+GESC399,,,
+GESC450,,,
+GESC451,,,
+GESC465,"3rd or 4th year status, in Honours (BA or BSc) Geography, or Honours BA Environmental Studies program",,
+GESC493,,,
+GESC494,GESC290 and registration status: Year 3 or Year 4 departmental honours program.,,"ES494, GG494."
+GG101,,,GG100*.
+GG102,,,GG100*.
+GG250,,,
+GG260,GG102.,,GG210.
+GG261,,,
+GG265,GG102,,
+GG270,GG102.,,GG220.
+GG271,,,
+GG272,,,
+GG273,,,
+GG281,GG101 or GL102.,,"GG230, GG280*, GG281*."
+GG282,"One of: GG101, GL102.",,"GG230, GG280*."
+GG294,,,
+GG333,GESC251.,,
+GG335,"GG281, GESC254.",,
+GG336,GG281 and GG282.,,
+GG351,GESC251,,
+GG354,GG101 and GG102,,
+GG355,"GESC254, (GG254), GESC258 (GG258).",,
+GG361,"GESC254, GESC258.",,
+GG363,GG260.,,
+GG365,GG102.,,GG364.
+GG366,GG260 or GG265,,
+GG367,GG102,,GS367.
+GG368,GESC258.,,
+GG369,GESC251 and GESC254.,,
+GG370,GG102,,
+GG381,GG281.,,
+GG382,GG281 and GG282.,,
+GG384,GG281 and GG282.,,
+GG385,"One of GG281, GG282.",,
+GG387,GG281 or GG282.,,
+GG389,GG281.,,
+GG393,One of GG260 or GESC290,,
+GG394,GG294.,,
+GG396,"One of GG231, GESC231, GG281, GG282.",,
+GG452,Registration status: Year 3 or Year 4 departmental Honours programs,,
+GG461,GG365 (or GG364) and registration status: Year 3 or Year 4 departmental honours programs.,,
+GG463,GG260.,,
+GG468,"GESC254, GESC258, GG361.",,
+GG469,GG369 and registration status: Year 3 or Year 4 departmental honours programs.,,
+GG474,GG270 and Year 3 or Year 4 departmental honours program.,,GG374.
+GG480,Registration status: Year 4 departmental honours program.,,GG380 taken prior to Sept 2003.
+GG481,GG281 and GG282; and registration status: Year 3 or Year 4 departmental honours programs.,,GG482
+GG486,GG336; and registration status: Year 3 or Year 4 departmental honours program.,,
+GG489,GG281.,,
+GG495,GG294 and one of GG393 or GG394; and registration status: Year 3 or Year 4 departmental honours program.,,
+GS101,,,
+GS102,,,
+GS201,,,
+GS202,,,
+GS211,,,HR301 / OL301.
+GS212,,,
+GS220,,,RE221.
+GS221,,,
+GS222,,,
+GS223,,,
+GS231,,,
+GS232,,,
+GS302,,,
+GS305,,,
+GS312,,,
+GS321,,,
+GS323,,,"PO326, RE323."
+GS327,,,
+GS331,,,
+GS332,,,
+GS333,Registration Status: Senior Student,,"GS405x, KS333"
+GS335,,,PO327.
+GS337,,,
+GS340,,,
+GS342,,,
+GS343,,,
+GS350,Permission of the course instructor and approval of the department.,,
+GS351,,,
+GS352,,,"GS302E, GS312A."
+GS353,,,
+GS354,,,
+GS355,,,"AN355, GS340h, RE355."
+GS357,,,"GS340J, HR375."
+GS358,,,GS340S
+GS359,Registration status: senior student,,
+GS361,,,
+GS364,,,
+GS366,,,
+GS388,"Honours standing, at least 1.0 credit in 200 level GS courses, and permission of the department. In order to ensure that students are academically prepared for field course experiences, a minimum major GPA of 7.0 is normally required for acceptance into the course.",,GS310.
+GS391,2.0 credits at the 200 level and permission of the AGX Co-ordinator.,,
+GS392,GS391.,,
+GS394,"GS391, and either one of GS392 or GS393.",,
+GS396,"Permission of the department. Before being given permission to enroll students must have third-year standing, be accepted for an academic exchange through Laurier International, and complete the Intercultural Certificate (offered by Laurier International).",,
+GS397,GS396 °.,,
+GS400,Registration Status: Year 4 Honours Global Studies; and overall GPA 8.0 (or Departmental Permission),,
+GS405,"Honours standing in Global Studies and at least 1.0 credit in 300 level GS courses, or permission of the instructor.",,
+GS411,"Honours standing in Global Studies and at least 1.0 credit in 300 level GS courses, or permission of the instructor.",,
+GS413,"Registration status: Honours Global Studies and at least 1.0 credit in 300 level GS courses, or permission of the instructor.",,
+GS421,"Honours standing in Global Studies and at least 1.0 credit in 300 level GS courses, or permission of the instructor.",,GS400c.
+GS422,"Honours standing in Global Studies and at least 1.0 credit in 300 level GS courses, or permission of the instructor.",,
+GS425,"Registration status: Honours Global Studies and at least 1.0 credit in 300 level GS courses, or permission of the instructor.",,GS405a.
+GS431,"Honours standing in Global Studies and at least 1.0 credit in 300 level GS courses, or permission of the instructor.",,GS400a.
+GS434,,,
+GS435,"Honours standing in Global Studies and at least 1.0 credit in 300 level GS courses, or permission of the instructor.",,GS405c.
+GS436,"Honours standing in Global Studies and at least 1.0 credit in 300 level GS courses, or permission of the instructor.",,GS405G and GS430C
+GS450,Honours standing in global studies and at least 1.0 credit in 300 level GS courses.,,
+GS451,"Honours standing in Global Studies and at least 1.0 credit in 300 level GS courses, or permission of the instructor.",,
+GS453,"Registration status: Honours Global Studies and at least 1.0 credit in 300 level GS courses, or permission of the instructor.",,GS405w.
+GS461,"Honours standing in Global Studies and at least 1.0 credit in 300 level GS courses, or permission of the instructor.",,
+GS488,"Honours standing, at least 1.0 credit in 300 level GS courses, and permission of the department. In order to ensure that students are academically prepared for field course experiences, a minimum major GPA of 7.0 is normally required for acceptance into the course.",,GS410.
+GS499,"Registration in Honours program; at least 1.0 credit in 300 level GS courses; and permission of the department. In order to ensure that students are academically prepared for field course experiences, a minimum major GPA of 7.0 is normally required.",,GS410
+HE100,Registration status: Year 1 Honours BSc Health Sciences.,,KP231.
+HE101,"HE100, and registration status: Year 1 Honours BSc Health Sciences.",,KP232.
+HE201,HE101 and registration status: Year 2: Honours BSc Health Sciences.,,"KP261, PS291, PS295."
+HE202,: Registration Status: Minimum Year 2 Honours BSc Health Sciences,,HS201.
+HE224,HS103 or (BI110 and BI111) or 1.0 KP 100-level courses,,"KP2222, KP224, HN204, HN220, HS202"
+HE225,HS202 or KP224 / HE224,,"KP222, KP225, HN220, HN204, HS204"
+HE300,(KP231 and KP390) OR (both HE201 and MA241 or ST231).,,"HE300, HS320, KP340K, KP434."
+HE301,HE201.,,HS200.
+HE303,BI236,,"BI317, HE434, BI417, HE440G, BI396M"
+HE304,Registration Status: Year 3 or 4 of Honours Program,,HE440L
+HE305,"One of: PS263, PS264, PS270, PS275, PS276, PS280, PS282, PS283, PS285",,
+HE320,KP225 / HE225 / HS204,,"KP320, HN320, HS340"
+HE321,KP225 / HE225 / HS202 or HN204,,"KP221, HN210, KP321"
+HE330,HE201 and HN220 (or HE211 or BI216 or KP220).,,"HE440D, KP332."
+HE340,Registration status: Year 3 or 4 Honours BSc Health Sciences.,,
+HE350,Registration status: Year 2 or Year 3 Honours BSc Health Sciences.,,
+HE368,"One of: HN204, HN210, KP221, PS263, PS267",,"HE440V, PS368"
+HE400,HE300 and HE301; registration status: Year 4 Honours BSc Health Sciences.,,
+HE410,"HE301, HE302.",,"KP431, HE440F."
+HE411,"HE301, HE302.",,HE440E.
+HE430,"HE300 / KP434, HE330.",,HE440D.
+HE431,HN220 (or HE211 or BI216 or KP220).,,"BI416, HE440B, BI496R."
+HE432,BI236.,,"BI470, BI496U, HE432, HE440C."
+HE435,,,
+HE436,Registration Status: Year 3 or 4 Honours BSc Health Sciences,,HE440I
+HE437,Registration Status: Year 3 or Year 4 Health Sciences,,HE440R
+HE438,BI236,,HE440S
+HE440,Registration status: Year 4 Honours BSc Health Sciences,,
+HE450,Registration status: Year 4 Honours BSc Health Sciences,,
+HE490,Admission requires a minimum GPA of 8.00 and permission of the program co-ordinator.,,
+HI102,,,
+HI108,,,
+HI109,,,HI105.
+HI110,,,
+HI111,,,
+HI112,,,
+HI114,,,NO120.
+HI117,,,
+HI118,,,
+HI121,,,HI120.
+HI123,,,
+HI124,,,
+HI125,,,
+HI127,,,
+HI128,,,
+HI129,,,HI203.
+HI130,,,
+HI131,,,
+HI132,,,
+HI133,,,
+HI198,,,
+HI199,,,
+HI201,,,
+HI202,,,HI252.
+HI205,,,
+HI206,,,
+HI208,,,
+HI209,,,
+HI210,,,
+HI211,,,
+HI213,,,
+HI217,,,
+HI218,,,
+HI219,Registration status: senior student.,,
+HI222,,,HI299
+HI223,,,
+HI224,,,
+HI225,,,
+HI226,,,
+HI227,,,HI323
+HI228,,,
+HI229,,,
+HI231,,,
+HI232,,,
+HI233,,,
+HI235,,,HI299E.
+HI236,,,HI346Y.
+HI237,,,HI299J.
+HI240,Registration status: senior student.,,
+HI246,,,
+HI248,,,HI247*.
+HI249,,,HI247*.
+HI250,,,
+HI251,,,
+HI252,,,HI316.
+HI253,,,
+HI254,,,
+HI255,,,
+HI256,,,
+HI257,,,
+HI258,,,
+HI259,,,
+HI260,,,
+HI261,,,
+HI262,,,
+HI264,,,"HI346A, HI384"
+HI265,,,
+HI267,,,"HI299G, KP341"
+HI271,,,
+HI273,,,HI299M
+HI274,,,HI299N
+HI280,,,
+HI281,,,
+HI282,,,"NE102, NE103, NE104, NE201."
+HI283,,,
+HI284,,,
+HI285,,,
+HI286,,,
+HI288,Permission of the instructor.,,
+HI289,,,
+HI290,,,
+HI292,,,
+HI293,,,
+HI299,,,
+HI300,Registration Status: Year 3 or 4 History and permission of the department.,,
+HI301,,,"CL320. HI388 taken up to Sept 1, 2016."
+HI304,,,
+HI305,,,CL319.
+HI306,,,HI346h.
+HI307,,,HI227.
+HI309,,,HI346S.
+HI310,,,HI312.
+HI311,,,
+HI312,,,
+HI313,,,
+HI314,,,
+HI315,,,HI346e.
+HI316,,,
+HI318,,,HI346d.
+HI319,,,
+HI320,,,HI346C.
+HI321,,,
+HI322,,,
+HI325,,,
+HI326,,,
+HI328,,,
+HI329,,,HI346F
+HI330,,,HI371.
+HI331,,,
+HI332,,,
+HI334,,,
+HI335,,,HI347S
+HI336,,,
+HI337,,,
+HI338,,,
+HI339,,,
+HI340,,,HI347A
+HI341,,,
+HI342,,,HI302.
+HI343,,,HI302.
+HI344,,,
+HI345,,,
+HI346,,,
+HI347,,,
+HI348,,,
+HI349,,,GS349.
+HI352,,,
+HI353,,,
+HI354,HI124 or HI133.,,"HI299y, HI323"
+HI358,,,
+HI359,,,
+HI360,,,HI346m.
+HI362,,,
+HI363,,,HI365.
+HI364,,,HI365.
+HI370,,,HI346N
+HI372,,,HI346j.
+HI373,,,
+HI375,,,
+HI376,,,HI347T
+HI377,,,HI346l.
+HI380,,,HI334*.
+HI381,,,HI334*.
+HI382,,,"HI215, HI319*."
+HI383,,,HI216.
+HI385,,,
+HI386,,,HI346K.
+HI387,,,
+HI388,Permission of instructor.,,
+HI390,,,
+HI391,,,"NE102, NE203."
+HI392,,,
+HI394,,,
+HI395,,,
+HI396,,,
+HI397,,,WS202.
+HI398,"Registration status: Year 3 or Year 4 Honours History, or permission of the department.",,
+HI400,,,
+HI401,,,
+HI402,,,"HI417, HI418"
+HI403,,,
+HI405,,,
+HI406,,,
+HI407,,,HI411
+HI412,,,"HI434, HI441, HI445"
+HI426,,,
+HI429,,,HI423
+HI430,,,HI423
+HI432,,,HI431
+HI436,,,
+HI448,,,
+HI496,Permission of department,,
+HI499,Permission of the department.,,
+HN204,"BI110, BI111",,"HS202, HS204, KP221 / HN210, KP223"
+HN210,,,"HN204, HS202, HS204, KP223"
+HN220,,,
+HN320,HN220 (or KP222),CH350.,"BI217, HS340."
+HR100,,,
+HR163,,,
+HR200,"HR100, and registration in Honours Human Rights and Human Diversity program, or permission of the department",,HR101
+HR208,Registration Status: Senior Student,,"EC120, EC140"
+HR214,,,
+HR219,,,"HS219, SY339."
+HR231,Registration status: senior student.,,"HR331, HR360b."
+HR232,Senior student status.,,LY232.
+HR235,,,HR/LY335
+HR251,,,
+HR252,Registration Status: Senior Student,,
+HR260,Registration status: senior student,,"CT260, SOJE260."
+HR261,Registration status: senior student.,,HR262.
+HR263,Registration status: senior student.,,PO220.
+HR300,"HR100, HR260, HR261 and registration in Honours Human Rights & Human Diversity, and registration status: Year 3 or Year 4 or permission of the department.",,
+HR301,"Registration status: Year 3 or Year 4, or permission of the instructor.",,"GS211, HR301."
+HR305,Registration status: senior student.,,
+HR307,Registration status: senior student,,
+HR308,HS233 / OL233 / CC233; Registration Status: Senior Student,,
+HR313,,,
+HR319,Registration status: senior student.,,
+HR320,"Registration status: Year 3 or Year 4, or permission of the instructor.",,"CO320, YC320."
+HR322,Registration status: senior student.,,
+HR323,Registration status: Year 3 or Year 4.,,"HR360c, LY323."
+HR324,Registration status: senior student.,,
+HR325,"Registration status: Year 3 or Year 4, or permission of the instructor.",,CC325.
+HR326,Registration status: senior student.,,CC326.
+HR327,Registration status: senior student.,,"DMJN223, HR223, JN223, PO245."
+HR328,"Registration status: Year 3 or Year 4, or permission of the instructor.",,CT328.
+HR329,"Registration status: Year 3 or Year 4, or permission of the instructor.",,HS329
+HR333,,,
+HR336,Registration status: senior student or permission of the department.,,
+HR355,,,
+HR360,"HR100 or HR260 / SOJE260 and registration status: Year 3 or Year 4, or permission of the instructor.",,
+HR361,"HR100 or HR260 / SOJE260 or HR261 (or HR262) and registration status: Year 3 or Year 4, or permission of the instructor.",,
+HR365,Registration status: senior student.,,
+HR370,,,
+HR375,"Registration status: senior student, or permission of the instructor.",,"GS340J, GS357."
+HR391,Permission of the Human Rights program coordinator prior to beginning the internship; HR100 or HR260 / SOJE260 and registration status: Year 3 or Year 4; and minimum GPA of 7.0 at the time of application. prior to beginning the internship; registration status: Year 3 or Year 4 Honours Human Rights & Human Diversity; and minimum overall GPA and HRHD GPA of 7.0 at the time of application. Completion of HR300 prior to partaking in the internship is preferred.,,
+HR392,Permission of the Human Rights and Human Diversity program co-ordinator prior to beginning the internship; HR100 or HR260 / SOJE260 and registration status: Year 3 or Year 4; and minimum GPA of 7.0 at the time of application.,,
+HR393,"HR100, HR260 / SOJE260 and registration status: Year 3 or Year 4, or permission of the instructor.",,
+HR394,Permission of the Human Rights and Human Diversity program co-ordinator prior to beginning the internship; HR100 or HR260 / SOJE260 and registration status: Year 3 or Year 4; and minimum overall GPA of 7.00 at the time of application.,,
+HR401,Registration status: Year 3 or Year 4.,,HR360a.
+HR402,Registration status: Year 4 or permission of the instructor.,,
+HR460,HR100 or HR260 / SOJE260 and registration status: Year 3 or Year 4.,,
+HR493,"HR100, HR260 / SOJE260 and registration status: Year 3 or Year 4, or permission of the instructor.",,
+HR494,"Registration in Honours HRHD; completion of CC233 / HS233 / OL233, DMJN208 or equivalent; cumulative GPA of 9.0 or above; and registration status: Year 4, or permission of the instructor.",,
+HS101,,,SC103.
+HS102,,,HS207.
+HS103,,,
+HS200,,,SY215
+HS201,Registration status: senior student.,,HE302.
+HS202,HS103 or (BI110 and BI111) or 1.0 KP 100-level courses,,"KP2222, KP224, HN204, HN220, HE204, HE224"
+HS203,,,"CT203, SOJE203."
+HS204,HS202 or HE224 or KP224,,"HN220, HE225, HN204, KP222, KP225"
+HS206,BI111 or HS103,,BI226.
+HS208,Registration Status: Senior Student,,
+HS211,HS200 or WORK100.,,
+HS219,Registration status: senior student.,,"HR219, SY339."
+HS220,,,"HE300, HS320, KP434."
+HS227,,,"CT227, SOJE227, SY216."
+HS233,,,
+HS250,HS201.,,
+HS266,Registration status: senior student.,,
+HS300,HS204.,,
+HS302,"One of HS200, SAFE200, or HE301",,
+HS303,Registration status: senior student.,,
+HS304,"BI236, HS204.",,KP332.
+HS305,HS200 and HS201.,,
+HS307,Registration Status: Senior student,,
+HS308,HS300.,,BI484.
+HS310,,,
+HS312,,,PD312 / CC312
+HS314,HS200 and HS201,,
+HS315,HS204.,,
+HS321,HS201.,,"CC315, CT315, OL315."
+HS322,(HS200 or HE301) and (HS201 or HE202),,
+HS323,HS201.,,
+HS324,HS220 or HS320.,,"BI393, OL334."
+HS325,HS200 or permission of the instructor.,,
+HS326,"CH111 and HS204, Year 3 status in BASc Applied Health Sciences.",,
+HS329,"Registration status: Year 3 or Year 4, or permission of the instructor.",,HR329
+HS331,,,HS210
+HS333,HS206,,
+HS334,HS204,,
+HS340,HS204; registration status: Year 3 or Year 4 in BASc in Applied Health Sciences.,,HN320.
+HS344,HS200.,,JN344.
+HS347,HS200.,,
+HS401,Registration status: Year 4 Health Studies or Year 4 Health Management or Year 4 Applied Health Sciences,,
+HS402,HS401,,
+HS405,Registration status: Year 4 Health Management or Health Studies.,,HD405.
+HS408,"HS200, HS322 and registration status: Year 4 Health Studies or Year 4 Health Management.",,
+HS409,HS300.,,
+HS410,Registration status: Year 4 Health Studies or Year 4 Health Management.,,RE313.
+HS412,Registration status: Year 4 Health Studies or Year 4 Health Management.,,
+ID100,,,
+ID120,,,"CT120, CT210*, CT241, CT242, SOJE120."
+ID201,ID120 or SOJE120.,,
+ID202,,,
+ID205,"ID120 or SOJE120, and registration status: senior student.",,"CT205, SOJE205."
+ID207,"ID120 or SOJE120, and registration status: senior student.",,WS207.
+ID208,ID120 or SOJE120 or YC100.,,
+ID227,"ID120 or SOJE120, and registration status: senior student.",,
+ID230,ID120 or SOJE120,,
+ID301,Registration status: senior student and ID120 or SOJE120,,
+ID302,ID120 or SOJE120; and registration status: senior student.,,ID350E.
+ID303,"ID120 or SOJE120, and Registration status: senior student",,CO303.
+ID309,Registration status: senior student.,,"CC204, ID308, LY308"
+ID330,ID120 or SOJE120 or permission of the program.,,ID220
+ID350,1.0 200 level ID credit.,,
+ID360,ID120 or SOJE120.,,NO230
+ID375,ID120 or SOJE120.,,
+ID386,"ID120, or PS101 and PS102.",,
+ID400,ID120 or SOJE120; and Registration status: Year 3 or Year 4.,,
+ID401,ID120 or SOJE120; and registration status: Year 3 or Year 4.,,
+ID402,ID120 or SOJE120; Registration status: Year 3 or Year 4; and Permission of department.,,
+ID403,ID120 or SOJE120,,ID410
+ID405,ID120 or SOJE120; ID205 / SOJE205; and registration status: Year 3 or Year 4.,,
+ID430,ID330,,
+INED103,Registration Status: BAIES students (or permission of the co-ordinator or instructor).,,
+INED104,Registration Status: IES program (or permission of the co-ordinator).,,Students cannot substitute PS283 Educational Psychology for this course.
+INED201,Registration Status: IES program (or permission of the co-ordinator). Satisfactory completion of a 100 level INED course.,,
+INED202,Registration Status: BAIES program (or permission of the co-ordinator.,,INED101
+INED203,0.5 junior INED credit; registration in International Education Studies program (or permission of the co-ordinator),,
+INED301,Registration Status: IES program (or permission of the co-ordinator). Satisfactory completion of a 200-level INED course.,,
+INED302,GS391,,
+INED401,Registration Status: IES program (or permission of the co-ordinator). Satisfactory progression to Year 4.,,
+INED402,Registration Status: IES program (or permission of the co-ordinator). Satisfactory progression to Year 4.,,
+IP300,,"Registration status: Year 3 or Year 4 and completion of EC120; EC140; GS101 or HR163; PO245 or HR223/DMJN223; and PO231 or PO232 or HR328, or permission of the School of International Policy and Governance.",
+KP100,Registration status: Year 1 in BKin program.,,
+KP131,,,KP231
+KP161,,,
+KP181,Registration status: Year 1 of BKin program.,,"KP210, PS286."
+KP200,KP100 and registration status: Year 2 of BKin program.,,Former 100-level 0.25-credit course.
+KP211,Registration status: Senior Student,,HI355.
+KP221,"BI110, BI111.",,"HN204, HS202, HS204, KP223"
+KP222,BI110 and BI111.,,"BI216/HE211, BI217, BI220, BI221, BI222, HN220, HS202, HS204, KP220."
+KP224,HS103 or (BI110 and BI111) or 1.0 KP 100-level courses,,KP222; HE224; HN204; HN220; HS202
+KP225,HS202 or KP224 / HE224,,"KP222; HE225; HN220, HN204; HS204"
+KP226,Registration status: Senior BKin,,
+KP231,KP100; registration status: Year 2 BKin program.,,"HE100, HE101."
+KP241,Registration status: Senior student in BKin program.,,KP141
+KP251,KP161.,,
+KP290,Registration status: Year 2 of BKin program.,,"HE201, OL/CC/ HS233"
+KP300,KP200.,,
+KP311,KP211; Registration status: Year 3 or Year 4 of Honours Bachelor of Kinesiology program,,
+KP320,KP225 / HE225 / HS204,,"KP320, HN320, HS340"
+KP321,KP225 / HE225 / HS202 or HN204,,"KP221, HN210, HE321"
+KP322,"KP220, KP223 (or equivalent), (or KP221 and KP222).",,
+KP327,,,"KP332, HE330, HS304"
+KP331,KP231 and Year 3 or Year 4 of the BKin program.,,KP232.
+KP332,KP322; registration status Year 3 or Year 4 of BKin program.,,"HE330, HE440d, HS304."
+KP340,,,
+KP341,"KP141 or KP241, and registration status: Year 3 or Year 4 BKin program.",,HI267
+KP342,Permission of the department.,,
+KP343,Registration status: Year 3 or Year 4 of Honours Kinesiology program,,
+KP344,Registration status: Year 3 of BKin program.,,KP242.
+KP345,KP211 Location Waterloo campus,,
+KP351,"KP251, KP221 and KP222 and registration status: Year 3 or Year 4 BKin program.",,
+KP361,KP161 and registration status: Year 3 or Year 4 of BKin program.,,
+KP362,Registration status: 2nd year students,,
+KP371,KP221 (or KP223); or KP222 (or KP220) and registration status: Year 3 or Year 4 BKin program.,,
+KP381,KP181; registration status: Year 3 of BKin program,,"KP410, KP412, KP414."
+KP390,Registration status: Senior student in BKin program,,"KP262, MA141, MA241."
+KP400,KP300,,
+KP422,KP322 and registration status: Year 4 of the Honours BKin program.,,
+KP425,KP222 and registration status: Year 4 Honours BKin program.,,
+KP426,KP322; and Registration status: Year 3 or 4 of Honours BKin program,,"KP324, KP340c."
+KP431,KP231 (KP331 and KP322 strongly recommended) and registration status: Year 4 Honours BKin program.,,
+KP434,,,
+KP435,Both (KP221 or HN210) AND (KP222 or HN220) and registration status: Year 3 or Year 4 Honours BKin or HE program.,,
+KP441,KP141 or KP241; KP211; and registration status: Year 4 Honours BKin program.,,
+KP442,KP344 and registration status: Year 4 Honours BKin program.,,
+KP443,KP141 and KP211 and registration status: Year 4 Honours BKin program.,,
+KP451,KP351 and registration status: Year 4 Honours BKin program.,,
+KP452,KP251 and registration status: Year 4 Honours BKin program.,,
+KP460,KP381; Registration status: Year 4 Honours BKin program,,KP420.
+KP465,KP351 or KP361; and Registration Status: Year 4 Honours BKin program.,,
+KP466,KP351 or KP361 OR KP371,,
+KP471,KP371 (or permission of the instructor); and Registration Status: Year 4 Honours BKin program,,
+KP472,"KP222 (or KP220), and KP221 (or KP223); registration status: Year 3 or Year 4 Honours BKin program.",,KP321.
+KP481,KP381; and Registration Status: Year 4 Honours BKin program,,"KP410, KP412, KP414."
+KP482,KP381; and Registration Status: Year 4 Honours BKin program,,KP412.
+KP483,KP381; and Registration Status: Year 4 Honours BKin program,,
+KP484,Senior student status,,PS272
+KP490,"Registration status: Year 4 Honours KPE, a cumulative GPA of 9.00 in the senior courses in KP and permission of the department.",,
+KP491,KP490,,
+KP492,KP290 (minimum grade of B-); and KP390; and registration status: (Year 4 BKin program) or (Year 3 BKin program with instructor permission) Year 3 Honours BKin program by special permission of the instructor.,,"PS398, SY489, KP462"
+KP494,KP221 or KP224; Permission of department in consultation with Laurier Golden Hawks Athletic Therapy Unit; and Registration status: Year 4 BKin program,KP472,
+KP495,KP322; Permission of department in consultation with Laurier Golden Hawks Strength and Conditioning Unit; and Registration status: Year 4 BKin program,KP426,
+KP496,Registration Status: Year 3 or Year 4 BKin program; permission of department; KP100; KP200; KP300; CHC embedded experiential learning. (KP371 recommended),,
+KS100,,,
+KS101,,,
+KS203,KS100 or KS101.,,
+KS205,,,
+KS210,Registration Status: Senior Student,,
+KS215,Registration Status: Senior Student,,
+KS220,Registration Status: Senior Student,,
+KS240,Registration Status: Senior Student,,
+KS255,Registration Status: senior student,,"CS255, KS240B, CS240D"
+KS303,Registration Status: Year 3 or Year 4,,
+KS326,CS203 and CS235 OR KS203,,"CS340H, CS326"
+KS330,Registration Status: Year 3 or Year 4,,KS340j.
+KS333,Registration Status: Senior Student,,"GS333, GS405X"
+KS340,Registration status: Year 3 or Year 4 standing.,,
+KS400,KS203.,,
+KS450,Open to cultural studies majors only.,,
+LL200,,,
+LL201,,,
+LL202,,,MI201
+LL203,,,MI202
+LL223,,,EN223
+LL224,,,"EN323, LL323."
+LL288,"Students must be in Year 2, Year 3 or Year 4. Minimum overall GPA of 7.00",,MI288
+LL395,,,
+LY100,,,
+LY101,LY100.,,LY200.
+LY201,Registration status: senior student.,,PO210.
+LY202,LY201; registration status: senior student.,,
+LY203,Registration Status: Senior Student,,
+LY205,Registration status: senior student.,,
+LY206,Registration status: senior student.,,
+LY207,Registration status: senior student.,,LY305.
+LY208,Registration Status: Senior Student,,"EC120, EC140"
+LY210,Registration status: senior student.,,
+LY212,Registration status: senior student.,,
+LY214,Registration status: senior student.,,
+LY216,Registration status: senior student.,,
+LY232,,,
+LY235,Registration status: senior student.,,HR/LY335
+LY250,,,
+LY300,Registration status: Year 3 or Year 4 or permission of the department.,,
+LY304,Registration status: Year 3 or Year 4 or permission of the department.,,PO333.
+LY306,Registration status: Year 3 or Year 4 or permission of the department.,,
+LY307,Registration status: Year 3 or Year 4 or permission of the department.,,
+LY308,HS233 / OL233 / CC233; Registration Status: Senior Student,,
+LY309,,,"CC204, ID308, LY308"
+LY310,,,
+LY323,,,
+LY333,Registration status: senior student.,,
+LY334,Registration status: senior student.,,
+LY336,,,
+LY340,Registration Status: Senior student,,
+LY380,Registration Status: Senior student,,
+LY381,Registration Status: Senior Student,,
+LY385,LY101 and registration status: Year 3 or Year 4 Law & Society and permission of the department.,,
+LY401,Registration status: Year 3 or Year 4 Honours Law and Society or Honours Criminology.,,
+LY402,Registration status: Year 3 or Year 4 Law and Society program.,,CC402.
+LY403,Registration status: Year 3 or Year 4 Law and Society program.,,
+LY404,Registration status: Year 3 or Year 4 Honours Law and Society,,
+LY405,Registration status: Year 3 or Year 4 Law and Society program.,,
+LY406,,,LY480K
+LY410,Registration status: Year 3 or Year 4 Law and Society.,,
+LY411,Registration status: Year 3 or Year 4 Law and Society program.,,
+LY480,(i) LY101 and registration status: Year 3 or Year 4 or (ii) permission of the department.,,
+LY481,Registration Status: Senior Student,,
+LY485,LY101 and registration status: Year 3 or Year 4 Law and Society and permission of the department.,,
+MA100,"SC101, or a minimum score of 50% on the Calculus Preparation Evaluation (CPE) and 12U Advanced Functions.",,"Prior credit for, or current enrollment in, any of MA101, MA102, MA103, MA110*, MA129. This course may not count for credit in Mathematics programs."
+MA101,MA100 or permission of the department.,,"Prior credit for, or current enrollment in, any of: MA103, MA110*. This course may not count for credit in Mathematics programs."
+MA102,Completion of the Calculus Preparation Evaluation (CPE) and 12U Advanced Functions.,,"Prior credit for, or current enrollment in, any of MA100, MA101, MA103, MA110*, MA129."
+MA103,"One of (MA102); or (minimum 75% on the CPE and one of MA100, MA129, Grade 12 Calculus); or (registration in Laurier internal BBA double degree program)",,"MA101, MA110*."
+MA104,MA101 or MA103.,,MA200.
+MA120,"One of: MA100, MA101, MA102, MA103, MA122, MA123, MA129, MA170.",,MA121
+MA121,"0.5 credit in MA (one of MA101, MA102, MA103, MA122)",,MA120.
+MA122,,,MA123
+MA123,,,MA122
+MA127,Grade 12 U-level math course or equivalent.,Honours Business Technology Management program,This course does not satisfy mathematics requirements outside of the Business Technology Management program.
+MA129,12U Advanced Functions,,"Prior credit for, or current enrollment in, any of: MA100, MA101, MA102, MA103. This course may not count for credit in mathematics programs."
+MA170,"12U Advanced Functions, or equivalent, or permission of the department.",,
+MA200,One of (MA101 or MA103); and One of (MA122 or MA123),,MA104 and MA201.
+MA201,One of (MA101 or MA103); and One of (MA122 or MA123). MA104 is recommended.,,MA200.
+MA205,MA101 or MA103.,,
+MA207,MA103; and one of MA122 or MA123.,,
+MA215,MA120 or MA121,,
+MA218,MA121,,
+MA220,,One of MA200 or MA201,
+MA222,One of (MA120 or MA121); and one of (MA122 or MA123),,
+MA233,"MA103 (or MA110), MA121.",,
+MA235,MA101 or MA103 or MA129.,,
+MA238,One of (MA120 or MA121); and one of (MA122 or MA123),,
+MA250,(MA103 and MA121) or (MA120 and MA200). MA215 is recommended.,,
+MA270,"MA103; and one of MA122 or MA123; and MA170; and ST259 or a similar course in probability and statistics (e.g., BU205, BU255, EC285).",,
+MA287,"One of MA101, MA103, MA110*.",,This course may not count for credit in Mathematics programs.
+MA304,MA104 and MA201,,
+MA305,(MA122 or MA123); and (MA104 or MA200); and MA205; and one of (CP103 or CP104 or MA207),,
+MA306,MA205; and either MA200 or both MA104 and MA201.,,"MA455, MA406"
+MA307,One of (CP103 or CP104 or MA207); and MA205; and either (MA200) or (both of MA104 and MA201).,,"CP315, MA371, PC315."
+MA317,MA121 and 1.0 credit of 200 level Mathematics.,,
+MA318,MA218 and MA222.,,
+MA323,MA215 or MA222.,,
+MA338,MA238.,,
+MA339,Permission of the department.††,,
+MA350,MA250.,,MA303.
+MA355,MA205; and either (MA200) or (both MA104 and MA201),,MA255.
+MA360,MA205; and one of (MA220 or MA222); and one of (MA200 or MA201 or MA250),,
+MA361,MA205 and either MA200 or MA201.,,
+MA370,MA270.,ST359.,
+MA371,One of (CP103 or CP104 or MA207); and one of (ST230 or ST260); and either (MA200) or (both of MA104 and MA201),,"CP315, MA307, PC315."
+MA372,One of (MA200 or MA201); and one of (MA220 or MA222),,
+MA373,"MA103 (or MA110), MA170, ST259 (or MA240) or a similar course in probability and statistics such as BU255 (EC255) and EC285.",,MA273
+MA395,Permission of the department.,,
+MA405,"MA250, MA305",,
+MA406,"MA222, MA250, MA306",,MA455
+MA418,"MA201, MA222, MA205, and a 0.5 MA credit at the 300 level.",,MA419
+MA422,MA222.,,MA322.
+MA425,"MA222, MA323.",,MA325.
+MA450,"MA104 or MA200, MA215, and MA350.",,
+MA464,MA305,,MA365
+MA465,MA215 and MA250.,,
+MA469,"MA370, ST359",,
+MA470,MA370 and ST359,,
+MA471,MA205; MA370; and either MA307 or MA371,,
+MA475,"MA222, MA323.",,
+MA477,"MA270, ST260",MA207 or MA307 or MA371,
+MA480,Permission of the department.,,
+MA485,Permission of the department.†,,
+MA487,"MA205, MA307 or MA371 or CP315 / PC315.",,
+MA489,Permission of the department.,,
+MA495,Permission of the department.††,,
+ML100,,,
+ML101,,,ML300p.
+ML103,,,
+ML104,,,
+ML200,,,
+ML201,Registration status: senior student.,,
+ML202,Registration status: senior student.,,
+ML288,,,"AF288C, ML299."
+ML300,Registration status: senior student.,,
+ML301,Registration status: senior student.,,ML203.
+ML302,,,ML300v (offered Fall 2016).
+ML303,,,ML300K.
+ML304,,,ML300T.
+ML305,,,ML300X.
+ML306,,,ML300a
+ML307,Registration Status: Senior Student,,
+ML388,,,
+ML400,Registration in Year 4 of the medieval studies program (or permission of the co-ordinating committee).,,
+ML402,"Year 4 Medieval Studies majors who are accepted through application, review and selection by the program co-ordinator.",,
+ML499,Registration in Year 4 of the medieval studies program (or permission of the co-ordinating committee).,,
+MU180,,,
+MU302,Permission of the instructor.,,
+MU304,Registration status: senior student.,,
+MU308,"One of MU202, MU203, MU208.",,
+MU310,,,
+MU327,MU296 or MU296C or MU290A or MU290B,,"MU391, MU493, MU380M"
+MU342,MU242 or MU266.,,
+MU343,MU100.,,
+MU344,"One of: MU242, MU265, MU266.",,
+MU352,Year 3 standing in the music therapy program.,,
+MU353,,,MU380e.
+MU354,Year 3 standing in the Music Therapy program.,,MU454
+MU358,MU394 or permission of the instructor.,,
+MU360,MU260B with a minimum grade of B+; must be registered in the Composition Program or have permission of the dean.,,MU366
+MU361,MU264 or MU266.,,
+MU364,Year 3 standing in the Music Therapy program.,,MU364B.
+MU365,"MU290A, MU290B or permission of instructor by audition.",,MU364A.
+MU367,"MU242, MU264* or MU266, or permission of the instructor.",,
+MU368,MU158 or MU240,,
+MU372,"MU266 (or MU264) and MU271, or permission of the instructor.",,
+MU373,"MU266 (or MU264) and MU271, or permission of the instructor.",,
+MU374,"MU266 (or MU264) and MU271, or permission of the instructor.",,
+MU375,"MU266 (or MU264) and MU271, or permission of the instructor.",,
+MU376,"MU266 (or MU264) and MU271, or permission of the instructor.",,
+MU377,MU266 (or MU264) and MU271.,,MU462.
+MU378,"MU266 (or MU264) and MU271, or permission of the instructor.",,
+MU386,MU271 or permission of the instructor.,,
+MU387,"MU290A or MU290B, MU271.",,
+MU391,MU290A or MU290B in voice.,,
+MU393,MU253.,,MU393A.
+MU394,"MU237, MU245B, or permission of instructor.",,
+MU402,"One of MU202, MU203, MU208; and either MU308 (or MU303).",,
+MU440,"MU341. At least 14.0 credits earned, or by permission of instructor",,
+MU453,Year 4 standing in the music therapy program.,,
+MU460,MU360 *; registration in the composition program.,,MU466
+MU461,MU264 or MU268.,,
+MU463,MU264 or MU266.,,MU380X.
+MU464,MU364.,,MU464B.
+MU465,"MU365 with a grade of B or higher, or permission of the instructor.",,
+MU470,Registration in Year 4 of the Honours BMus program or permission of the instructor.,,MU380q.
+MU471,"For non-music majors: Year 4 registration, and permission of the dean",,
+MU472,Year 4 registration in BMUS or permission of instructor.,,MU380r.
+MU473,"For music majors: registration in Year 3 or Year 4 of the Honours BMus program or permission of the instructor. For non-music majors: Year 3 or Year 4 registration, and permission of the dean.",,MU380p.
+MU474,"For music majors: registration in Year 3 or Year 4 of the Honours BMus program or permission of the instructor. For non-music majors: Year 3 or Year 4 registration, and permission of the dean.",,MU380s.
+MU475,"MU268 (or MU264) and MU271, or permission of the instructor.††",,"MU377 taken prior to January 1, 2012."
+MU493,"MU190A or MU190B in piano, or permission of the instructor.†",,
+MU494,MU394.,,
+MUAC101,Admission to the Faculty of Music,,"MU161, MUMI121"
+MUAC102,MUAC101,,"MU161, MU122"
+MUAC171,,,"MU121, MUMI105"
+MUAC211,MUAC102,MUAC251,"MU162, MU266, MU264"
+MUAC212,MUAC211,,"MU266, MU264"
+MUAC221,MUAC102,MUAC271,
+MUAC222,MUAC221,,
+MUAC241,,,MU274
+MUAC251,,,
+MUAC252,MUAC251,,
+MUAC271,,,
+MUAC272,,,
+MUAC281,,,MU275
+MUAC291,,,
+MUAC292,,,
+MUBU200,,,MU200
+MUBU225,,,MU225
+MUBU226,,,MU226
+MUBU228,,,MU228
+MUCE101,,,"MUMI101, MU141, MU202"
+MUCE201,MUCE101 or MUMI101,,MU208
+MUCE203,MUCE101 or MUMI101,,"MU203, MUMI202"
+MUCE221,MUCE101 or MUMI101,,"MU240, MUMI215"
+MUCP102,Admission to the Faculty of Music or permission of the Dean,,"MU160, MUMI123"
+MUCP201,MUCP102,,MU260A
+MUCP202,MUCP201,,MU260B
+MUMT101,,,"MU158, UU150, MUMI102"
+MUST100,Admission to the Faculty of Music,,"MU102A, MU102B, MU194, MU136, MU145A, MUST101 °"
+MUST102,MUST100 ° or MUST101 °,,"MU136, MU145B"
+MUST103,Admission to the Faculty of Music,,
+MUST104,Admission to the Faculty of Music,"Any of MUPS151A °, MUPS151B, MUPS151C, MUPS151D *",
+MUST110,,,MUMI103 °
+MUST111,,,MUMI104 °
+MUST112,Admission to the Faculty of Music,,
+MUST201,MUST102 °,,MU236
+MUST202,MUST201 °,,MU237
+MUST207,,,"MU201J, MUPS141A°, MUPS141B, MUPS141C, MUPS141D*, MUPS142A°, MUPS142B, MUPS142C, MUPS142D*"
+MUST209,,,"MU201G, MUPS173A°, MUPS173B, MUPS173C, MUPS173D*, MUPS174A°, MUPS174B, MUPS174C, MUPS174D*, MUPS175A°, MUPS175B, MUPS175C, MUPS175D*"
+MUST281,,,
+MUST299,Registration Status: Senior Student,,
+MX207,,,
+MX211,BF190.,,"DMJN211, JN211, MX201."
+MX226,,,
+MX311,,,
+MX327,,,
+MX380,Year 3 or 4 standing in Media Studies and permission of the instructor.,,
+MZ200,,,RE231
+MZ201,,,RE213
+MZ301,,,RE301
+MZ338,,,RE338
+MZ339,,,RE339
+MZ377,,,"RE377, WS377"
+NO105,,,"NO101, NO110."
+NO201,Registration status: senior student.,,
+NO202,Registration status: senior student.,,
+NO211,Registration status: senior student.,,
+NO219,This course is open only to exchange students registered through Laurier International and first/second year international degree-seeking students with a study permit who have registered through the Registrar's Office.,,
+NO230,Registration status: senior student.,,"NO309g, ID360."
+NO240,Registration status: senior student.,,
+NO301,Registration status: Year 3 or Year 4.,,
+NO302,Registration status: senior student.,,
+NO309,Registration status: senior student.,,
+NO310,Registration status: Year 3 or Year 4.,,"CA328, CA351."
+NO312,Registration status: senior student.,,NO309C/PO311L.
+NO314,Registration status: Year 3 or Year 4.,,"NO309k, PO310e, PO314."
+NO315,Registration status: Year 3 or Year 4.,,"CA201, NO210/PO201."
+NO319,Registration status: senior student.,,CA340.
+NO330,,,
+NO401,Registration status: Year 4 Honours North American Studies.,,
+NO419,"Registration status: Year 3 or Year 4, permission of the North American Studies program office.",,CA499.
+OL101,,,
+OL140,,,BU288.
+OL200,,,"BU208, JN109, OL109, MB109, PD101, MB200"
+OL201,Registration status: Senior student.,,
+OL202,Registration Status: Senior Student. Suggested: OL201,,
+OL224,OL140 recommended.,,"BU288, PD224."
+OL233,Registration status: senior student.,,"CC233, HS233, PD300, KP290"
+OL251,,,HR350/OL350.
+OL260,,,OL160.
+OL270,Registration Status: Senior student.,,
+OL298,Registration status: senior student.,,OL430A.
+OL300,OL140 or OL224 / PD224 recommended.,,
+OL301,,,
+OL311,,,
+OL314,MB109/OL109 or MB200 or OL200 recommended.,,"JN314, DMJN314."
+OL315,BF290 (or CT221).,,"CT315, HS321, CC315."
+OL322,,,
+OL327,HR260 / SOJE260 or OL224.,,"HR327, OL360."
+OL340,OL224 / PD224 recommended.,,MB335.
+OL365,MB109/OL109 or MB200 or OL200 recommended.,,
+OL370,OL224 recommended.,,
+OL380,At least 1.0 senior OL credit and permission of the instructor.,,
+OL401,Registration status: Year 3 or Year 4 and approval of the course instructor.,,
+OL410,Registration status: Year 3 or Year 4 honours Leadership.,,
+OL430,"Registration status: Year 3 or Year 4; MB109/OL109, OL140, OL224.",,
+OL481,OL224 / PD224 recommended; registration status: Year 3 or Year 4.,,"MB381, MB481, OL480, OL482."
+OL485,"Registration status: Year 3 or Year 4; (MB109/OL109 or MB200 or OL200), OL140, OL224.",,
+PC131,OAC or Grade 12U Physics or Advanced Functions and Introductory Calculus.,MA100 or MA102 or MA103.,"PC100*, PC110*, PC141, PC151, PC161, SC100."
+PC132,PC131.,MA101 or MA103.,"PC100*, PC110*, PC122, PC142, PC152, PC162, SC100."
+PC141,"One of OAC or Grade 12U Biology, Chemistry, Math or Physics.",,"PC100*, PC110*, PC131, PC151, PC161, SC100."
+PC142,PC141 or PC131.,,"PC100*, PC110*, PC122, PC132, PC152, PC162, SC100."
+PC151,OAC or Grade 12U Physics or Advanced Functions and Introductory Calculus.,MA100 or MA102 or MA103.,"PC131, PC141, PC161, SC100, BSc degree programs, physics minor."
+PC152,PC151 or PC131.,MA101 or MA103.,"PC132, PC142, PC162, SC100, B.Sc. degree programs, physics minor."
+PC161,"One of OAC or Grade 12U in Biology, Chemistry, Math or Physics",,"PC131, PC141, PC151, SC100, BSc degree programs, physics minor."
+PC162,PC161 (or PC131 or PC141 or PC151).,,"PC132, PC142, PC152, SC100, BSc degree programs, physics minor."
+PC212,PC131; and PC132 (or PC141 and PC142); and one of MA122 or MA123; and one of MA101 or MA103.,,
+PC220,PC132 and registration in Physics,,
+PC221,CP220 / PC220 (recommended PC212),,
+PC234,AS101 or registration status: senior student in Faculty of Science,,PC310B.
+PC235,"PC131, MA201, MA205.",,
+PC236,"Registration status: senior student, or permission of the department.",,
+PC237,"PC131, PC132 (or PC141, PC142) and one of MA101 or MA110 or MA103 or MA105.",,
+PC242,"PC131, PC132, (or PC141, PC142), MA205.",,
+PC310,Permission of the department.,,
+PC315,,,
+PC319,(CP164 or GENG135) and (CP220 or PC220),,
+PC320,,,
+PC321,"PC242, MA205.",,
+PC322,PC242.,,
+PC331,"PC321, MA205.",,
+PC344,"PC131, PC132, (or PC141 and PC142), MA201.",,
+PC351,"MA122 (or MA123); and registration status: Year 3 or Year 4, majoring in physics, computer science, mathematics or chemistry.",,CP310A/PC310A.
+PC360,"PC212, PC237, MA201, MA205.",,
+PC364,"CP320 / PC320 (or CP120/PC120 and CP200°/PC200°), PC212.",,
+PC395,Registration status: Year 3 or 4 of an Honours Physics or Honours Computer Science program and permission of both the department and the instructor.,,
+PC400,Permission of the department.,,
+PC413,"PC242, MA205.",,PC400A
+PC454,PC242,,
+PC474,"PC364, PC481.",,
+PC475,"PC221, MA205.",,
+PC481,PC237.,,
+PC491,Registration status: Year 4 Honours Computing and Computer Electronics or Honours Physics and permission of the department.,,
+PC492,PC491 and permission of the department.,,
+PC495,Registration status: Year 4 Honours Physics or Honours Computer Science and permission of both the department and the instructor.,,
+PD200,,,
+PD201,,,
+PD202,SAFE210,,
+PD203,"A 0.5-credit selected from the following courses: CC291 / PD291, PD100, PD101, MB200 or OL200, PD200, PD201, PD202 or OL224 / PD224.",,
+PD205,"A 0.5-credit selected from the following courses: CC291 / PD291, PD100, PD101, MB200 or OL200, PD200, PD201, PD202, OL224 / PD224.",,
+PD206,"A 0.5-credit selected from the following courses: CC291 / PD291, PD100, PD101, MB200 or OL200, PD200, PD201, PD202, OL224 / PD224.",,
+PD224,,,
+PD291,,,
+PD300,"A 0.5-credit selected from the following courses: CC291 / PD291, MB200 or OL200, PD100, PD101, PD200, PD201, PD202, OL224 / PD224.",,"CC233, HS233, OL233."
+PD301,"A 0.5-credit selected from the following courses: CC291 / PD291, MB200 or OL200, PD100, PD101, PD200.",,
+PD302,PD100 or SAFE200 or CC291 / PD291.,,
+PD303,"One of: CC291 / PD291, MB200 or OL200, PD100, PD101, PD200.",,
+PD304,"One of: CC291 / PD291, MB200 or OL200, PD100, PD101, PD200.",,
+PD305,"One of: MB200 or OL200, PD101, PD205.",,
+PD306,"One of: PD202, OL224 / PD224, CC291 / PD291, MB200 or OL200, PD100, PD101, PD200, PD201.",,
+PD312,,,CC312 / HS312
+PD400,"One of: PD300, EN241, OL233 / CC233 / HS233. (Note: Students who have completed a methods course in another Honours program must contact academic advising before enrolling.)",,"CC426, PD426."
+PD401,300 or 400 level PD course,,
+PD402,PD302 and one of PD101 or MB200 or OL200 or PD201.,,
+PD403,Any 300 or 400 level PD or SAFE course,,
+PD404,300 or 400 level PD course,,
+PD426,,,
+PO101,,,PO110.
+PO102,None (PO101 is not a prerequisite for PO102.),,PO111.
+PO209,Senior student standing,,
+PO210,Registration status: senior student; PO101 recommended.,,LY201.
+PO212,Registration status: senior student; PO101 and/or PO102 recommended.,,
+PO217,Registration status: senior student.,,
+PO218,PO217 or permission of the department.,,
+PO220,Registration status: senior student.,,HR263
+PO221,Registration status: senior student.,,"PO205, PO206, PO228."
+PO227,,,"PO225, PO226"
+PO230,Senior Student Standing,,"NO309g, ID360 Location Waterloo"
+PO231,Registration status: senior student.,,
+PO232,Registration status: senior student.,,
+PO237,Senior student status,,PO235 and PO236
+PO245,Registration status: senior student.,,HR223/JN223.
+PO263,Registration status: senior student.,,"OL225, OL317, PO213, PO215*."
+PO264,Registration status: senior student.,,"OL225, OL317, PO214, PO215*."
+PO288,"Registration status: Year 2, Year 3 or Year 4.",,
+PO289,,,
+PO301,,,
+PO310,,,
+PO311,,,
+PO312,Registration status: Year 3 or Year 4 or permission of the department.,,
+PO314,Registration status: Year 3 or Year 4.,,"NO309k, NO314, PO310e."
+PO315,,,
+PO316,Registration status: Year 3 or Year 4.,,
+PO317,"Year 3 or Year 4, and PO220 or PO232 (or permission of the department).",,PO310m.
+PO318,"Registration status: Year 3 or Year 4, or permission of the department. (PO220 and PO221 recommended but not required.)",,
+PO319,"Registration status: Year 3 or Year 4, or permission of the department. (PO220 and PO221 recommended but not required.)",,
+PO320,Registration status: Year 3 or Year 4.,,WS320
+PO322,Year 3 or Year 4 (PO231 recommended).,,"PO311j, GS400j*."
+PO323,"Year 3 or Year 4 Political Science, and PO231.",,PO310w.
+PO324,"Registration status: Year 3 or Year 4, and PO225 or PO226.",,PO424.
+PO325,Registration status: Year 3 or 4 Honours Political Science.,,PO310c.
+PO326,Registration status: Year 3 or Year 4.,,"GS323, GS340a and PO310z."
+PO329,Year 3 or Year 4 Honours Political Science. (PO231 and PO232 recommended though not required).,,PO311d.
+PO330,Year 3 or Year 4 Honours Political Science and PO231 and PO232.,,"PO311e, PO475."
+PO331,Registration status: Year 3 or Year 4.,,PO310n.
+PO332,Registration status: Year 3 or Year 4 Honours Political Science.,,
+PO333,"Registration status: Year 3 or Year 4, and PO210 or PO231, or permission of the department.",,LY304.
+PO334,"Registration status: Year 3 or Year 4, and PO231 or PO232.",,
+PO344,Registration status: Year 3 or Year 4,,
+PO345,"Registration status: Year 3 or Year 4 Political Science, or Public Policy Minor.",,PO346.
+PO347,Year 3 or Year 4 Honours BA Political Science.,,PO310j.
+PO348,Registration Status: Year 3,,
+PO350,Registration status: Year 3 or Year 4.,,
+PO360,Registration status: Year 3 or Year 4 Political Science.,,
+PO369,Registration status: Year 3 or Year 4.,,PO310P.
+PO370,"Registration status: Year 3 or Year 4, or permission of the department. (PO220 or PO232 recommended but not required.)",,
+PO371,Registration status: Year 3 or Year 4.,,PO342 and PO343.
+PO373,Registration status: Year 3 or Year 4.,,PO498v.
+PO374,Registration status: Year 3 or Year 4.,,PO211.
+PO381,"PO209 - Legal Writing, and Registration Status: Year 3 or Year 4",,PO310x
+PO382,Registration status: Year 3 or Year 4.,,PO389a.
+PO383,Registration status: Year 3 or 4.,,PO389b.
+PO388,"Registration status: Year 3 or Year 4, and permission of department.",,
+PO389,Registration status: Honours Political Science and/or Legal Studies Option; Year 3 or Year 4.,,
+PO405,Registration status: Year 4.,,PO498V.
+PO420,Year 4 Honours Political Science.,,
+PO422,,,PO498M
+PO425,Registration status: Year 4 Honours Political Science.,,
+PO431,Registration status: Year 4 Honours Political Science and either PO263 or PO264.,,
+PO432,Registration status: Year 4 Honours Political Science and either PO263 or PO264.,,
+PO433,Registration status: Year 4 Honours Political Science and either PO245 or PO345.,,
+PO452,Registration status: Year 4 Honours Political Science.,,
+PO465,Registration status: Year 4 Honours Political Science or permission of the department.,,
+PO466,Registration status: Year 4 Honours Political Science. (PO217 and PO218 recommended though not required.),,
+PO467,"Registration status: Year 4 Honours Political Science, and PO217 and PO218.",,
+PO471,Registration status: Year 4 Honours Political Science,,
+PO472,Registration status: Year 4 Honours Political Science.,,PO311c Location Waterloo
+PO473,Registration status: Year 4 Honours Political Science.,,PO481i Location Waterloo
+PO474,Registration status: Year 4 Honours Political Science.,,PO497v Location Waterloo
+PO478,Year 4 Honours Political Science with Research Specialization or permission of the department.,,PO478 *.
+PO479,"PO478 *, or permission of the department.",,
+PO480,Registration Status: Year 4 Honours Political Science,,PO498L
+PO481,Registration status: Year 4 Honours Political Science.,,PO497m.
+PO482,Registration status: Year 4 Honours Political Science.,,PO497b
+PO483,Registration status: Year 4 Honours Political Science.,,"PO497X, PO692w"
+PO484,Registration status: Year 4 Honours Political Science.,,PO497i Location Waterloo
+PO486,Registration status: Year 4 Honours Political Science.,,PO497e Location Waterloo
+PO487,Registration status: Year 4 Honours Political Science; PO220 and/or PO231.,,PO498d.
+PO488,"Registration status: Year 4 Honours Political Science, or permission of the department.",,PO498h
+PO489,"PO232; and Registration status: Year 4 Honours Political Science, or permission of the department",,
+PO490,Registration status: Year 4 Honours Political Science.,,PO497h Location Waterloo
+PO497,Permission of the department.,,
+PO498,,,
+PO499,Registration status: Year 4 Honours Political Science and permission of the department.,,
+PP103,,,
+PP110,,,PP/PY100*.
+PP111,,,PP/PY100*.
+PP201,,,CS201.
+PP203,Registration status: senior student.,,
+PP204,,,
+PP207,,,
+PP209,Registration status: senior student.,,RE209.
+PP211,,,PP240J
+PP213,Registration status: senior student.,,
+PP214,Registration status: senior student.,,
+PP215,Registration status: senior student.,,"PP/PY205, FI215."
+PP216,Registration status: senior student.,,PP/PY240Y.
+PP217,Registration status: senior student.,,
+PP218,Registration status: senior student.,,
+PP219,Registration status: senior student.,,
+PP220,Registration status: senior student.,,RE252
+PP222,,,PP240H
+PP223,Registration status: senior student.,,
+PP224,Registration status: senior student.,,PP/PY240z.
+PP225,,,
+PP226,Registration status: senior student.,,
+PP229,,,
+PP230,Registration status: senior student.,,
+PP233,Registration status: senior student.,,
+PP240,,,
+PP247,Registration status: senior student.,,
+PP249,Registration status: senior student.,,
+PP253,,,"CT253, CT323"
+PP256,Registration status: senior student.,,"CL256, PP/PY260."
+PP259,Registration status: senior student.,,"CL259, PP/PY260."
+PP261,Registration status: senior student.,,
+PP262,Registration status: senior student.,,
+PP263,Registration status: senior student.,,
+PP264,Registration status: senior student.,,
+PP270,Registration status: senior student.,,PP240D.
+PP302,,,PP370K
+PP314,,,PP380P
+PP350,,,
+PP352,,,PP350M
+PP370,,,
+PP371,,,PP370G
+PP372,,,PP370J
+PP380,,,
+PP381,,,PP380E
+PP386,,,PP380L
+PP420,,,PP480R
+PP450,"Two of PP350, PP370, PP380 (or permission of the instructor).",,PP/PY360.
+PP451,4th year Philosophy Major,,PP450A
+PP452,4th Year Philosophy Major,,PP450N
+PP470,"Two of PP350, PP370, PP380 (or permission of the instructor).",,
+PP472,4th year Philosophy Major,,PP470S
+PP473,4th year Philosophy Major,,PP470Z
+PP474,4th year Philosophy Major,,PP470W
+PP480,"Two of PP350, PP370, PP380 (or permission of the instructor).",,
+PP490,Permission of the department.,,
+PS101,,,PS100*.
+PS102,,,PS100*.
+PS250,"PS101, PS102.",,
+PS260,PS101 and PS102.,,
+PS261,PS101 and PS102.,,
+PS262,PS101 and PS102.,,
+PS263,PS101 and PS102.,,
+PS264,PS101 and PS102.,,
+PS267,PS101 and PS102.,,
+PS268,PS101 and PS102.,,PS244a.
+PS269,PS101 and PS102,,PS240A
+PS270,PS101 and PS102.,,
+PS271,PS101 and PS102.,,
+PS272,PS101 and PS102.,,
+PS275,PS101 and PS102,,
+PS276,PS101 and PS102.,,
+PS280,PS101 and PS102.,,
+PS282,PS101 and PS102; and one of (UU150 or MU158 or MUMT101),,
+PS283,PS101 and PS102; and one of (UU150 or MU158 or MUMT101),,
+PS284,PS101 and PS102.,,BU288.
+PS285,PS101 and PS102.,,
+PS286,PS101 and PS102.,,"KP181, KP210."
+PS287,PS101 and PS102.,,PS235.
+PS288,PS101 and PS102.,,KP412.
+PS295,PS101 and PS102; and registration status: Honours Psychology programs.,,HE201.
+PS296,PS295 and registration status: Honours Psychology programs. At least one OAC or Grade 12U mathematics course or equivalent is also recommended.,,ST231
+PS350,PS250.,,
+PS360,"PS260, and PS296. Registration status: Honours BA Psychology: Research Specialist, Honours BSc Psychology, Honours BSc Psychology and Neuroscience, all joint BSc Psychology programs, or permission of the department.",,
+PS361,"PS261, and PS296. Registration status: Honours BA Psychology: Research Specialist, Honours BSc Psychology, Honours BSc Psychology and Neuroscience, all joint BSc Psychology programs, or permission of the department.",,
+PS362,"PS262, and PS296. Registration status: Honours BA Psychology: Research Specialist, Honours BSc Psychology, Honours BSc Psychology and Neuroscience, all joint BSc Psychology programs, or permission of the department.",,
+PS363,"PS263, and PS296. Registration status: Honours BA Psychology: Research Specialist, Honours BSc Psychology, Honours BSc Psychology and Neuroscience, all joint BSc Psychology programs, or permission of the department.",,
+PS365,PS263 or PS267.,,"PS330d, PS465."
+PS366,PS260.,,PS342a.
+PS367,"PS267 and PS296; Honours BA Psychology: Research Specialist, Honours BSc Psychology, Honours BSc Psychology and Neuroscience, all joint BSc Psychology programs, or permission of the department.",,
+PS368,"One of: HN204, HN210, KP221, PS263, PS267",,"HE440V, HE368 Location Waterloo campus"
+PS370,"PS270 and PS296. Registration status: Honours BA Psychology: Research Specialist, Honours BSc Psychology and Neuroscience, all joint BSc Psychology programs or permission of the department.",,
+PS371,PS275 Location Waterloo campus,,
+PS373,PS270.,,PS330k.
+PS375,"PS296 and one of PS275, PS276. Registration status: Honours BA Psychology: Research Specialist, Honours BSc Psychology and Neuroscience, all joint BSc Psychology programs or permission of the department.",,
+PS377,PS275 or PS276.,,PS277.
+PS378,PS275 or PS366.,,PS331A.
+PS379,PS275 or PS276; and one of (UU150 or MU158 or MUMT101),,
+PS381,PS280.,,
+PS383,"(UU150 or MU158 or MUMT101); and one of (PS260, PS261, PS262, PS263, PS270, PS275, PS276, PS280, PS282)",,PS332S.
+PS389,"One of: PS263, PS264, PS270, PS275, PS276, PS280, PS282, PS283, PS285.",,PS334BR
+PS394,"PS296 and registration status: Honours BA Psychology Research Specialist, Honours BSc Psychology and Neuroscience, or all joint psychology programs except the joint Honours BA Psychology in combination with any other honours major (or permission of the department).",,SY490.
+PS395,"PS394 and registration status: Honours BA Psychology Research Specialist, Honours BSc Psychology and Neuroscience, or all joint psychology programs except the joint Honours BA Psychology in combination with any other honours major (or permission of the department).",,
+PS398,PS296.,,"KP462, SY489."
+PS410,Registration status: Year 3 or Year 4 Honours Psychology (or permission of the department).,,PS390.
+PS451,PS250 and one of: PS350 or PS381).,,PS351
+PS460,"PS360, (or PS260 and two of PS394, PS395, PS397, PS487). Registration status: Honours BA Psychology: Research Specialist, Honours BSc Psychology and Neuroscience, all joint BSc Psychology programs, or permission of the department.",,
+PS461,"PS361, (or PS261 and two of PS394, PS395, PS397, PS487). Registration status: Honours BA Psychology: Research Specialist, Honours BSc Psychology and Neuroscience, all joint BSc Psychology programs, or permission of the department.",,
+PS462,"PS362, (or PS262 and two of PS394, PS395, PS397, PS487). Registration status: Honours BA Psychology: Research Specialist, Honours BSc Psychology and Neuroscience, all joint BSc Psychology programs, or permission of the department.",,
+PS463,"PS363, (or PS263 and two of PS394, PS395, PS397, PS487). Registration status: Honours BA Psychology: Research Specialist, Honours BSc Psychology and Neuroscience, all joint BSc Psychology programs, or permission of the department.",,
+PS467,"PS367 OR (PS267 and two of PS394, PS395, PS397, PS487). Registration status: Honours BA Psychology: Research Specialist, Honours BSc Psychology and Neuroscience, all joint BSc Psychology programs, or permission of the department.",,"PS330d, PS465."
+PS470,"PS370, (or PS270 and two of PS394, PS395, PS397, PS487). Registration status: Honours BA Psychology: Research Specialist, Honours BSc Psychology and Neuroscience, all joint BSc Psychology programs or permission of the department.",,
+PS472,"PS270, PS295",,PS374
+PS474,"PS275; One of PS280, PS371, or PS379; One of PS276 or PS377. Location Waterloo campus",,
+PS475,"PS375, (or PS275 and two of PS394, PS395, PS397, PS487). Registration status: Honours BA Psychology: Research Specialist, Honours BSc Psychology and Neuroscience, all joint BSc Psychology programs or permission of the department.",,
+PS476,"PS275; One of PS280, PS371, or PS379; One of PS276 or PS377",,
+PS480,"PS280, and one of PS271, PS381. Registration status: Honours BA Psychology: Research Specialist, Honours BSc Psychology and Neuroscience, all joint BSc Psychology programs or permission of the department.",,
+PS482,PS282,,
+PS487,PS295 and PS296,,PS397.
+PS490,Registration status: Year 3 or Year 4 Honours Psychology (or permission of the department).,,
+PS492,"Registration status: Year 3 or Year 4 in any discipline. A 200-level course in research methods (e.g., PS295, CS235, GESC258, GS202, HE201, PO217, SY280, SY281) and PS282 or permission of the department.",,
+PS499,"Two of PS394, PS395, PS397, PS398, PS487, one of which must be either PS394 or PS395. Registration status: Year 4 Honours BA Psychology: Research Specialist, Honours BSc Psychology and Neuroscience, all joint BSc Psychology programs.",,
+RE100,,,
+RE101,,,
+RE103,,,
+RE104,,,
+RE105,,,
+RE106,,,
+RE109,,,
+RE202,,,
+RE203,,,
+RE204,,,
+RE205,,,"RE212*, GS224."
+RE206,,,GS223
+RE207,,,
+RE209,,,PP209 Location Waterloo
+RE210,,,
+RE211,,,
+RE213,,,MZ201
+RE215,,,
+RE216,,,
+RE220,,,
+RE221,,,
+RE222,,,
+RE224,,,WS224
+RE227,,,
+RE230,,,
+RE231,,,MZ200
+RE233,,,
+RE239,Minimum 0.5 credit completion in a Religion and Culture course recommended,,
+RE244,,,RE344
+RE249,Minimum 0.5 junior credit Religion and Culture completed; Registration Status: Senior Student,,
+RE250,,,RE111.
+RE251,,,RE112.
+RE252,,,PP220
+RE255,,,
+RE265,,,
+RE285,,,
+RE288,,,
+RE290,Permission of department,,RE290 may only count once towards the program or degree even if it has a different letter code.
+RE301,,,MZ301.
+RE303,,,
+RE304,,,
+RE305,,,RE302A-B
+RE307,,,
+RE308,,,
+RE313,,,HS410.
+RE317,,,
+RE318,,,
+RE320,,,
+RE321,,,"GS321, GS332."
+RE323,,,
+RE331,,,
+RE332,,,RE349q.
+RE333,,,
+RE335,,,RS235 (UW/Conrad Grebel)
+RE336,,,
+RE337,,,
+RE338,,,MZ338
+RE339,Registration status: senior student,,"RE349G, MZ339."
+RE342,,,
+RE348,,,
+RE349,,,
+RE350,,,AN351
+RE355,,,
+RE366,"For GS students: 1.0 credit in 200 level GS courses, or permission of the department.",,GS366.
+RE372,,,"GS372, WS372"
+RE374,,,
+RE377,,,"MZ377, WS377"
+RE380,,,
+RE385,Registration status: Senior student,,RE349t
+RE388,"Third-year standing by time of travel; at least 1.0 credit in 200 level RE courses, or permission of the instructor.",,
+RE400,Year 4 honours standing or permission of the department.,,
+RE407,2.0 senior credits or permission of the instructor,or,
+RE424,RE250 or permission of the department.,,
+RE432,RE215 and RE216 or permission of the department.,,
+RE440,Registration status: senior student.,,RE449H.
+RE449,Permission of the department.,,
+RE455,RE255 or permission of the department.,,
+RE477,,,
+RE490,Permission of the department.,,RE490*.
+SAFE200,,,
+SAFE203,"0.5 credit selected from the following courses: EN241, HR260 / SOJE260, HS200, MB109/OL109, OL200 /MB200, SAFE200",,
+SAFE210,,,
+SAFE220,,,
+SAFE240,SAFE210 and SAFE220,,
+SAFE313,"0.5 credit selected from the following courses: EN241, HR260 / SOJE260, HS200, MB109/OL109, OL200 /MB200, SAFE200, SAFE210",,
+SAFE314,"SAFE203, and 0.5 credit selected from the following courses: HR260 / SOJE260, HS200, MB109/OL109, MB200/ OL200, SAFE200, SAFE210",,
+SAFE316,"0.5 credit selected from the following courses: EN241, HR260 / SOJE260, HS200, MB109/OL109, MB200/ OL200, SAFE200, SAFE210",,
+SAFE320,(SAFE210 and SAFE220) or (EN241),,
+SAFE402,"0.5 credit selected from the following courses: EN241, HR260 / SOJE260, HS200, MB109/OL109, MB200 or OL200, SAFE200, SAFE210",,
+SAFE414,SAFE320,,SAFE614
+SAFE415,SAFE314,,SAFE615
+SAFE416,"SAFE203, and 0.5 credit selected from the following courses: EN241, HR260 / SOJE260, HS200, MB109/OL109, MB200/ OL200, SAFE200, SAFE210",,
+SE200,Regristration status: Year 2.,,
+SE201,SE200 or permission of the department,,
+SE300,SE201,,
+SE340,SE200 or permission of the SE Coordinator,,
+SE350,"SE200, and either GS220, GS221, AN100 or KS100; or permission of the department.",,
+SE364,,,"GS364 *, SE330."
+SE400,SE300; registration status: Year 4.,,
+SKRT201,,,RE302
+SKRT202,SKRT201 or RE302,,
+SOJE100,,,"CT100, CT121."
+SOJE200,Registration status: Senior student.,,CT200.
+SOJE202,SOJE100 (or CT121).,,CT202.
+SOJE203,,,
+SOJE204,,,CT204.
+SOJE205,,,
+SOJE215,Registration Status: Senior Student,,"CT111, CT212, CT215."
+SOJE222,,,"UX222, MX222, SOJE222"
+SOJE226,Registration status: senior student.,,"CT226, DMJN226, JN226, MX226."
+SOJE227,,,
+SOJE250,Registration status: senior student.,,"CT250, CT266, OL266."
+SOJE252,Registration Status: LEAF student.,,CT252.
+SOJE253,Registration status: senior student. Note: It is recommended that students complete SOJE100 (or CT121) prior to registering in this course.,,"PP253, CT253."
+SOJE255,Registration status: senior student.,,"CT255, CT345, SY307."
+SOJE260,,,
+SOJE300,"Registration status: Year 3 or Year 4 Honours BA Social and Environmental Justice or the former Honours BA Society, Culture and Environment, and permission of the instructor",,
+SOJE310,Registration status: Year 3 or Year 4. Note: It is recommended that students complete SOJE250 / LY250 or OL266 prior to registration in this course.,,CT310.
+SOJE312,Registration status: Year 3 or Year 4. Note: It is recommended that students complete CT111 or CT212 or SOJE215 prior to registration in this course.,,CT312.
+SOJE324,Registration status: senior student.,,
+SOJE326,,,
+SOJE355,Registration status: senior student.,,"CT355, HR355, SY332."
+SOJE367,"Year 3 or 4 status required and permission of the instructor. Completion of BF190, BF199, BF290, BF299 strongly recommended.",,CT367.
+SOJE370,Registration status: senior student.,,"CT370, HR370, SY334."
+SOJE401,Registration status: Year 3 or Year 4.,,"CT400a, CT401."
+SOJE403,Registration status: Year 4.,,"CT402, CT403, CT420."
+SOJE408,Registration status: Year 3 or Year 4.,,CT408.
+SOJE417,Registration status: Year 4.,,CT417.
+SOJE419,"Registration status: Year 4 Honours BA Social and Environmental Justice or the former Year 4 Honours BA Society, Culture and Environment, or the former Year 4 Honours BA Contemporary Studies.",,"CT417A, CT419."
+SOJE425,"Registration status: Year 4 Honours BA Social and Environmental Justice or the former Year 4 Honours BA Society, Culture and Environment, or the former Year 4 Honours BA Contemporary Studies.",,CT425.
+SOJE430,,,
+SP100,,,"SP101 and SP102, SPAN101 and SPAN102 (UW), Heritage speakers, native speakers (except with prior permission of department)"
+SP101,,,"SP100 *, SPAN101 (UW), heritage speakers, native speakers (except with prior permission of department)"
+SP102,SP101 or permission of department,,"SP100 *, SPAN102 (UW), heritage speakers, native speakers (except with prior permission of department)"
+SP201,"SP100 * or SP102, OAC or Grade 12U Spanish (or permission of the department).",,
+SP220,,,
+SP223,SP201 or permission of the department.,,
+SP228,SP201 or permission of the department.,,
+SP242,SP201,,
+SP250,SP201 or permission of the department.,,
+SP265,SP201 or permission of the Department.,,
+SP266,SP201 or permission of the department.,,SP365 (UW).
+SP288,"SP100 *, or SP101, or permission of the department.",,SP200 (0.5 credit prior to Sept 1/2011); SP200* (1.0 credit after Sept 1/2011).
+SP308,SP250 or permission of the Department Location Waterloo,,
+SP318,SP250 or permission of the Department Location Waterloo,,
+SP321,SP223 or SP228 or permission of the department.,,
+SP325,SP223 or SP228 or permission of the department.,,
+SP326,SP223 or permission of the department.,,
+SP327,SP223 or SP228 or permission of the department.,,
+SP328,SP223 or SP228 or permission of the department.,,
+SP336,SP223 or SP228 or permission of the department.,,SP436
+SP408,SP250 or permission of the Department Location Waterloo,,
+SP438,Permission of the department.,,
+SP446,SP223 or SP228 or permission of the department.,,
+SP451,SP250 or permission of the department.,,
+SP465,SP223 or SP228 or permission of the department.,,
+SP466,SP223 or SP228 or permission of the department.,,
+SP467,Permission of the department.,,
+SP496,SP223 or SP228 or permission of the department.,,
+ST230,"One of: MA101, MA103, or MA110",,"MA240, MA241, BU205, BU255, EC205, EC255, EC285, ST231; prior credit for ST260, current enrolment in ST260."
+ST231,"One of: MA100, MA101, MA102, MA103, MA110.",,"BU205, BU255, EC205, EC255, EC285, MA141, MA240, MA241, PS296, ST230; prior credit for ST260; current enrolment in ST260."
+ST259,"MA104, or (one of MA101, MA103, and one of MA120, MA121, MA122, MA123)",,
+ST260,ST259.,,"MA240, MA241, BU205, BU255, EC205, EC255, EC285, [Note: Students holding credit in statistical quantitative methods courses other than those listed above are strongly advised to consult with their home departments before registering in ST260.]"
+ST344,"ST260 or (ST259 and one of ST230, ST231).",,MA344.
+ST358,"ST259 and one of MA200, MA201.",,
+ST359,"MA200 or MA201, ST259.",,MA340.
+ST361,"MA200 or MA201, ST260 or (ST259 and one of ST230, ST231).",,MA341.
+ST362,"MA122 or MA123; and ST260 or (ST259 and one of ST230, ST231).",,
+ST451,MA250 and ST359.,,MA451
+ST462,ST362 or equivalent courses from other departments.,,MA348.
+ST463,"ST361, ST362; MA307 or MA371 is recommended.",,
+ST473,"MA270, MA307 or MA371, ST362.",,
+ST474,"CP104 or MA207; MA200 or MA201; ST260 or (ST259 and one of ST230, ST231); and a 0.5 MA/ST credit at the 300 level (MA307 is recommended).",,MA495H.
+ST490,ST359.,,MA490.
+ST491,ST362.,,
+ST492,,,
+ST494,ST362.,,
+SY101,,,SY100*.
+SY103,,,SY102.
+SY201,Registration Status: Senior Student,,
+SY206,Registration Status: Senior Student,,
+SY207,SY101 or SY103,,SY203*.
+SY208,SY207.,,SY203*.
+SY210,SY101 or SY103,,"SY204*, SY301."
+SY211,Registration Status: Senior Student,,
+SY213,SY101 or SY103 or GS101,,SY206B
+SY215,Registration Status: Senior Student,,"HS200, SY322, SY323*."
+SY216,Registration Status: Senior Student,,"CT227, HS227, SOJE227."
+SY218,Registration Status: Senior Student,,"CC401, SY318*."
+SY224,Registration Status: Senior Student,,CT470.
+SY231,Registration Status: Senior Student,,
+SY232,Registration Status: Senior Student,,
+SY241,Registration Status: Senior Student,,
+SY242,Registration Status: Senior Student,,
+SY280,SY101 or SY103,,"SY235, SY285*."
+SY281,SY101 or SY103,,SY285*.
+SY303,"One of SY207 (or SY203*), SY280, SY281, or YC100 and YC200, (or permission of the department).",,
+SY305,SY207 (or SY203*) or permission of the department.,,
+SY306,,,SY406
+SY309,At least 1.0 senior SY credit or permission of the department.,,
+SY311,"One of SY207 (or SY203*), SY280, SY281 or 1.0 senior RE credit (or permission of the department).",,"RE311*, SY311*."
+SY312,SY281 or permission of the department.,,SY309C.
+SY314,"SY280 (or one of CS235, PO217, PS291, or PS295); and SY281",,SY309F.
+SY316,SY207 (or SY203*) or possession of an Ontario Teacher's Certificate (or its equivalent).,,NU2095 (Nipissing University)
+SY317,SY280 or SY281,,SY309h
+SY321,"One of SY207, (or SY203*), SY280, SY281 (or permission of the department).",,"HS205, SY323*."
+SY324,SY207 (or SY203*).,,SY309D.
+SY327,SY281,,
+SY329,At least 1.0 senior SY credit or permission of the department.,,
+SY332,"SY101 and one of: AN237, GS101, SY207 (or SY203*), SY210, (or SY204*), SY213, SY338, or WS100.",,"CT355, HR355, SOJE355, SY202*."
+SY334,SY210 (or SY204*) or SY213,,"CT370, HR370, SOJE370, SY234."
+SY338,"One of AN200, GS211, SY210 (or SY204*), SY213, or SY334.",,"AN338, SY206w."
+SY339,SY207 (or SY203*) or permission of the department.,,HR219 / HS219.
+SY382,"SY101, SY280.",,SY236.
+SY389,"SY101, SY207 (or SY203*).",,SY387; SY388.
+SY402,(SY387 or SY388) or SY389.,,
+SY405,SY210 (or SY204*) or SY213,,SY452c.
+SY408,SY210 (or SY204*) or SY213,,
+SY409,SY210 (or SY204*)or SY213,,
+SY412,"SY210 (or SY204*) or SY213; or SY201; SY389 or (SY387 or SY388), or YC100, YC200 and YC300 *.",,SY452k.
+SY413,SY210 (or SY204* or SY320) or SY213 or SY339 or SY389,,
+SY414,SY210 (or SY204*) or SY213,,SY452n.
+SY415,"SY210 (or SY204*) or SY213 or SY321 or SY215 or (SY322, SY323)",,
+SY416,SY210 (or SY204*) or SY213 or SY316 or SY332,,SY452t.
+SY417,SY210 (or SY204*) or SY213 or permission of the department.,,SY452q.
+SY418,SY210 (or SY204*) or SY213 or SY332,,SY452p.
+SY419,SY210 (or SY204*) or SY213,,SY452s.
+SY421,SY210 (or SY204*) or SY213 or SY232 or permission of the department.,,SY452w.
+SY423,SY210 (or SY204*) or SY213 or SY201 or SY316.,,SY452Y.
+SY425,Registration status: Year 4 Sociology program,,SY452H
+SY450,SY101 and 1.0 senior SY credit.,Registration in any other Year 4 Honours Sociology course.,
+SY452,Permission of the department.,,
+SY489,SY281 or PS398 (or permission of the department).,,KP462.
+SY490,"SY280, or one of PO217, CS235, PS295, GG258 (or GESC258), HE201, KP261; and SY382, or one of PS296, PO218, BU205 (or EC205), BU255 (or EC255), EC285, KP262, GG254 (or GESC254); or (permission of the department).",,PS394.
+SY492,Registration status: Year 4 Honours Sociology and permission of the department.,,
+UU100,,,HS302
+UU101,,,
+UU150,,,"MU158, MUMT101"
+UU201,At least 5.0 credits at the 100 level.,,
+UU299,,,
+UU300,,,
+UU350,Registration Status: Senior Student,,
+UU399,UU299,,
+UU400,Registration Status: Year 4,,Registration Status: Health Studies programs Location Brantford students only
+UU401,Year 4 student with a minimum GPA of 9.00.,,
+UU499,"Registration status: Year 4 Minimum cumulative GPA: 9.0 Eligible programs: any Honours major in a FHSS department or program (Criminology, Community Health, Game Design and Development, Psychology or Public Safety) or completing a FHSS minor or option (Leadership) in conjunction with a FHSS major. Permission of a FHSS full-time faculty member (Criminology, Community Health, Game Design and Development, Leadership, Psychology, or Public Safety) who agrees to supervise your thesis. At the time of registration, students must have completed PS295 and PS296, or OL/CC/HS 233, or equivalent 200-level or higher research methods / statistics course as appropriate to the disciplinary focus of their thesis project. Prior completion of, or concurrent registration in, more advanced methods and/or statistics courses (e.g., CC327, CC425, CC426, etc.) may prove useful to the student depending on the thesis project.",,CC420 *; HS401; PS499 *; Thesis courses offered through other Laurier departments and programs
+UX100,,,
+UX103,UX100,,"DMJN103, JN103, JN270/UX270."
+UX110,,,
+UX112,UX100,,
+UX115,UX100,,UX271
+UX200,UX100 and UX115,,
+UX201,"UX103, (DMJN103).",,
+UX202,UX201.,,
+UX204,,,
+UX205,UX103 and UX115,,UX300
+UX210,UX110,,
+UX211,Registration Status: Senior student.,,
+UX212,UX211.,,
+UX215,UX115,,UX271
+UX220,Registration Status: Senior student.,,
+UX221,UX220.,,UX320
+UX222,,,"DMJN222, MX222, SOJE222"
+UX230,UX103 and UX215,,
+UX306,UX103,,
+UX307,Registration Status: Senior student.,,
+UX308,UX221,,
+UX312,UX212,,
+UX330,UX230.,,
+UX400,"Registration status: 4 year Honours BDes User Experience Design and UX200, UX215 or UX271 and UX330.",,
+UX410,Registration status: Senior level status.,,
+UX490,"Registration status: Year 3 or Year 4, and approval of the instructor (and program co-ordinator).",,
+WASC202,,,WASC101
+WASC302,"BI111; One of (CH111, CH131, GG101)",,
+WASC303,"BI206; One of (CH111, CH131, GG101)",WASC302 strongly recommended,
+WASC304,"BI111; One of (CH111, CH131, GG101)",,WASC201
+WASC401,"WASC201is recommended. Registration limited to Year 3 and Year 4 majors from Applied Water Science, Biology, Chemistry, Geography, Environmental Science, and Environmental Studies programs.",,WASC301
+WASC403,"BI111, CH111.",,
+WS100,,,WS200.
+WS101,,,
+WS201,Registration status: senior student.,,
+WS202,Registration status: senior student.,,"CA252, HI397."
+WS203,Registration status: senior student.,,
+WS204,Registration status: senior student.,,
+WS205,Registration status: senior student.,,
+WS208,Recommended: WS100.,,
+WS209,Registration status: senior student.,,
+WS210,Registration status: senior student.,,WS290a.
+WS211,Registration status: senior student.,,
+WS212,Registration status: senior student.,,WS301e.
+WS213,Registration status: Senior student,,WS290e
+WS220,,,
+WS224,,,RE224
+WS290,,,
+WS301,Registration status: Year 3 or Year 4; or permission of the instructor.,,
+WS303,WS100 or WS101; and registration status Year 3 or Year 4; or permission of the instructor.,,"WS300, SY403."
+WS304,Registration status: Year 3 or Year 4; or permission of the instructor.,,"WS301F, WS301K."
+WS305,Registration status: Year 3 or Year 4; or permission of the instructor.,,
+WS306,Registration status: Year 3 or Year 4; or permission of the instructor.,,
+WS310,Registration status: Year 3 or Year 4; or permission of the instructor.,,
+WS311,Registration status: Senior student,,WS301j
+WS320,Registration status: Year 3 or Year 4.,,PO320
+WS346,1.0 credit in FS courses or permission of the department. Registration status: Year 3 or Year 4.,,FS346
+WS372,,,RE372
+WS377,,,"RE377, MZ377"
+WS390,Permission of the program co-ordinator.,,
+WS400,Registration in WS honours program and permission of the co-ordinator.,,
+WS490,"Registration in Year 4 Honours WS program, or permission of the co-ordinator.",,
+YC100,,,
+YC200,Registration status: senior student.,,
+YC201,Registration status: senior student.,,
+YC208,,,
+YC230,,,CO230.
+YC300,"UU150, YC200.",,
+YC302,,,
+YC310,Registration Status: Senior Student,,CT413e.
+YC319,,,
+YC320,,,
+YC326,Registration Status: Senior Student,,"CT326, SOJE326."
+YC350,Registration status: Year 3 or Year 4 of the Youth and Children’s Studies Program.,,
+YC365,,,
+YC400,YC300 * and registration status: Year 4 Honours Youth and Children’s Studies program or permission of instructor.,,
+YC401,,,
+YC430,Registration Status: Senior Student,,CT430.
+YC440,Registration status: Year 3 or Year 4,,
+YC490,"Registration status: Year 3 or Year 4, Honours Youth and Children's Studies Program, and approval of the program co-ordinator.",,
+DMJN202,,,"JN201, JN202."
+DMJN204,DMJN202 or registration status: senior student.,,JN204.
+DMJN208,,,JN208.
+DMJN211,,,
+DMJN213,,,"JN313, OL313, DMJN313."
+DMJN214,Registration Status: Senior Student,,"HR312, JN214, JN312."
+DMJN226,,,
+DMJN230,,,CUL8000. Not available to students in Advanced Standing Honours BA DMJN program (Advanced Standing: Conestoga College Journalism Diploma program graduates) Location Brantford
+DMJN231,,,DME8090. Not available to students in Advanced Standing Honours BA DMJN program (Advanced Standing: Conestoga College Journalism Diploma program graduates) Location Brantford
+DMJN232,,,DME8080. Not available to students in Advanced Standing Honours BA DMJN program (Advanced Standing: Conestoga College Journalism Diploma program graduates) Location Brantford
+DMJN252,Registration Status: Senior Student,,"HR252, JN252."
+DMJN253,,,JN253.
+DMJN301,Registration status: senior student.,,"EY301, JN301."
+DMJN307,Registration Status: Senior Student,,"JN207, JN307, MX207."
+DMJN308,DMJN208.,,JN308.
+DMJN314,,,
+DMJN319,DMJN214.,,JN319.
+DMJN327,Registration status: senior student.,,"JN227, JN327, MX327."
+DMJN328,DMJN208.,,"JN334, HR334."
+DMJN330,DMJN230,,DME8100. Not available to students in Advanced Standing Honours BA DMJN program (Advanced Standing: Conestoga College Journalism Diploma program graduates) Location Brantford
+DMJN331,DMJN231,,DME8130. Not available to students in Advanced Standing Honours BA DMJN program (Advanced Standing: Conestoga College Journalism Diploma program graduates) Location Brantford
+DMJN332,DMJN232,,DME8150. Not available to students in Advanced Standing Honours BA DMJN program (Advanced Standing: Conestoga College Journalism Diploma program graduates) Location Brantford
+DMJN340,DMJN101 and registration status: Year 3 or 4. DMJN202 strongly recommended.,,JN240.
+DMJN410,At least 1.0 senior DMJN credit and permission of the instructor.,,JN410.
+DMJN420,Registration status: Year 4 of Honours Digital Media and Journalism Program or Media Studies Option.,,"JN406, JN420."
+DMJN422,DMJN307 and registration status: Year 4 Digital Media and Journalism.,,JN422.
+DMJN423,"DMJN422, and registration status: Year 4 Honours Digital Media and Journalism Program.",,"JN423, JN424, JN425."
+DMJN499,Registration status: Year 3 or Year 4 of the Honours Digital Media and Journalism program.,,JN499.
+MU340,MU141,,
+MU341,MU340.,,
+MU381,,,
+MU481,,,
+MUMI101,,,"MU202, MU141, MUCE101"
+MUMI102,,,"MU158, UU150, MUMT101"
+MUMI103,,,
+MUMI104,,,MUST111 °
+MUMI105,,,"MU121, MUAC171"
+MUMI121,Permission of the Faculty.,,"MU161, MUAC101"
+MUMI122,MUMI121,,"MU161, MUAC102"
+MUMI123,Permission of the Faculty,,"MU181, MUCP102, MUMI202"
+MUMI151A,Permission of the Faculty.,,"MU181, MUEN112A °, MUEN112B, MUMI151B"
+MUMI151B,,,"MU181, MUEN112A °, MUEN112B, MUMI151"
+MUMI152A,Permission of the Faculty.,,"MU181, MUEN113A °, MUEN113B, MUMI152B"
+MUMI152B,,,"MU181, MUEN113A °, MUEN113B, MUMI152A °"
+MUMI153A,Permission of the Faculty.,,"MU181, MUEN114A °, MUEN114B, MUMI153B"
+MUMI153B,,,"MU181, MUEN114A °, MUEN114B, MUMI153A °"
+MUMI154A,Permission of the Faculty.,,"MU181, MUEN121A °, MUEN121B, MUMI154B"
+MUMI154B,,,"MU181, MUEN121A °, MUEN121B, MUMI154A °"
+MUMI155A,Permission of the Faculty.,,
+MUMI155B,,,"MU181, MUEN122A °, MUEN122B, MUMI155A °"
+MUMI156A,Permission of the Faculty.,,"MU181, MUEN123A °, MUEN123B, MUMI156B"
+MUMI156B,,,"MU181, MUEN123A °, MUEN123B, MUMI156A °"
+MUMI201,MUMI101 or MUCE101,,"MU208, MUCE201"
+MUMI202,MUMI101 or MUCE101,,"MU181, MUMI123, MUCE203"
+MUMI203,,,"MU274, MUAC241"
+MUMI204,,,MUAC272
+MUMI205,,,"MU275, MUAC281"
+MUMI206,,,"MUAC291,"
+MUMI211,,,"MU225, MUBU225"
+MUMI212,,,"MU226, MUBU226"
+MUMI213,,,"MU227, MUBU227"
+MUMI214,,,"MU228, MUBU228"
+MUMI215,MUCE101 or MUCE101,,"MU240, MUCE221"
+MUMI223,MUMI123,,"MU260A, MUCP201"
+MUMI224,MUMI223,,"MU260B, MUCP202"
+MUMI251A,Permission of the Faculty.,,"MU281, MUMI251B, MUEN212A °"
+MUMI251B,,,"MU281, MUMI251A °, MUEN212A °, MUEN212B"
+MUMI252A,Permission of the Faculty,,"MU281, MUMI252B, MUEN213A °, MUEN213B"
+MUMI252B,,,"MU281, MUMI252A °, MUEN213A °, MUEN213B"
+MUMI253A,Permission of the Faculty.,,"MU281, MUEN214A °, MUEN214B, MUMI253B"
+MUMI253B,,,"MU281, MUEN214A °, MUEN214B, MUMI253A °"
+MUMI254A,Permission of the Faculty.,,"MU281, MUMI254B, MUEN221A °, MUEN221B"
+MUMI254B,,,"MU281, MUMI254, MUEN221A °, MUEN221B"
+MUMI255A,Permission of the Faculty,,"MU281, MUMI255B, MUEN222A °, MUEN222B"
+MUMI255B,,,"MU281, MUMI255A °, MUEN222A °, MUEN222B"
+MUMI256A,Permission of the Faculty.,,"MU281, MUEN223A °, MUEN223B, MUMI256B"
+MUMI256B,,,"MU281, MUMI256A °, MUEN223A °, MUEN223B"
+MUMI261,,,"MU201J, MUPS141A°, MUPS141B, MUPS141C, MUPS141D*, MUPS142A°, MUPS142B, MUPS142C, MUPS142D*"
+MUMI290,Permission of the Instructor,,MUST290
+MUMI299,,,

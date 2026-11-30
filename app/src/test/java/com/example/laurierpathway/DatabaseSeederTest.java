@@ -352,7 +352,8 @@ public class DatabaseSeederTest {
             assertTrue("duplicate programId " + p.programId, programIds.add(p.programId));
             assertNotNull("null title for " + p.programId, p.title);
             assertTrue("bad type for " + p.programId,
-                    p.type.equals("MINOR") || p.type.equals("OPTION") || p.type.equals("CONCENTRATION"));
+                    p.type.equals("MINOR") || p.type.equals("OPTION") || p.type.equals("CONCENTRATION")
+                            || p.type.equals("MAJOR"));
             assertTrue("totalCreditsRequired should be positive for " + p.programId,
                     p.totalCreditsRequired > 0);
 
@@ -394,11 +395,14 @@ public class DatabaseSeederTest {
                     courseCodes.contains(code));
         }
 
-        // Every program needs course links, or its detail screen and checklist are empty.
+        // Every minor, option and concentration needs course links, or its detail screen is
+        // empty. Majors may be built only from subject-credit rules (e.g. History), so they
+        // are exempt.
         Set<String> programsWithCourses = new HashSet<>();
         for (ProgramCourseCrossRef x : refs) programsWithCourses.add(x.programId);
-        for (String id : programIds) {
-            assertTrue("no courses linked to " + id, programsWithCourses.contains(id));
+        for (Program p : programs) {
+            if ("MAJOR".equals(p.type)) continue;
+            assertTrue("no courses linked to " + p.programId, programsWithCourses.contains(p.programId));
         }
     }
 

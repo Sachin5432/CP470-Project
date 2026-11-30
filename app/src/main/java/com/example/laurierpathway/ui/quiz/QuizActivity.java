@@ -1,11 +1,14 @@
 package com.example.laurierpathway.ui.quiz;
 
 import android.content.Intent;
+import android.graphics.Typeface;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.Button;
+import android.widget.CheckBox;
+import android.widget.CompoundButton;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.RadioButton;
@@ -22,8 +25,10 @@ import com.example.laurierpathway.controller.QuizQuestionBank;
 import com.example.laurierpathway.controller.QuizScorer;
 import com.example.laurierpathway.data.model.Program;
 import com.example.laurierpathway.data.model.ProgramMatch;
+import com.example.laurierpathway.data.model.RequirementGroup;
 import com.example.laurierpathway.data.repository.DataCallback;
 import com.example.laurierpathway.data.repository.PathwaysRepository;
+import com.example.laurierpathway.ui.common.BackNav;
 import com.example.laurierpathway.ui.common.BottomNavHelper;
 import com.example.laurierpathway.ui.common.NavContract;
 
@@ -34,11 +39,12 @@ import java.util.List;
 /**
  * The Program Discovery Quiz (Issue #4).
  *
- * <p>56 work-activity items, 8 per interest tag, presented as 8 pages of 7 - one item per
- * tag on each page, so the student never meets a run of same-category items. Each item is
- * answered on a five-point strongly-dislike to strongly-like scale stored as 0..4.
+ * <p>25 items over 4 pages: two pages of subject strengths (Mathematics, Chemistry,
+ * Philosophy, ...) rated Struggled..One of my best, with a "didn't take it" option, then two
+ * pages of work-activity statements rated Strongly dislike..Strongly like, one per tag per
+ * page. Responses are stored as 0..4, or NOT_TAKEN for a skipped subject.
  *
- * <p>Rotation safety: the page index and the whole 56-entry response array are written to
+ * <p>Rotation safety: the page index and the whole 25-entry response array are written to
  * {@code onSaveInstanceState}, so turning the phone mid-quiz loses nothing.
  */
 public class QuizActivity extends AppCompatActivity {
@@ -66,6 +72,7 @@ public class QuizActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_quiz);
+        BackNav.install(this);
 
         pages         = QuizQuestionBank.pages();
         itemContainer = findViewById(R.id.ll_quiz_item_container);
@@ -123,32 +130,48 @@ public class QuizActivity extends AppCompatActivity {
         LayoutInflater inflater = LayoutInflater.from(this);
         List<QuizQuestionBank.Item> page = pages.get(pageIndex);
 
+        // Each page holds a single kind of item, so one stem fits the whole page.
+        boolean subjectPage = !page.isEmpty() && page.get(0).isSubject();
+        ((TextView) findViewById(R.id.tv_quiz_stem))
+                .setText(subjectPage ? R.string.quiz_stem_subjects : R.string.quiz_stem);
+
         for (final QuizQuestionBank.Item item : page) {
             View row = inflater.inflate(R.layout.item_quiz_question, itemContainer, false);
 
             TextView prompt = row.findViewById(R.id.tv_item_text);
             prompt.setText(item.text);
+            if (item.isSubject()) prompt.setTypeface(prompt.getTypeface(), Typeface.BOLD);
+
+            ((TextView) row.findViewById(R.id.tv_scale_low)).setText(item.isSubject()
+                    ? R.string.quiz_strength_low : R.string.quiz_scale_low);
+            ((TextView) row.findViewById(R.id.tv_scale_high)).setText(item.isSubject()
+                    ? R.string.quiz_strength_high : R.string.quiz_scale_high);
 
             final RadioGroup group = row.findViewById(R.id.rg_item_response);
+            final CheckBox notTaken = row.findViewById(R.id.cb_item_not_taken);
             final int[] buttonIds = {
                     R.id.rb_response_0, R.id.rb_response_1, R.id.rb_response_2,
                     R.id.rb_response_3, R.id.rb_response_4
             };
 
             // Label each option for screen readers; the visible anchors sit under the row.
+            String[] labels = item.labels();
             for (int code = 0; code < buttonIds.length; code++) {
                 RadioButton button = row.findViewById(buttonIds[code]);
-                button.setContentDescription(QuizQuestionBank.RESPONSE_LABELS[code]);
+                button.setContentDescription(labels[code]);
             }
 
-            // Restore any previous answer before attaching the listener.
+            // Restore any previous answer before attaching the listeners.
             group.setOnCheckedChangeListener(null);
+            notTaken.setOnCheckedChangeListener(null);
+            notTaken.setVisibility(item.isSubject() ? View.VISIBLE : View.GONE);
             int existing = responses[item.id];
             if (existing >= QuizQuestionBank.MIN_RESPONSE && existing <= QuizQuestionBank.MAX_RESPONSE) {
                 group.check(buttonIds[existing]);
             } else {
                 group.clearCheck();
             }
+            notTaken.setChecked(existing == QuizQuestionBank.NOT_TAKEN);
 
             group.setOnCheckedChangeListener(new RadioGroup.OnCheckedChangeListener() {
                 @Override
@@ -156,8 +179,23 @@ public class QuizActivity extends AppCompatActivity {
                     for (int code = 0; code < buttonIds.length; code++) {
                         if (buttonIds[code] == checkedId) {
                             responses[item.id] = code;
+                            // A rating and "didn't take it" are mutually exclusive.
+                            if (notTaken.isChecked()) notTaken.setChecked(false);
                             break;
                         }
+                    }
+                    updateChrome();
+                }
+            });
+
+            notTaken.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+                @Override
+                public void onCheckedChanged(CompoundButton button, boolean checked) {
+                    if (checked) {
+                        responses[item.id] = QuizQuestionBank.NOT_TAKEN;
+                        group.clearCheck();   // fires the group listener with -1: no-op
+                    } else if (responses[item.id] == QuizQuestionBank.NOT_TAKEN) {
+                        responses[item.id] = QuizQuestionBank.UNANSWERED;
                     }
                     updateChrome();
                 }
@@ -261,8 +299,14 @@ public class QuizActivity extends AppCompatActivity {
                     return;
                 }
 
+                // Recommend minors, options and concentrations; honours majors are in the
+                // catalogue for the Degree Path Planner, not for quiz matching.
+                List<Program> candidates = new ArrayList<>();
+                for (Program p : programs) {
+                    if (!RequirementGroup.TYPE_MAJOR.equals(p.type)) candidates.add(p);
+                }
                 List<ProgramMatch> top =
-                        QuizScorer.topPrograms(finalResponses, programs, TOP_MATCH_COUNT);
+                        QuizScorer.topPrograms(finalResponses, candidates, TOP_MATCH_COUNT);
 
                 ArrayList<String> matchIds = new ArrayList<>(top.size());
                 int[] matchScores = new int[top.size()];

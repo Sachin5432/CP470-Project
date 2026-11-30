@@ -7,118 +7,152 @@ import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
 import com.example.laurierpathway.controller.QuizQuestionBank;
+import com.example.laurierpathway.controller.QuizQuestionBank.Item;
+import com.example.laurierpathway.controller.QuizQuestionBank.Kind;
 
 import org.junit.Test;
 
+import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-/** Structural tests for the quiz item bank (Issue #4). */
+/** Structural tests for the 25-item quiz bank (Issue #4). */
 public class QuizQuestionBankTest {
 
     @Test
-    public void bankHasFiftySixItems() {
-        assertEquals(56, QuizQuestionBank.TOTAL_ITEMS);
-        assertEquals(56, QuizQuestionBank.allItems().size());
+    public void bankHasTwentyFiveItems() {
+        assertEquals(25, QuizQuestionBank.TOTAL_ITEMS);
+        assertEquals(25, QuizQuestionBank.allItems().size());
     }
 
     @Test
-    public void itemIdsAreZeroToFiftyFiveWithNoGapsOrDuplicates() {
+    public void elevenSubjectItemsAndFourteenActivityItems() {
+        assertEquals(11, QuizQuestionBank.itemsOfKind(Kind.SUBJECT).size());
+        assertEquals(14, QuizQuestionBank.itemsOfKind(Kind.ACTIVITY).size());
+    }
+
+    @Test
+    public void itemIdsAreZeroToTwentyFourWithNoGapsOrDuplicates() {
         Set<Integer> ids = new HashSet<>();
-        for (QuizQuestionBank.Item item : QuizQuestionBank.allItems()) {
+        for (Item item : QuizQuestionBank.allItems()) {
             assertTrue("duplicate id " + item.id, ids.add(item.id));
         }
-        assertEquals(56, ids.size());
-        for (int i = 0; i < 56; i++) {
+        for (int i = 0; i < 25; i++) {
             assertTrue("missing id " + i, ids.contains(i));
+            assertEquals(i, QuizQuestionBank.itemById(i).id);
+        }
+        assertNull(QuizQuestionBank.itemById(-1));
+        assertNull(QuizQuestionBank.itemById(25));
+    }
+
+    @Test
+    public void quizAsksAboutTheCoreSchoolSubjects() {
+        Set<String> subjects = new HashSet<>();
+        for (Item item : QuizQuestionBank.itemsOfKind(Kind.SUBJECT)) subjects.add(item.text);
+        for (String expected : Arrays.asList("Mathematics", "Computer Science", "Physics",
+                "Chemistry", "Biology", "English", "Philosophy", "History")) {
+            assertTrue("missing subject " + expected, subjects.contains(expected));
         }
     }
 
     @Test
-    public void everyTagHasExactlyEightItems() {
+    public void subjectsMapToTheExpectedTags() {
+        assertEquals("DATA",    tagOfSubject("Mathematics"));
+        assertEquals("TECH",    tagOfSubject("Computer Science"));
+        assertEquals("SCIENCE", tagOfSubject("Physics"));
+        assertEquals("SCIENCE", tagOfSubject("Chemistry"));
+        assertEquals("ARTS",    tagOfSubject("English"));
+        assertEquals("ARTS",    tagOfSubject("Philosophy"));
+    }
+
+    private static String tagOfSubject(String name) {
+        for (Item item : QuizQuestionBank.itemsOfKind(Kind.SUBJECT)) {
+            if (item.text.equals(name)) return item.tag;
+        }
+        throw new AssertionError("no subject " + name);
+    }
+
+    @Test
+    public void everyTagHasTwoActivitiesAndAtLeastOneSubject() {
+        int total = 0;
         for (String tag : QuizQuestionBank.TAG_ORDER) {
-            assertEquals("wrong count for " + tag, 8, QuizQuestionBank.itemsForTag(tag).size());
+            int activities = 0, subjects = 0;
+            for (Item item : QuizQuestionBank.itemsForTag(tag)) {
+                if (item.isSubject()) subjects++; else activities++;
+            }
+            assertEquals("activities for " + tag, 2, activities);
+            assertTrue("no subject feeds " + tag, subjects >= 1);
+            total += activities + subjects;
         }
+        assertEquals(25, total);
     }
 
     @Test
-    public void everyItemCarriesAKnownTag() {
-        for (QuizQuestionBank.Item item : QuizQuestionBank.allItems()) {
-            assertTrue("unknown tag " + item.tag, QuizQuestionBank.tagIndex(item.tag) >= 0);
-        }
-    }
-
-    @Test
-    public void noTwoItemsShareTheSameText() {
+    public void everyItemCarriesAKnownTagAndNonBlankUniqueText() {
         Set<String> seen = new HashSet<>();
-        for (QuizQuestionBank.Item item : QuizQuestionBank.allItems()) {
+        for (Item item : QuizQuestionBank.allItems()) {
+            assertTrue("unknown tag " + item.tag, QuizQuestionBank.tagIndex(item.tag) >= 0);
+            assertNotNull(item.text);
+            assertFalse(item.text.trim().isEmpty());
             assertTrue("duplicate text: " + item.text, seen.add(item.text));
         }
     }
 
     @Test
-    public void itemTextIsNeverBlank() {
-        for (QuizQuestionBank.Item item : QuizQuestionBank.allItems()) {
-            assertNotNull(item.text);
-            assertFalse(item.text.trim().isEmpty());
+    public void notTakenIsAcceptedOnlyOnSubjectItems() {
+        for (Item item : QuizQuestionBank.allItems()) {
+            for (int r = 0; r <= 4; r++) assertTrue(item.accepts(r));
+            assertFalse(item.accepts(QuizQuestionBank.UNANSWERED));
+            assertFalse(item.accepts(5));
+            assertEquals(item.isSubject(), item.accepts(QuizQuestionBank.NOT_TAKEN));
         }
     }
 
     @Test
-    public void itemByIdRoundTripsAndRejectsOutOfRange() {
-        for (int i = 0; i < 56; i++) {
-            assertEquals(i, QuizQuestionBank.itemById(i).id);
-        }
-        assertNull(QuizQuestionBank.itemById(-1));
-        assertNull(QuizQuestionBank.itemById(56));
+    public void eachKindHasItsOwnFiveLabelScale() {
+        assertEquals(5, QuizQuestionBank.RESPONSE_LABELS.length);
+        assertEquals(5, QuizQuestionBank.STRENGTH_LABELS.length);
+        Item subject = QuizQuestionBank.itemsOfKind(Kind.SUBJECT).get(0);
+        Item activity = QuizQuestionBank.itemsOfKind(Kind.ACTIVITY).get(0);
+        assertEquals("Struggled", subject.labels()[0]);
+        assertEquals("Strongly like", activity.labels()[4]);
     }
 
     @Test
-    public void thereAreEightPagesOfSevenItems() {
-        List<List<QuizQuestionBank.Item>> pages = QuizQuestionBank.pages();
-        assertEquals(8, pages.size());
-        for (List<QuizQuestionBank.Item> page : pages) {
-            assertEquals(7, page.size());
+    public void fourPagesEachOfASingleKind() {
+        List<List<Item>> pages = QuizQuestionBank.pages();
+        assertEquals(QuizQuestionBank.PAGE_COUNT, pages.size());
+        assertEquals(Arrays.asList(6, 5, 7, 7), Arrays.asList(
+                pages.get(0).size(), pages.get(1).size(), pages.get(2).size(), pages.get(3).size()));
+        for (List<Item> page : pages) {
+            Kind kind = page.get(0).kind;
+            for (Item item : page) assertEquals(kind, item.kind);
         }
-    }
-
-    @Test
-    public void eachPageCoversAllSevenTagsExactlyOnce() {
-        for (List<QuizQuestionBank.Item> page : QuizQuestionBank.pages()) {
-            Set<String> tags = new HashSet<>();
-            for (QuizQuestionBank.Item item : page) {
-                assertTrue("tag repeated on a page: " + item.tag, tags.add(item.tag));
-            }
-            assertEquals(7, tags.size());
-        }
+        assertTrue(pages.get(0).get(0).isSubject());
+        assertFalse(pages.get(3).get(0).isSubject());
     }
 
     @Test
     public void pagesCoverEveryItemExactlyOnce() {
         Set<Integer> flattened = new HashSet<>();
-        for (List<QuizQuestionBank.Item> page : QuizQuestionBank.pages()) {
-            for (QuizQuestionBank.Item item : page) {
-                assertTrue("item appears on two pages: " + item.id, flattened.add(item.id));
+        for (List<Item> page : QuizQuestionBank.pages()) {
+            for (Item item : page) {
+                assertTrue("item on two pages: " + item.id, flattened.add(item.id));
             }
         }
-        assertEquals(56, flattened.size());
+        assertEquals(25, flattened.size());
     }
 
     @Test
-    public void consecutivePagesDoNotStartOnTheSameTag() {
-        List<List<QuizQuestionBank.Item>> pages = QuizQuestionBank.pages();
-        for (int p = 0; p + 1 < pages.size(); p++) {
-            assertFalse("pages " + p + " and " + (p + 1) + " start on the same tag",
-                    pages.get(p).get(0).tag.equals(pages.get(p + 1).get(0).tag));
+    public void activityPagesCoverAllSevenTagsAndStartOnDifferentTags() {
+        List<List<Item>> pages = QuizQuestionBank.pages();
+        for (int p = 2; p < 4; p++) {
+            Set<String> tags = new HashSet<>();
+            for (Item item : pages.get(p)) assertTrue(tags.add(item.tag));
+            assertEquals(7, tags.size());
         }
-    }
-
-    @Test
-    public void responseScaleHasFiveLabels() {
-        assertEquals(0, QuizQuestionBank.MIN_RESPONSE);
-        assertEquals(4, QuizQuestionBank.MAX_RESPONSE);
-        assertEquals(5, QuizQuestionBank.RESPONSE_LABELS.length);
+        assertFalse(pages.get(2).get(0).tag.equals(pages.get(3).get(0).tag));
     }
 
     @Test

@@ -22,6 +22,7 @@ import com.example.laurierpathway.data.model.Program;
 import com.example.laurierpathway.data.model.ProgramWithDetails;
 import com.example.laurierpathway.data.repository.DataCallback;
 import com.example.laurierpathway.data.repository.PathwaysRepository;
+import com.example.laurierpathway.ui.common.BackNav;
 import com.example.laurierpathway.ui.common.BottomNavHelper;
 import com.example.laurierpathway.ui.common.NavContract;
 import com.example.laurierpathway.ui.detail.MinorDetailActivity;
@@ -52,6 +53,7 @@ public class QuizResultsActivity extends AppCompatActivity {
 
     private LinearLayout matchContainer;
     private TextView strengthsView;
+    private TextView subjectsView;
     private TextView coursesView;
 
     private PathwaysRepository repository;
@@ -61,9 +63,11 @@ public class QuizResultsActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_quiz_results);
+        BackNav.install(this);
 
         matchContainer = findViewById(R.id.ll_results_matches);
         strengthsView  = findViewById(R.id.tv_results_strengths);
+        subjectsView   = findViewById(R.id.tv_results_subjects);
         coursesView    = findViewById(R.id.tv_results_courses);
         repository     = PathwaysApp.getRepository(this);
 
@@ -103,6 +107,7 @@ public class QuizResultsActivity extends AppCompatActivity {
         TextView subtitle = findViewById(R.id.tv_results_subtitle);
         subtitle.setText(R.string.quiz_results_empty);
         strengthsView.setText("-");
+        subjectsView.setText("-");
         coursesView.setText("-");
     }
 
@@ -111,6 +116,7 @@ public class QuizResultsActivity extends AppCompatActivity {
     private void renderStrengths() {
         if (responses == null) {
             strengthsView.setText("-");
+            subjectsView.setText("-");
             return;
         }
         try {
@@ -122,14 +128,21 @@ public class QuizResultsActivity extends AppCompatActivity {
                 if (i > 0) sb.append("   ·   ");
                 sb.append(tag)
                   .append(' ')
-                  .append(interest.get(tag))
-                  .append('/')
-                  .append(QuizScorer.MAX_PER_TAG);
+                  .append(QuizScorer.tagPercent(interest, tag))
+                  .append('%');
             }
             strengthsView.setText(sb.toString());
+
+            List<String> subjects = QuizScorer.strongSubjects(responses, 4);
+            if (subjects.isEmpty()) {
+                subjectsView.setText(R.string.quiz_results_no_strong_subjects);
+            } else {
+                subjectsView.setText(join(subjects));
+            }
         } catch (IllegalArgumentException e) {
             Log.w(TAG, "Bad response array passed to results", e);
             strengthsView.setText("-");
+            subjectsView.setText("-");
         }
     }
 

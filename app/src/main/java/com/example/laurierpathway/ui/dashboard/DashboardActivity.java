@@ -12,6 +12,7 @@ import com.example.laurierpathway.PathwaysApp;
 import com.example.laurierpathway.R;
 import com.example.laurierpathway.data.model.Program;
 import com.example.laurierpathway.data.repository.DataCallback;
+import com.example.laurierpathway.ui.common.BackNav;
 import com.example.laurierpathway.ui.common.BottomNavHelper;
 import com.example.laurierpathway.ui.welcome.WelcomeActivity;
 
@@ -25,6 +26,7 @@ public class DashboardActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_dashboard);
+        BackNav.install(this);
 
         BottomNavHelper.setup(this, BottomNavHelper.TAB_HOME);
 
