@@ -1,14 +1,13 @@
 <resources>
     <string name="app_name">Laurier Pathways</string>
 
-    <!-- Shared Navigation -->
+    <!-- Tab bar -->
     <string name="nav_home">Home</string>
-    <string name="nav_explore">Explore</string>
     <string name="nav_quiz">Quiz</string>
     <string name="nav_planner">Planner</string>
     <string name="nav_back">Back</string>
 
-    <!-- Welcome & Role Gate -->
+    <!-- Welcome screen -->
     <string name="welcome_kicker">WILFRID LAURIER UNIVERSITY</string>
     <string name="welcome_title">Laurier Pathways</string>
     <string name="welcome_subtitle">Discover minors, options, and concentrations aligned with your courses and career goals.</string>
@@ -18,7 +17,7 @@
     <string name="welcome_admin_btn">Enter Admin Dashboard</string>
     <string name="welcome_invalid_pin">Invalid Department PIN. Please try again.</string>
 
-    <!-- Admin Analytics -->
+    <!-- Admin dashboard -->
     <string name="admin_title">Department Interest Analytics</string>
     <string name="admin_reset_demo">Reset Demo Data</string>
     <string name="admin_reset_success">Demo data reset to baseline Laurier state.</string>
@@ -49,6 +48,11 @@
     <string name="quiz_finish">See my matches</string>
     <string name="quiz_answer_all">Answer every item on this page to continue.</string>
     <string name="quiz_error_no_programs">No programs found, so the quiz cannot be scored. Try resetting the demo data.</string>
+    <string name="quiz_enrolled_question">Are you already a Laurier student?</string>
+    <string name="quiz_enrolled_no">No, I am thinking about coming to Laurier</string>
+    <string name="quiz_enrolled_yes">Yes, I am already enrolled in a program</string>
+    <string name="quiz_enrolled_pick">Which program are you in?</string>
+    <string name="quiz_enrolled_choose">Choose your program</string>
     <string name="quiz_demo_fill">Demo fill</string>
     <string name="quiz_demo_fill_description">Fill the quiz automatically from an interest preset, for demos and testing</string>
     <string name="quiz_demo_title">Fill the quiz as a student interested in…</string>
@@ -60,7 +64,12 @@
     <string name="quiz_results_strengths_heading">YOUR STRONGEST INTERESTS</string>
     <string name="quiz_results_subjects_heading">YOUR STRONGEST SUBJECTS</string>
     <string name="quiz_results_no_strong_subjects">None rated Strong or better.</string>
-    <string name="quiz_results_matches_heading">TOP PROGRAM MATCHES</string>
+    <string name="quiz_results_majors_heading">MAJORS THAT MATCH YOUR INTERESTS</string>
+    <string name="quiz_results_minors_heading">MINORS AND OPTIONS THAT MATCH YOUR INTERESTS</string>
+    <string name="quiz_results_popular_heading">POPULAR WITH STUDENTS IN YOUR MAJOR</string>
+    <string name="quiz_results_popular_note">%1$s students in your major take this</string>
+    <string name="quiz_results_enrolled_note">%1$s students enrolled (%2$s)</string>
+    <string name="quiz_results_for_major">For a student in %1$s, based on your subject strengths and the activities you rated.</string>
     <string name="quiz_results_courses_heading">COURSES YOU MIGHT LIKE</string>
     <string name="quiz_results_retake">Retake the quiz</string>
     <string name="quiz_results_empty">Take the quiz to see your matches.</string>
@@ -74,6 +83,18 @@
     <string name="quiz_error_bookmark">Could not save that program.</string>
 
     <!-- Degree Path Planner (course checklist) -->
+    <!-- Home screen: enrollment numbers from the Registrar Report -->
+    <string name="home_enrollment_heading">LAURIER ENROLLMENT</string>
+    <string name="home_enrollment_heading_term">LAURIER ENROLLMENT · %1$s</string>
+    <string name="home_loading">Loading…</string>
+    <string name="home_error">Enrollment numbers are not available.</string>
+    <string name="home_total">%1$s students</string>
+    <string name="home_breakdown">%1$s undergraduate · %2$s graduate\n%3$s full-time and %4$s part-time undergraduates</string>
+    <string name="home_faculties_heading">Students by faculty</string>
+    <string name="home_popular_majors_heading">Most popular majors</string>
+    <string name="home_popular_minors_heading">Most popular minors and options</string>
+    <string name="home_source">Source: Laurier Registrar Report, %1$s.</string>
+
     <!-- Program detail screen -->
     <string name="detail_bookmark">Bookmark</string>
     <string name="detail_bookmarked">Bookmarked</string>
@@ -86,6 +107,9 @@
     <string name="planner_heading">DEGREE PATH PLANNER</string>
     <string name="planner_view_checklist">View checklist</string>
     <string name="planner_detail_type">%1$s  ·  %2$s credits</string>
+    <string name="planner_type_with_students">%1$s  ·  %2$s credits  ·  %3$s students</string>
+    <string name="planner_students">%1$s students in this program (%2$s)</string>
+    <string name="planner_subject_registrations">This term: %1$s</string>
     <string name="planner_detail_summary">%1$s of %2$s credits  ·  %3$d%%</string>
     <string name="planner_credits_format">%1$s of %2$s credits</string>
     <string name="planner_percent_format">%1$d%%</string>

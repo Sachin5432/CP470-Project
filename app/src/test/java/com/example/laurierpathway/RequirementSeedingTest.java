@@ -39,7 +39,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-/** Seeding of the Degree Path Planner requirement tables. */
+/** Tests for loading the Degree Path Planner requirement tables. */
 public class RequirementSeedingTest {
 
     private ProgramDao programDao;
@@ -120,7 +120,7 @@ public class RequirementSeedingTest {
         return c.getValue();
     }
 
-    // Full seed
+    // Loading everything
 
     @Test
     public void seedAllParsesEveryColumnOfAGroup() {
@@ -167,7 +167,7 @@ public class RequirementSeedingTest {
             DatabaseSeeder.seedAll(programDao, courseDao, analyticsDao, requirementDao, broken);
             fail("expected a failure for the missing requirement file");
         } catch (RuntimeException expected) {
-            // parse-before-clear: nothing may have been deleted
+            // The files are read before anything is deleted, so nothing should be gone
         }
         verify(programDao, never()).clearAllPrograms();
         verify(courseDao, never()).clearAllCourseProgress();
@@ -183,7 +183,7 @@ public class RequirementSeedingTest {
         verify(programDao).insertPrograms(anyList());
     }
 
-    // Upgrade top-up
+    // Filling in the requirements after an upgrade
 
     private void databaseHolds(String... programIds) {
         List<Program> rows = new java.util.ArrayList<>();
@@ -193,7 +193,7 @@ public class RequirementSeedingTest {
 
     @Test
     public void seedRequirementsOnlyLoadsGroupsForProgramsInTheDatabase() {
-        // An older install holding a different catalogue: only CS overlaps with the CSV.
+        // An older install with a different catalogue: only the CS minor is in both.
         databaseHolds("MINOR_COMPUTER_SCIENCE", "MINOR_DATA_ANALYTICS_OLD_DEMO");
         DatabaseSeeder.seedRequirements(programDao, courseDao, requirementDao, catalogue());
         List<RequirementGroup> groups = capturedGroups();
@@ -217,7 +217,7 @@ public class RequirementSeedingTest {
         verify(programDao, never()).clearAllPrograms();
         verify(courseDao, never()).clearAllCourses();
         verify(programDao, never()).insertPrograms(anyList());
-        verify(courseDao, never()).insertCourses(anyList());   // REPLACE would cascade-delete progress
+        verify(courseDao, never()).insertCourses(anyList());   // replacing courses would also delete the student's progress
 
         verify(courseDao).insertCoursesIfAbsent(anyList());
         verify(programDao).updateTotalCredits("MINOR_COMPUTER_SCIENCE", 3.0);
@@ -277,7 +277,7 @@ public class RequirementSeedingTest {
         assertTrue(problems.get(0).contains("BAD"));
     }
 
-    // The real assets
+    // The real data files
 
     @Test
     public void realRequirementAssetsLoadAndAddUp() {
@@ -326,7 +326,7 @@ public class RequirementSeedingTest {
             assertTrue("join row for unknown group " + r.groupId, groupIds.contains(r.groupId));
         }
 
-        // The real credit totals replaced the old 3.0 placeholders.
+        // The real credit totals replaced the old 3.0 stand in values.
         for (Program p : programs) {
             if (p.programId.equals("OPT_DATA_ANALYTICS")) assertEquals(5.0, p.totalCreditsRequired, 1e-9);
             if (p.programId.equals("MINOR_UX")) assertEquals(3.5, p.totalCreditsRequired, 1e-9);

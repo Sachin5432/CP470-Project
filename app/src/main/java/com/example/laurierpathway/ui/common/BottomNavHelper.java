@@ -12,15 +12,13 @@ import androidx.core.view.WindowInsetsCompat;
 
 import com.example.laurierpathway.R;
 import com.example.laurierpathway.ui.dashboard.DashboardActivity;
-import com.example.laurierpathway.ui.explore.ExploreActivity;
 import com.example.laurierpathway.ui.planner.ProgramPickerActivity;
 import com.example.laurierpathway.ui.quiz.QuizActivity;
 
-/** Sets up the bottom tab bar (Home, Explore, Quiz, Planner) on a screen. */
+/** Sets up the bottom tab bar (Home, Quiz, Planner) on a screen. */
 public final class BottomNavHelper {
 
     public static final int TAB_HOME    = 0;
-    public static final int TAB_EXPLORE = 1;
     public static final int TAB_QUIZ    = 2;
     public static final int TAB_PLANNER = 3;
 
@@ -53,16 +51,14 @@ public final class BottomNavHelper {
     public static void setup(final Activity activity, int activeTab) {
         applySystemBarInsets(activity);
         View tabHome = activity.findViewById(R.id.nav_tab_home);
-        View tabExplore = activity.findViewById(R.id.nav_tab_explore);
         View tabQuiz = activity.findViewById(R.id.nav_tab_quiz);
 
         TextView labelHome = activity.findViewById(R.id.nav_label_home);
-        TextView labelExplore = activity.findViewById(R.id.nav_label_explore);
         TextView labelQuiz = activity.findViewById(R.id.nav_label_quiz);
         View tabPlanner = activity.findViewById(R.id.nav_tab_planner);
         TextView labelPlanner = activity.findViewById(R.id.nav_label_planner);
 
-        if (tabHome == null || tabExplore == null || tabQuiz == null) {
+        if (tabHome == null || tabQuiz == null) {
             return;
         }
 
@@ -71,9 +67,6 @@ public final class BottomNavHelper {
 
         if (labelHome != null) {
             labelHome.setTextColor(tabColor(activeTab, TAB_HOME, activeColor, inactiveColor));
-        }
-        if (labelExplore != null) {
-            labelExplore.setTextColor(tabColor(activeTab, TAB_EXPLORE, activeColor, inactiveColor));
         }
         if (labelQuiz != null) {
             labelQuiz.setTextColor(tabColor(activeTab, TAB_QUIZ, activeColor, inactiveColor));
@@ -85,12 +78,6 @@ public final class BottomNavHelper {
         tabHome.setOnClickListener(v -> {
             if (activeTab != TAB_HOME) {
                 navigateWithoutStackThrashing(activity, DashboardActivity.class);
-            }
-        });
-
-        tabExplore.setOnClickListener(v -> {
-            if (activeTab != TAB_EXPLORE) {
-                navigateWithoutStackThrashing(activity, ExploreActivity.class);
             }
         });
 

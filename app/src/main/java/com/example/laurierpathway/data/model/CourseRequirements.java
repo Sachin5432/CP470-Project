@@ -1,7 +1,7 @@
 package com.example.laurierpathway.data.model;
 
 /**
- * The prerequisites, co-requisites and exclusions for one course, copied from the
+ * The prerequisites, corequisites and exclusions for one course, copied from the
  * academic calendar (assets/course_requirements.csv).
  * They are only shown to the student. The app does not check them.
  */
@@ -28,7 +28,7 @@ public class CourseRequirements {
         return text.trim();
     }
 
-    /** True if the course has no prerequisites, co-requisites or exclusions. */
+    /** True if the course has no prerequisites, corequisites or exclusions. */
     public boolean isEmpty() {
         return prerequisites.isEmpty() && corequisites.isEmpty() && exclusions.isEmpty();
     }

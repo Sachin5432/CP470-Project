@@ -99,7 +99,7 @@
 
     </LinearLayout>
 
-    <!-- Subject items only: excludes the subject from scoring. Hidden for activities. -->
+    <!-- Only for subject questions. Ticking it means the subject isn't scored. -->
     <CheckBox
         android:id="@+id/cb_item_not_taken"
         android:layout_width="wrap_content"

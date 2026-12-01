@@ -29,8 +29,8 @@ import java.util.concurrent.Executor;
 import java.util.concurrent.atomic.AtomicReference;
 
 /**
- * Degree Path Planner against a real Room database on the device:
- * the v1 to v2 migration, and seeding the shipped requirement assets.
+ * Tests the Degree Path Planner with a real database on the phone:
+ * upgrading an old database, and loading the requirement files.
  */
 @RunWith(AndroidJUnit4.class)
 public class PlannerDatabaseTest {
@@ -38,7 +38,7 @@ public class PlannerDatabaseTest {
     private static final String MIGRATION_DB = "planner-migration-test.db";
     private static final Executor DIRECT = Runnable::run;
 
-    /** Exactly what Room generated for version 1 (AppDatabase_Impl.createAllTables). */
+    /** The tables exactly as Room made them in version 1 (copied from AppDatabase_Impl). */
     private static final String[] V1_SCHEMA = {
         "CREATE TABLE IF NOT EXISTS `programs` (`programId` TEXT NOT NULL, `title` TEXT, `type` TEXT, `department` TEXT, `description` TEXT, `tags` TEXT, `totalCreditsRequired` REAL NOT NULL, `viewCount` INTEGER NOT NULL, `recommendCount` INTEGER NOT NULL, `bookmarkCount` INTEGER NOT NULL, PRIMARY KEY(`programId`))",
         "CREATE TABLE IF NOT EXISTS `courses` (`courseCode` TEXT NOT NULL, `title` TEXT, `credits` REAL NOT NULL, PRIMARY KEY(`courseCode`))",
@@ -93,7 +93,7 @@ public class PlannerDatabaseTest {
                 db.requirementDao(), DIRECT, DIRECT);
     }
 
-    // Migration
+    // Upgrading the database
 
     /**
      * Builds a real version 1 database with a student's progress and a bookmark, then opens it
@@ -119,21 +119,23 @@ public class PlannerDatabaseTest {
 
         db = Room.databaseBuilder(context, AppDatabase.class, MIGRATION_DB)
                 .addMigrations(AppDatabase.MIGRATION_1_2, AppDatabase.MIGRATION_2_3,
-                        AppDatabase.MIGRATION_3_4)
+                        AppDatabase.MIGRATION_3_4, AppDatabase.MIGRATION_4_5)
                 .build();
 
-        // Opening runs all three upgrade steps (1 to 2, 2 to 3, 3 to 4). Room then checks
-        // every table matches the current classes, including the new quiz_attempts table.
-        assertEquals(4, db.getOpenHelper().getWritableDatabase().getVersion());
+        // Opening runs all four upgrade steps (1 to 2, 2 to 3, 3 to 4, 4 to 5). Room then checks
+        // every table matches the current classes, including the newer tables.
+        assertEquals(5, db.getOpenHelper().getWritableDatabase().getVersion());
         assertEquals(0, count(db, "SELECT COUNT(*) FROM quiz_attempts"));
+        assertEquals(0, count(db, "SELECT COUNT(*) FROM faculty_enrollment"));
+        assertEquals(0, count(db, "SELECT COUNT(*) FROM minor_pairings"));
         assertEquals(0, count(db, "SELECT COUNT(*) FROM requirement_groups"));
         assertEquals(2, count(db, "SELECT COUNT(*) FROM student_course_progress"));
         assertEquals(1, count(db, "SELECT COUNT(*) FROM student_bookmarks"));
 
-        // First repository use notices the empty requirement tables and tops them up.
+        // The first time the repository is used, it sees the empty tables and fills them.
         ProgramProgress cs = progress(repository(db), "MINOR_COMPUTER_SCIENCE");
 
-        // The top-up adds the programs this old database lacks (including the honours
+        // This adds the programs the old database didn't have (like the honours
         // majors), so every program's requirements load.
         assertEquals(125, count(db, "SELECT COUNT(*) FROM programs"));
         assertEquals(1383, count(db, "SELECT COUNT(*) FROM requirement_groups"));
@@ -154,7 +156,7 @@ public class PlannerDatabaseTest {
         assertEquals(1.0, cs.creditsEarned, 1e-9);   // CP104 + CP164, carried over from v1
     }
 
-    // Seeding
+    // Loading the data
 
     @Test
     public void seedingTheShippedAssetsLoadsEveryRequirement() {

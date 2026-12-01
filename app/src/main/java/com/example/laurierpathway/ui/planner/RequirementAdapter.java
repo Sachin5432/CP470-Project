@@ -17,6 +17,7 @@ import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.laurierpathway.R;
+import com.example.laurierpathway.controller.EnrollmentStats;
 import com.example.laurierpathway.controller.ProgressCalculator;
 import com.example.laurierpathway.controller.RequirementText;
 import com.example.laurierpathway.data.model.Course;
@@ -406,7 +407,12 @@ public class RequirementAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
         row.metBox.setChecked(group.isComplete);
         row.label.setText(group.label);
         row.credits.setText(context.getString(R.string.planner_group_credits, earned, needed));
-        row.rule.setText(RequirementText.describe(rule, eligible));
+        String ruleText = RequirementText.describe(rule, eligible);
+        String registrations = registrationsText(shownCourses);
+        if (registrations != null) {
+            ruleText = ruleText + "\n" + registrations;
+        }
+        row.rule.setText(ruleText);
 
         // "Done: CP104, CP164"
         if (group.satisfiedBy.isEmpty()) {
@@ -445,6 +451,36 @@ public class RequirementAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
         for (String code : sortForDisplay(shownCourses, group)) {
             row.courseList.addView(makeCourseCheckBox(code, group));
         }
+    }
+
+    /**
+     * How busy the row's subjects are this term, for example
+     * "This term: CP 5,048 registrations". Up to 3 subjects. Null if there are no numbers.
+     */
+    private String registrationsText(List<String> courses) {
+        List<String> subjects = new ArrayList<>();
+        for (String code : courses) {
+            String subject = ProgressCalculator.subjectOf(code);
+            if (!subjects.contains(subject) && data.subjectRegistrations.containsKey(subject)) {
+                subjects.add(subject);
+            }
+            if (subjects.size() == 3) {
+                break;
+            }
+        }
+        if (subjects.isEmpty()) {
+            return null;
+        }
+
+        String text = "";
+        for (String subject : subjects) {
+            if (!text.isEmpty()) {
+                text = text + ", ";
+            }
+            int count = data.subjectRegistrations.get(subject);
+            text = text + subject + " " + EnrollmentStats.withCommas(count) + " registrations";
+        }
+        return context.getString(R.string.planner_subject_registrations, text);
     }
 
     /** The "Still need ..." line for an unfinished row. */
@@ -569,7 +605,7 @@ public class RequirementAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
             addNoteLine(text, context.getString(R.string.planner_required_by_program), true);
         }
 
-        // Grey lines with the prerequisites, co-requisites and exclusions.
+        // Grey lines with the prerequisites, corequisites and exclusions.
         CourseRequirements requirements = data.requirementsFor(code);
         if (requirements == null) {
             addNoteLine(text, context.getString(R.string.planner_req_none), false);

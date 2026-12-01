@@ -11,11 +11,13 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.laurierpathway.R;
+import com.example.laurierpathway.controller.EnrollmentStats;
 import com.example.laurierpathway.controller.RequirementText;
 import com.example.laurierpathway.data.model.Program;
 import com.example.laurierpathway.data.model.ProgramProgress;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -38,16 +40,23 @@ public class ProgramPickerAdapter extends RecyclerView.Adapter<ProgramPickerAdap
     /** The student's progress, by program id. */
     private Map<String, ProgramProgress> progressById;
 
+    /** How many students are in each program (from the Registrar's Report), by program id. */
+    private Map<String, Integer> studentCounts = new HashMap<>();
+
     public ProgramPickerAdapter(Listener listener) {
         this.listener = listener;
     }
 
-    public void setData(List<Program> programs, Map<String, ProgramProgress> progressById) {
+    public void setData(List<Program> programs, Map<String, ProgramProgress> progressById,
+                        Map<String, Integer> studentCounts) {
         allPrograms.clear();
         if (programs != null) {
             allPrograms.addAll(programs);
         }
         this.progressById = progressById;
+        if (studentCounts != null) {
+            this.studentCounts = studentCounts;
+        }
     }
 
     /**
@@ -110,7 +119,13 @@ public class ProgramPickerAdapter extends RecyclerView.Adapter<ProgramPickerAdap
             type = program.type;
         }
         String credits = RequirementText.credits(program.totalCreditsRequired);
-        holder.type.setText(context.getString(R.string.planner_detail_type, type, credits));
+        Integer students = studentCounts.get(program.programId);
+        if (students != null && students > 0) {
+            holder.type.setText(context.getString(R.string.planner_type_with_students,
+                    type, credits, EnrollmentStats.withCommas(students)));
+        } else {
+            holder.type.setText(context.getString(R.string.planner_detail_type, type, credits));
+        }
 
         if (program.title != null) {
             holder.title.setText(program.title);

@@ -68,8 +68,8 @@ public class RoomPathwaysRepositoryTest {
         repository = new RoomPathwaysRepository(programDao, courseDao, analyticsDao, requirementDao,
                 directExecutor, directExecutor);
 
-        // The seeder reads the catalogue through an installed CatalogSource (PathwaysApp does
-        // this at runtime). Give it a one-program catalogue so the seeding paths can run here.
+        // The seeder reads its files through a CatalogSource (the app sets one up when it
+        // starts). Give it a tiny catalogue with one program so the loading code can run here.
         DatabaseSeeder.setCatalogSource(fileName -> {
             String contents;
             switch (fileName) {
@@ -365,7 +365,7 @@ public class RoomPathwaysRepositoryTest {
 
     @Test
     public void upgradedInstall_loadsRequirementsOnceWithoutTouchingStudentState() {
-        // Catalogue present (upgraded from v1), requirement tables empty (fresh from migration).
+        // The catalogue is there (upgraded from version 1) but the requirement tables are empty.
         when(programDao.getProgramCount()).thenReturn(48);
         when(requirementDao.countAllGroups()).thenReturn(0);
         when(programDao.getAllProgramsSync()).thenReturn(Collections.<Program>emptyList());
@@ -403,7 +403,7 @@ public class RoomPathwaysRepositoryTest {
         verify(programDao).insertPrograms(anyList());
         verify(requirementDao).insertGroups(anyList());
         verify(requirementDao).insertGroupCourses(anyList());
-        verify(requirementDao, never()).countAllGroups();   // a full seed needs no top-up check
+        verify(requirementDao, never()).countAllGroups();   // a full load doesn't need to check again
     }
 
     // Quiz attempts

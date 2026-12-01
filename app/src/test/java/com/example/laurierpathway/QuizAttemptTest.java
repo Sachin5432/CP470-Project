@@ -44,7 +44,7 @@ public class QuizAttemptTest {
         return new QuizAttempt(at, new int[] {4, 3, -2}, scores, top, preset);
     }
 
-    // Encoding
+    // Saving an attempt as text
 
     @Test
     public void attemptStoresEverythingAsReadableText() {
@@ -99,7 +99,7 @@ public class QuizAttemptTest {
         assertEquals(r.length, a.responses.split(",").length);
     }
 
-    // Insights
+    // Quiz insights for the admin dashboard
 
     @Test
     public void noAttemptsGiveAnEmptyDashboard() {

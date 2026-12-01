@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Section heading in the Degree Path Planner list, e.g. "YEAR 2" or "ANY YEAR". -->
+<!-- A heading in the Degree Path Planner list, like "YEAR 2" or "ANY YEAR". -->
 <TextView xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/tv_item_text_block"
     android:layout_width="match_parent"

@@ -3,13 +3,17 @@ package com.example.laurierpathway.data.db;
 import com.example.laurierpathway.data.model.CareerOutcome;
 import com.example.laurierpathway.data.model.Course;
 import com.example.laurierpathway.data.model.CourseRequirements;
+import com.example.laurierpathway.data.model.FacultyEnrollment;
+import com.example.laurierpathway.data.model.MinorPairing;
 import com.example.laurierpathway.data.model.Program;
 import com.example.laurierpathway.data.model.ProgramCourseCrossRef;
+import com.example.laurierpathway.data.model.ProgramEnrollment;
 import com.example.laurierpathway.data.model.ProgramNote;
 import com.example.laurierpathway.data.model.RequirementGroup;
 import com.example.laurierpathway.data.model.RequirementGroupCourse;
 import com.example.laurierpathway.data.model.StudentBookmark;
 import com.example.laurierpathway.data.model.StudentCourseProgress;
+import com.example.laurierpathway.data.model.SubjectRegistration;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -51,10 +55,19 @@ public final class DatabaseSeeder {
     public static final String FILE_CAREER_OUTCOMES = "career_outcomes.csv";
     public static final String FILE_REQUIREMENT_GROUPS = "requirement_groups.csv";
     public static final String FILE_REQUIREMENT_GROUP_COURSES = "requirement_group_courses.csv";
-    /** Prerequisites, co-requisites and exclusions. Read when needed, not stored in the database. */
+    /** Prerequisites, corequisites and exclusions. Read when needed, not stored in the database. */
     public static final String FILE_COURSE_REQUIREMENTS = "course_requirements.csv";
     /** Extra notes for each program. Read when needed, not stored in the database. */
     public static final String FILE_PROGRAM_NOTES = "program_notes.csv";
+
+    // Enrollment numbers from Laurier's Registrar's Report, made by tools/build_enrollment_data.py
+    public static final String FILE_ENROLLMENT_FACULTY = "enrollment_faculty.csv";
+    public static final String FILE_ENROLLMENT_PROGRAMS = "enrollment_programs.csv";
+    public static final String FILE_ENROLLMENT_PAIRINGS = "enrollment_minor_pairings.csv";
+    public static final String FILE_ENROLLMENT_SUBJECTS = "enrollment_subjects.csv";
+
+    /** The term the enrollment numbers are from. */
+    public static final String ENROLLMENT_TERM = "Fall 2026";
 
     private static final Logger LOG = Logger.getLogger(DatabaseSeeder.class.getName());
 
@@ -274,6 +287,120 @@ public final class DatabaseSeeder {
         requirementDao.clearGroups();
         requirementDao.insertGroups(groups);
         requirementDao.insertGroupCourses(keepCoursesForKnownGroups(groups, groupCourses));
+    }
+
+    // Enrollment numbers
+
+    /**
+     * Loads the four enrollment files into their tables. Every file is read first,
+     * then the old numbers are replaced. Student data is not touched.
+     */
+    public static void seedEnrollment(EnrollmentDao enrollmentDao, CatalogSource source) {
+        if (source == null) {
+            throw new IllegalArgumentException("source must not be null");
+        }
+
+        List<FacultyEnrollment> faculties;
+        List<ProgramEnrollment> programs;
+        List<MinorPairing> pairings;
+        List<SubjectRegistration> subjects;
+        try {
+            faculties = readFacultyEnrollment(source);
+            programs = readProgramEnrollment(source);
+            pairings = readMinorPairings(source);
+            subjects = readSubjectRegistrations(source);
+        } catch (IOException e) {
+            throw new RuntimeException("Could not read the enrollment files from assets", e);
+        }
+
+        enrollmentDao.clearFaculties();
+        enrollmentDao.clearPrograms();
+        enrollmentDao.clearPairings();
+        enrollmentDao.clearSubjects();
+
+        enrollmentDao.insertFaculties(faculties);
+        enrollmentDao.insertPrograms(programs);
+        enrollmentDao.insertPairings(pairings);
+        enrollmentDao.insertSubjects(subjects);
+    }
+
+    public static List<FacultyEnrollment> readFacultyEnrollment(CatalogSource source) throws IOException {
+        // Columns: faculty, undergradFullTime, undergradPartTime, undergradTotal, graduateTotal, total
+        List<FacultyEnrollment> faculties = new ArrayList<>();
+        List<List<String>> rows = CsvReader.readRows(source.open(FILE_ENROLLMENT_FACULTY));
+
+        for (List<String> row : rows) {
+            String name = CsvReader.field(row, 0);
+            if (name.isEmpty()) {
+                continue;
+            }
+            FacultyEnrollment faculty = new FacultyEnrollment();
+            faculty.faculty = name;
+            faculty.undergradFullTime = toInt(CsvReader.field(row, 1));
+            faculty.undergradPartTime = toInt(CsvReader.field(row, 2));
+            faculty.undergradTotal = toInt(CsvReader.field(row, 3));
+            faculty.graduateTotal = toInt(CsvReader.field(row, 4));
+            faculty.total = toInt(CsvReader.field(row, 5));
+            faculties.add(faculty);
+        }
+        return faculties;
+    }
+
+    public static List<ProgramEnrollment> readProgramEnrollment(CatalogSource source) throws IOException {
+        // Columns: programId, students, newStudents
+        List<ProgramEnrollment> programs = new ArrayList<>();
+        List<List<String>> rows = CsvReader.readRows(source.open(FILE_ENROLLMENT_PROGRAMS));
+
+        for (List<String> row : rows) {
+            String programId = CsvReader.field(row, 0);
+            if (programId.isEmpty()) {
+                continue;
+            }
+            ProgramEnrollment program = new ProgramEnrollment();
+            program.programId = programId;
+            program.students = toInt(CsvReader.field(row, 1));
+            program.newStudents = toInt(CsvReader.field(row, 2));
+            programs.add(program);
+        }
+        return programs;
+    }
+
+    public static List<MinorPairing> readMinorPairings(CatalogSource source) throws IOException {
+        // Columns: majorId, minorId, students
+        List<MinorPairing> pairings = new ArrayList<>();
+        List<List<String>> rows = CsvReader.readRows(source.open(FILE_ENROLLMENT_PAIRINGS));
+
+        for (List<String> row : rows) {
+            String majorId = CsvReader.field(row, 0);
+            String minorId = CsvReader.field(row, 1);
+            if (majorId.isEmpty() || minorId.isEmpty()) {
+                continue;
+            }
+            MinorPairing pairing = new MinorPairing();
+            pairing.majorId = majorId;
+            pairing.minorId = minorId;
+            pairing.students = toInt(CsvReader.field(row, 2));
+            pairings.add(pairing);
+        }
+        return pairings;
+    }
+
+    public static List<SubjectRegistration> readSubjectRegistrations(CatalogSource source) throws IOException {
+        // Columns: subject, registrations
+        List<SubjectRegistration> subjects = new ArrayList<>();
+        List<List<String>> rows = CsvReader.readRows(source.open(FILE_ENROLLMENT_SUBJECTS));
+
+        for (List<String> row : rows) {
+            String code = CsvReader.field(row, 0);
+            if (code.isEmpty()) {
+                continue;
+            }
+            SubjectRegistration subject = new SubjectRegistration();
+            subject.subject = code;
+            subject.registrations = toInt(CsvReader.field(row, 1));
+            subjects.add(subject);
+        }
+        return subjects;
     }
 
     // Checks

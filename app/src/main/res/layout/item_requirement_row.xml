@@ -9,7 +9,7 @@
     android:background="@color/surface_card"
     android:orientation="vertical">
 
-    <!-- The tappable summary part of the row. -->
+    <!-- The top part of the row. Tap it to open or close the row. -->
     <LinearLayout
         android:id="@+id/ll_requirement_header"
         android:layout_width="match_parent"
@@ -27,7 +27,7 @@
             android:gravity="center_vertical"
             android:orientation="horizontal">
 
-            <!-- Read-only: a requirement is satisfied by courses, not ticked itself. -->
+            <!-- The student can't tick this one. It ticks itself when the courses are done. -->
             <CheckBox
                 android:id="@+id/cb_requirement_met"
                 android:layout_width="wrap_content"
@@ -99,7 +99,7 @@
             tools:text="Show courses (24)" />
     </LinearLayout>
 
-    <!-- Expanded: one checkbox per eligible course, created in code. -->
+    <!-- When the row is open: one checkbox for each course that fits, made in code. -->
     <LinearLayout
         android:id="@+id/ll_requirement_courses"
         android:layout_width="match_parent"

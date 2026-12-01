@@ -18,7 +18,9 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.laurierpathway.PathwaysApp;
 import com.example.laurierpathway.R;
+import com.example.laurierpathway.controller.EnrollmentStats;
 import com.example.laurierpathway.controller.RequirementText;
+import com.example.laurierpathway.data.db.DatabaseSeeder;
 import com.example.laurierpathway.data.model.PlannerData;
 import com.example.laurierpathway.data.model.ProgramProgress;
 import com.example.laurierpathway.data.repository.DataCallback;
@@ -139,6 +141,15 @@ public class PlannerActivity extends AppCompatActivity implements RequirementAda
                     title.setText(data.program.title);
                 } else {
                     title.setText(data.program.programId);
+                }
+
+                // How many students are in this program, from the Registrar's Report.
+                TextView studentsText = findViewById(R.id.tv_planner_students);
+                if (data.programStudents > 0) {
+                    studentsText.setText(getString(R.string.planner_students,
+                            EnrollmentStats.withCommas(data.programStudents),
+                            DatabaseSeeder.ENROLLMENT_TERM));
+                    studentsText.setVisibility(View.VISIBLE);
                 }
 
                 refresh();

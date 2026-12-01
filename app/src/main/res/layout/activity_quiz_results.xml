@@ -68,20 +68,12 @@
                 android:textColor="@color/laurier_purple"
                 android:textSize="14sp" />
 
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="18dp"
-                android:text="@string/quiz_results_matches_heading"
-                android:textColor="@color/on_surface"
-                android:textSize="13sp"
-                android:textStyle="bold" />
-
+            <!-- The match sections (headings and cards) are added here in code. -->
             <LinearLayout
                 android:id="@+id/ll_results_matches"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
+                android:layout_marginTop="6dp"
                 android:orientation="vertical" />
 
             <TextView

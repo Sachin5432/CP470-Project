@@ -17,7 +17,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-/** Structural tests for the 35-item quiz bank (Issue #4). */
+/** Checks that the 35 quiz questions are set up right (Issue #4). */
 public class QuizQuestionBankTest {
 
     @Test
@@ -71,7 +71,7 @@ public class QuizQuestionBankTest {
 
     @Test
     public void originalSubjectIdsStayStable() {
-        // Ids 0..10 predate the 35-item bank; the new subjects were appended after them.
+        // Ids 0 to 10 are the original subjects. The new ones were added after them.
         assertEquals("Mathematics", QuizQuestionBank.itemById(0).text);
         assertEquals("Health and Physical Education", QuizQuestionBank.itemById(10).text);
         assertEquals("Data Management or Statistics", QuizQuestionBank.itemById(11).text);

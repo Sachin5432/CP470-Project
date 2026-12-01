@@ -15,7 +15,9 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.laurierpathway.PathwaysApp;
 import com.example.laurierpathway.R;
+import com.example.laurierpathway.controller.EnrollmentStats;
 import com.example.laurierpathway.controller.RequirementText;
+import com.example.laurierpathway.data.db.DatabaseSeeder;
 import com.example.laurierpathway.data.model.CareerOutcome;
 import com.example.laurierpathway.data.model.Program;
 import com.example.laurierpathway.data.model.ProgramProgress;
@@ -28,6 +30,7 @@ import com.example.laurierpathway.ui.common.NavContract;
 import com.example.laurierpathway.ui.planner.PlannerActivity;
 
 import java.util.List;
+import java.util.Map;
 
 /**
  * The detail screen for one program. It shows:
@@ -110,6 +113,7 @@ public class MinorDetailActivity extends AppCompatActivity {
                     return;
                 }
                 showProgram(details.program);
+                loadStudentCount();
                 showBookmark(details.isBookmarked);
                 showCareers(details.careerOutcomes);
             }
@@ -210,6 +214,33 @@ public class MinorDetailActivity extends AppCompatActivity {
             groupsText.setText(getString(R.string.planner_groups_format,
                     progress.groupsComplete, progress.groupsTotal, remaining));
         }
+    }
+
+    // Number of students
+
+    /** Adds "1,166 students in this program (Fall 2026)" under the department. */
+    private void loadStudentCount() {
+        repository.getProgramStudentCounts(new DataCallback<Map<String, Integer>>() {
+            @Override
+            public void onSuccess(Map<String, Integer> counts) {
+                if (isFinishing() || isDestroyed()) {
+                    return;
+                }
+                Integer students = counts.get(programId);
+                if (students == null || students <= 0) {
+                    return;
+                }
+                TextView departmentText = findViewById(R.id.tv_detail_department);
+                String line = getString(R.string.planner_students,
+                        EnrollmentStats.withCommas(students), DatabaseSeeder.ENROLLMENT_TERM);
+                departmentText.setText(departmentText.getText() + "\n" + line);
+            }
+
+            @Override
+            public void onError(Exception e) {
+                Log.w(TAG, "Could not load the number of students", e);
+            }
+        });
     }
 
     // Bookmark

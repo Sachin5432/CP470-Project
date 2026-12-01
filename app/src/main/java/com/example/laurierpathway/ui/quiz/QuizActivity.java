@@ -6,6 +6,8 @@ import android.os.Bundle;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.LinearLayout;
@@ -13,6 +15,7 @@ import android.widget.ProgressBar;
 import android.widget.RadioButton;
 import android.widget.RadioGroup;
 import android.widget.ScrollView;
+import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -24,11 +27,11 @@ import com.example.laurierpathway.PathwaysApp;
 import com.example.laurierpathway.R;
 import com.example.laurierpathway.controller.QuizPresets;
 import com.example.laurierpathway.controller.QuizQuestionBank;
+import com.example.laurierpathway.controller.QuizRecommender;
 import com.example.laurierpathway.controller.QuizScorer;
 import com.example.laurierpathway.data.model.Program;
 import com.example.laurierpathway.data.model.ProgramMatch;
 import com.example.laurierpathway.data.model.QuizAttempt;
-import com.example.laurierpathway.data.model.RequirementGroup;
 import com.example.laurierpathway.data.repository.DataCallback;
 import com.example.laurierpathway.data.repository.PathwaysRepository;
 import com.example.laurierpathway.ui.common.BackNav;
@@ -36,13 +39,16 @@ import com.example.laurierpathway.ui.common.BottomNavHelper;
 import com.example.laurierpathway.ui.common.NavContract;
 
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 
 /**
  * The Program Discovery Quiz screen.
  *
- * 35 questions over 5 pages:
+ * First the quiz asks if the student is already enrolled at Laurier, and if so in which
+ * major. Then come 35 questions over 5 pages:
  *   pages 1 and 2: how strong the student was in each school subject
  *   pages 3 to 5:  how much they would like each activity
  *
@@ -63,9 +69,13 @@ public class QuizActivity extends AppCompatActivity {
     private static final String STATE_ANSWERS = "state_answers";
     private static final String STATE_PAGE = "state_page";
     private static final String STATE_PRESET = "state_preset";
+    private static final String STATE_STUDENT_TYPE = "state_student_type";
+    private static final String STATE_MAJOR = "state_major";
 
-    /** How many program matches to show on the results screen. */
-    private static final int TOP_MATCH_COUNT = 3;
+    // The answers to "Are you already a Laurier student?"
+    private static final int NOT_ANSWERED = -1;
+    private static final int FUTURE_STUDENT = 0;
+    private static final int CURRENT_STUDENT = 1;
 
     /** The ids of the five radio buttons in each question row, for answers 0 to 4. */
     private static final int[] ANSWER_BUTTON_IDS = {
@@ -84,6 +94,15 @@ public class QuizActivity extends AppCompatActivity {
 
     /** The Demo fill preset that was used, or null if the student answered by hand. */
     private String presetKey = null;
+
+    /** NOT_ANSWERED, FUTURE_STUDENT or CURRENT_STUDENT. */
+    private int studentType = NOT_ANSWERED;
+
+    /** The major a current student picked, or null. */
+    private String enrolledMajorId = null;
+
+    /** Every honours major, A to Z, for the "Which program are you in?" list. */
+    private List<Program> majors = new ArrayList<>();
 
     private List<List<QuizQuestionBank.Item>> pages;
 
@@ -126,6 +145,8 @@ public class QuizActivity extends AppCompatActivity {
             }
             pageIndex = savedInstanceState.getInt(STATE_PAGE, 0);
             presetKey = savedInstanceState.getString(STATE_PRESET);
+            studentType = savedInstanceState.getInt(STATE_STUDENT_TYPE, NOT_ANSWERED);
+            enrolledMajorId = savedInstanceState.getString(STATE_MAJOR);
         }
 
         backButton.setOnClickListener(v -> goBack());
@@ -133,6 +154,7 @@ public class QuizActivity extends AppCompatActivity {
         demoFillButton.setOnClickListener(v -> showPresetPicker());
 
         showPage();
+        loadMajors();
         BottomNavHelper.setup(this, BottomNavHelper.TAB_QUIZ);
     }
 
@@ -148,6 +170,131 @@ public class QuizActivity extends AppCompatActivity {
         outState.putIntArray(STATE_ANSWERS, answers);
         outState.putInt(STATE_PAGE, pageIndex);
         outState.putString(STATE_PRESET, presetKey);
+        outState.putInt(STATE_STUDENT_TYPE, studentType);
+        outState.putString(STATE_MAJOR, enrolledMajorId);
+    }
+
+    // Are you already a Laurier student?
+
+    /** Loads the honours majors for the "Which program are you in?" list. */
+    private void loadMajors() {
+        PathwaysApp.getRepository(this).getAllPrograms(new DataCallback<List<Program>>() {
+            @Override
+            public void onSuccess(List<Program> programs) {
+                if (isFinishing() || isDestroyed()) {
+                    return;
+                }
+                majors = QuizRecommender.majorsOnly(programs);
+                Collections.sort(majors, new Comparator<Program>() {
+                    @Override
+                    public int compare(Program a, Program b) {
+                        return a.title.compareToIgnoreCase(b.title);
+                    }
+                });
+                if (pageIndex == 0) {
+                    showPage();   // fill in the list on the first page
+                }
+            }
+
+            @Override
+            public void onError(Exception e) {
+                Log.e(TAG, "Could not load the list of majors", e);
+            }
+        });
+    }
+
+    /** Adds the "Are you already a Laurier student?" card to the top of the first page. */
+    private void addEnrollmentCard() {
+        View card = LayoutInflater.from(this).inflate(R.layout.item_quiz_enrollment, questionList, false);
+        final RadioGroup choice = card.findViewById(R.id.rg_enrollment);
+        final TextView pickLabel = card.findViewById(R.id.tv_enrollment_pick_label);
+        final Spinner majorList = card.findViewById(R.id.sp_enrollment_major);
+
+        // The list of majors. The first line asks the student to choose.
+        List<String> names = new ArrayList<>();
+        names.add(getString(R.string.quiz_enrolled_choose));
+        for (Program major : majors) {
+            names.add(major.title);
+        }
+        ArrayAdapter<String> adapter =
+                new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, names);
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        majorList.setAdapter(adapter);
+
+        // Show what the student already picked, if anything.
+        if (studentType == FUTURE_STUDENT) {
+            choice.check(R.id.rb_future_student);
+        } else if (studentType == CURRENT_STUDENT) {
+            choice.check(R.id.rb_current_student);
+        }
+        showMajorList(pickLabel, majorList, studentType == CURRENT_STUDENT);
+        majorList.setSelection(positionOfMajor(enrolledMajorId), false);
+
+        choice.setOnCheckedChangeListener((group, checkedId) -> {
+            if (checkedId == R.id.rb_current_student) {
+                studentType = CURRENT_STUDENT;
+            } else {
+                studentType = FUTURE_STUDENT;
+                enrolledMajorId = null;
+                majorList.setSelection(0);
+            }
+            showMajorList(pickLabel, majorList, studentType == CURRENT_STUDENT);
+            updateButtonsAndProgress();
+        });
+
+        majorList.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+                if (position == 0) {
+                    enrolledMajorId = null;            // "Choose your program"
+                } else {
+                    enrolledMajorId = majors.get(position - 1).programId;
+                }
+                updateButtonsAndProgress();
+            }
+
+            @Override
+            public void onNothingSelected(AdapterView<?> parent) {
+            }
+        });
+
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT);
+        params.bottomMargin = dpToPixels(10);
+        card.setLayoutParams(params);
+        questionList.addView(card);
+    }
+
+    private void showMajorList(TextView label, Spinner list, boolean show) {
+        if (show) {
+            label.setVisibility(View.VISIBLE);
+            list.setVisibility(View.VISIBLE);
+        } else {
+            label.setVisibility(View.GONE);
+            list.setVisibility(View.GONE);
+        }
+    }
+
+    /** The position of a major in the list (0 is "Choose your program"). */
+    private int positionOfMajor(String programId) {
+        if (programId == null) {
+            return 0;
+        }
+        for (int i = 0; i < majors.size(); i++) {
+            if (majors.get(i).programId.equals(programId)) {
+                return i + 1;
+            }
+        }
+        return 0;
+    }
+
+    /** True once the student has said whether they are enrolled (and in which major). */
+    private boolean isEnrollmentAnswered() {
+        if (studentType == FUTURE_STUDENT) {
+            return true;
+        }
+        return studentType == CURRENT_STUDENT && enrolledMajorId != null;
     }
 
     // Demo fill
@@ -171,6 +318,9 @@ public class QuizActivity extends AppCompatActivity {
     private void applyPreset(QuizPresets.Preset preset) {
         answers = QuizPresets.responsesFor(preset, null);
         presetKey = preset.key;
+        if (studentType == NOT_ANSWERED) {
+            studentType = FUTURE_STUDENT;   // a demo with no answer counts as a future student
+        }
         pageIndex = QuizQuestionBank.PAGE_COUNT - 1;
         showPage();
 
@@ -194,6 +344,9 @@ public class QuizActivity extends AppCompatActivity {
             heading.setText(R.string.quiz_stem);
         }
 
+        if (pageIndex == 0) {
+            addEnrollmentCard();
+        }
         for (QuizQuestionBank.Item question : questions) {
             addQuestionRow(question);
         }
@@ -344,6 +497,9 @@ public class QuizActivity extends AppCompatActivity {
 
     /** True if every question on the current page has an answer. */
     private boolean isPageComplete() {
+        if (pageIndex == 0 && !isEnrollmentAnswered()) {
+            return false;
+        }
         for (QuizQuestionBank.Item question : pages.get(pageIndex)) {
             if (answers[question.id] == QuizQuestionBank.UNANSWERED) {
                 return false;
@@ -401,7 +557,7 @@ public class QuizActivity extends AppCompatActivity {
                 if (isFinishing() || isDestroyed()) {
                     return;
                 }
-                showResults(programs);
+                loadStudentCountsThenShowResults(programs);
             }
 
             @Override
@@ -418,8 +574,30 @@ public class QuizActivity extends AppCompatActivity {
         });
     }
 
+    /** Loads how many students are in each program (used to break ties), then scores the quiz. */
+    private void loadStudentCountsThenShowResults(final List<Program> programs) {
+        PathwaysApp.getRepository(this).getProgramStudentCounts(new DataCallback<Map<String, Integer>>() {
+            @Override
+            public void onSuccess(Map<String, Integer> counts) {
+                if (isFinishing() || isDestroyed()) {
+                    return;
+                }
+                showResults(programs, counts);
+            }
+
+            @Override
+            public void onError(Exception e) {
+                Log.w(TAG, "Could not load student counts", e);
+                if (isFinishing() || isDestroyed()) {
+                    return;
+                }
+                showResults(programs, null);
+            }
+        });
+    }
+
     /** Scores the quiz, saves it, and opens the results screen. */
-    private void showResults(List<Program> programs) {
+    private void showResults(List<Program> programs, Map<String, Integer> studentCounts) {
         if (programs == null || programs.isEmpty()) {
             submitting = false;
             updateButtonsAndProgress();
@@ -428,33 +606,30 @@ public class QuizActivity extends AppCompatActivity {
             return;
         }
 
-        // The quiz recommends minors, options and concentrations, not honours majors.
-        List<Program> candidates = new ArrayList<>();
+        // A future student gets majors and minors. A current student gets minors only.
+        Program enrolledMajor = null;
         for (Program program : programs) {
-            if (!RequirementGroup.TYPE_MAJOR.equals(program.type)) {
-                candidates.add(program);
+            if (program.programId.equals(enrolledMajorId)) {
+                enrolledMajor = program;
             }
         }
-
-        List<ProgramMatch> topMatches =
-                QuizScorer.topPrograms(answers, candidates, TOP_MATCH_COUNT);
-
-        ArrayList<String> matchIds = new ArrayList<>();
-        int[] matchScores = new int[topMatches.size()];
-        for (int i = 0; i < topMatches.size(); i++) {
-            matchIds.add(topMatches.get(i).programId);
-            matchScores[i] = topMatches.get(i).matchPercent;
-        }
+        QuizRecommender.Recommendation recommendation =
+                QuizRecommender.recommend(answers, programs, enrolledMajor, studentCounts);
+        List<ProgramMatch> shown = recommendation.allByScore();
 
         // Admin analytics: count the recommendations and save the whole attempt.
+        ArrayList<String> shownIds = new ArrayList<>();
+        for (ProgramMatch match : shown) {
+            shownIds.add(match.programId);
+        }
         PathwaysRepository repository = PathwaysApp.getRepository(this);
-        repository.incrementRecommendCounts(matchIds);
-        saveAttempt(repository, topMatches);
+        repository.incrementRecommendCounts(shownIds);
+        saveAttempt(repository, shown);
 
+        // The results screen works out the same lists again from the answers.
         Intent intent = new Intent(this, QuizResultsActivity.class);
-        intent.putStringArrayListExtra(NavContract.EXTRA_MATCH_IDS, matchIds);
-        intent.putExtra(NavContract.EXTRA_MATCH_SCORES, matchScores);
         intent.putExtra(NavContract.EXTRA_QUIZ_RESPONSES, answers);
+        intent.putExtra(NavContract.EXTRA_ENROLLED_MAJOR, enrolledMajorId);
         startActivity(intent);
 
         submitting = false;

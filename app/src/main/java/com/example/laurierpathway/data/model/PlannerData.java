@@ -25,10 +25,16 @@ public class PlannerData {
     public List<Course> allCourses = new ArrayList<>();
     /** Every course the student has marked complete, in any program. */
     public Set<String> completed = new HashSet<>();
-    /** Prerequisites, co-requisites and exclusions for each course code. */
+    /** Prerequisites, corequisites and exclusions for each course code. */
     public Map<String, CourseRequirements> courseRequirements = new HashMap<>();
     /** Extra notes from the calendar for this program. */
     public List<ProgramNote> programNotes = new ArrayList<>();
+
+    /** How many students are in this program (from the Registrar's Report). 0 if unknown. */
+    public int programStudents;
+
+    /** Course registrations this term for each subject, for example CP to 5048. */
+    public Map<String, Integer> subjectRegistrations = new HashMap<>();
 
     /** Course code to Course. Built the first time it is needed. */
     private Map<String, Course> byCode;

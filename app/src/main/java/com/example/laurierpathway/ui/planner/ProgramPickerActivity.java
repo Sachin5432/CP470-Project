@@ -51,6 +51,9 @@ public class ProgramPickerActivity extends AppCompatActivity implements ProgramP
     /** Every program, sorted. Null until loaded. */
     private List<Program> programs;
 
+    /** How many students are in each program. Empty until loaded. */
+    private Map<String, Integer> studentCounts = new HashMap<>();
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -104,7 +107,7 @@ public class ProgramPickerActivity extends AppCompatActivity implements ProgramP
                     return;
                 }
                 programs = sortPrograms(result);
-                loadProgress();
+                loadStudentCounts();
             }
 
             @Override
@@ -114,7 +117,28 @@ public class ProgramPickerActivity extends AppCompatActivity implements ProgramP
         });
     }
 
-    /** Step 2: load the student's progress in every program, then show the list. */
+    /** Step 2: load how many students are in each program. */
+    private void loadStudentCounts() {
+        repository.getProgramStudentCounts(new DataCallback<Map<String, Integer>>() {
+            @Override
+            public void onSuccess(Map<String, Integer> counts) {
+                if (isFinishing() || isDestroyed()) {
+                    return;
+                }
+                studentCounts = counts;
+                loadProgress();
+            }
+
+            @Override
+            public void onError(Exception e) {
+                // The list still works without the student counts.
+                Log.w(TAG, "Could not load student counts", e);
+                loadProgress();
+            }
+        });
+    }
+
+    /** Step 3: load the student's progress in every program, then show the list. */
     private void loadProgress() {
         repository.getAllProgramProgress(new DataCallback<List<ProgramProgress>>() {
             @Override
@@ -128,7 +152,7 @@ public class ProgramPickerActivity extends AppCompatActivity implements ProgramP
                         progressById.put(progress.programId, progress);
                     }
                 }
-                adapter.setData(programs, progressById);
+                adapter.setData(programs, progressById, studentCounts);
                 applyFilter();
             }
 

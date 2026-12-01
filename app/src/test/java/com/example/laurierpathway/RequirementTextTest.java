@@ -10,7 +10,7 @@ import org.junit.Test;
 import java.util.Arrays;
 import java.util.Collections;
 
-/** Wording of Degree Path Planner rows. */
+/** Tests for the text on Degree Path Planner rows. */
 public class RequirementTextTest {
 
     private static RequirementGroup group(String rule, double credits, String subject, int min, int max) {

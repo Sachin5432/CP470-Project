@@ -1,4 +1,4 @@
-// Top-level build file where you can add configuration options common to all sub-projects/modules.
+// The main build file. Settings here apply to every module in the project.
 plugins {
     alias(libs.plugins.android.application) apply false
 }

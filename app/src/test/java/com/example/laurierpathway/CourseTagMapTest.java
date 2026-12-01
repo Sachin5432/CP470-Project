@@ -12,7 +12,7 @@ import org.junit.Test;
 
 import java.util.List;
 
-/** Tests for the subject-prefix to interest-tag lookup. */
+/** Tests for turning a course's subject letters into interest tags. */
 public class CourseTagMapTest {
 
     @Test

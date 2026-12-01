@@ -199,7 +199,7 @@ public class QuizScorerTest {
         assertEquals(100, QuizScorer.matchPercent(r, "TECH,NOT_A_TAG"));
     }
 
-    // Validation
+    // Bad answers
 
     @Test(expected = IllegalArgumentException.class)
     public void nullResponsesThrow() {
@@ -356,7 +356,7 @@ public class QuizScorerTest {
         assertTrue(QuizScorer.suggestNextCourses(r, null, null, 3).isEmpty());
     }
 
-    // Reporting
+    // What the results screen shows
 
     @Test
     public void strongestTagsReportsTheTopInterestsInOrder() {

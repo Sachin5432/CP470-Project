@@ -52,7 +52,7 @@ public class DatabaseSeederTest {
     private CourseDao courseDao;
     private AnalyticsDao analyticsDao;
 
-    /** A CatalogSource backed by strings. */
+    /** A fake CatalogSource that hands back text we type in the test. */
     private static class MapSource implements DatabaseSeeder.CatalogSource {
         private final Map<String, String> files = new HashMap<>();
 
@@ -132,7 +132,7 @@ public class DatabaseSeederTest {
         DatabaseSeeder.setCatalogSource(null);
     }
 
-    // Wiring
+    // Setting up the seeder
 
     @Test
     public void seedingWithoutAnInstalledSourceFailsLoudly() {
@@ -156,7 +156,7 @@ public class DatabaseSeederTest {
         return org.mockito.ArgumentMatchers.anyList();
     }
 
-    // Parsing
+    // Reading the CSV files
 
     @Test
     public void programsAreParsedIncludingQuotedDescriptionsAndTags() {
@@ -190,7 +190,7 @@ public class DatabaseSeederTest {
             assertTrue("bookmarkCount should be seeded", p.bookmarkCount > 0);
         }
 
-        // Re-seeding into fresh mocks must produce the same numbers.
+        // Loading the data a second time should give the same numbers.
         ProgramDao again = mock(ProgramDao.class);
         DatabaseSeeder.seed(again, mock(CourseDao.class), mock(AnalyticsDao.class), smallCatalogue());
         @SuppressWarnings("unchecked")
@@ -263,7 +263,7 @@ public class DatabaseSeederTest {
         verify(courseDao).clearAllCourses();
     }
 
-    // Failure handling
+    // When something goes wrong
 
     @Test
     public void anUnreadableCatalogueLeavesTheDatabaseAlone() {
@@ -277,7 +277,7 @@ public class DatabaseSeederTest {
             DatabaseSeeder.seed(programDao, courseDao, analyticsDao, broken);
             fail("expected the seeder to report an unreadable catalogue");
         } catch (RuntimeException expected) {
-            // The important part: nothing was wiped before the failure.
+            // The main thing: nothing got deleted before it failed.
             verify(programDao, org.mockito.Mockito.never()).clearAllPrograms();
             verify(courseDao, org.mockito.Mockito.never()).clearAllCourses();
         }
@@ -303,13 +303,12 @@ public class DatabaseSeederTest {
         DatabaseSeeder.seed(programDao, courseDao, analyticsDao, null);
     }
 
-    // The real assets
+    // The real data files
 
     /**
-     * Reads the actual CSVs in app/src/main/assets/ and checks the catalogue holds
-     * together: every cross-ref and career outcome points at a real program and a real
-     * course, every program's tags are tags the quiz knows, and every course's subject
-     * prefix is one CourseTagMap can score.
+     * Reads the real CSV files in app/src/main/assets/ and checks they all line up:
+     * every course link and career points at a real program and course, every program's
+     * tags are ones the quiz knows, and every course's subject is one CourseTagMap knows.
      */
     @Test
     public void realAssetCatalogueIsInternallyConsistent() {
@@ -383,8 +382,8 @@ public class DatabaseSeederTest {
                     programIds.contains(o.programId));
         }
 
-        // The demo bookmark and completed courses must exist in the catalogue, or the
-        // walkthrough starts with dangling references.
+        // The demo student's bookmark and finished courses have to be real, or the demo
+        // would point at things that don't exist.
         assertTrue("demo bookmark missing from catalogue",
                 programIds.contains(DatabaseSeeder.DEMO_BOOKMARK));
         for (String code : DatabaseSeeder.DEMO_COMPLETED_COURSES) {
@@ -392,9 +391,8 @@ public class DatabaseSeederTest {
                     courseCodes.contains(code));
         }
 
-        // Every minor, option and concentration needs course links, or its detail screen is
-        // empty. Majors may be built only from subject-credit rules (e.g. History), so they
-        // are exempt.
+        // Every minor and option needs some courses linked to it, or its detail screen is
+        // empty. Majors can be made only of subject rules (like History), so they're skipped here.
         Set<String> programsWithCourses = new HashSet<>();
         for (ProgramCourseCrossRef x : refs) programsWithCourses.add(x.programId);
         for (Program p : programs) {

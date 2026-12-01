@@ -30,7 +30,8 @@ import java.util.Set;
  *
  * Step 3. Sort the programs from best match to worst.
  *   If two programs have the same score, the one whose first tag the student
- *   scored higher on comes first. If they are still tied, sort by program id.
+ *   scored higher on comes first. If they are still tied, the program with more
+ *   students comes first (when student counts are given), then sort by program id.
  *
  * Courses are scored the same way. A course gets its tags from its subject code
  * (see CourseTagMap), for example every CP course is TECH and DATA.
@@ -95,7 +96,7 @@ public final class QuizScorer {
         return scores;
     }
 
-    /** Returns part / whole as a whole-number percentage, rounding .5 up. */
+    /** Returns part / whole as a percentage, rounded to a whole number (.5 rounds up). */
     private static int percent(int part, int whole) {
         double exact = 100.0 * part / whole;
         return (int) Math.round(exact);
@@ -198,13 +199,23 @@ public final class QuizScorer {
 
     /** Step 3: every program, best match first. Never returns null. */
     public static List<ProgramMatch> rankPrograms(int[] responses, List<Program> programs) {
+        return rankPrograms(responses, programs, null);
+    }
+
+    /**
+     * Step 3, using the number of students in each program to break ties.
+     *
+     * @param studentCounts students in each program, by id (null means don't use this to break ties)
+     */
+    public static List<ProgramMatch> rankPrograms(int[] responses, List<Program> programs,
+                                                  final Map<String, Integer> studentCounts) {
         Map<String, Integer> tagScores = toInterest(responses);
         List<ProgramMatch> results = new ArrayList<>();
         if (programs == null) {
             return results;
         }
 
-        // Remember each program's first-tag score, used to break ties.
+        // Remember each program's score on its first tag. We use it to break ties.
         final Map<String, Integer> firstTagScores = new HashMap<>();
 
         for (Program program : programs) {
@@ -229,16 +240,40 @@ public final class QuizScorer {
                 if (firstA != firstB) {
                     return Integer.compare(firstB, firstA);
                 }
-                // 3. Alphabetical by program id.
+                // 3. More students first.
+                int studentsA = studentsIn(studentCounts, a.programId);
+                int studentsB = studentsIn(studentCounts, b.programId);
+                if (studentsA != studentsB) {
+                    return Integer.compare(studentsB, studentsA);
+                }
+                // 4. Alphabetical by program id.
                 return a.programId.compareTo(b.programId);
             }
         });
         return results;
     }
 
+    /** How many students are in a program, or 0 if we do not know. */
+    private static int studentsIn(Map<String, Integer> studentCounts, String programId) {
+        if (studentCounts == null) {
+            return 0;
+        }
+        Integer students = studentCounts.get(programId);
+        if (students == null) {
+            return 0;
+        }
+        return students;
+    }
+
     /** The best count programs. Returns an empty list if count is 0 or less. */
     public static List<ProgramMatch> topPrograms(int[] responses, List<Program> programs, int count) {
-        List<ProgramMatch> ranked = rankPrograms(responses, programs);
+        return topPrograms(responses, programs, count, null);
+    }
+
+    /** The best count programs, using student counts to break ties. */
+    public static List<ProgramMatch> topPrograms(int[] responses, List<Program> programs, int count,
+                                                 Map<String, Integer> studentCounts) {
+        List<ProgramMatch> ranked = rankPrograms(responses, programs, studentCounts);
         return firstFew(ranked, count);
     }
 

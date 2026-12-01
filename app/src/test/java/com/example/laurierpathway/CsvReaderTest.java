@@ -12,7 +12,7 @@ import java.io.IOException;
 import java.nio.charset.Charset;
 import java.util.List;
 
-/** Tests for the quote-aware CSV parsing used by DatabaseSeeder. */
+/** Tests for reading CSV lines, including commas inside quotes. */
 public class CsvReaderTest {
 
     @Test
@@ -26,8 +26,8 @@ public class CsvReaderTest {
 
     @Test
     public void keepsCommasThatSitInsideQuotes() {
-        // This is exactly why String.split(",") is not enough: both the description and the
-        // tag column contain commas.
+        // This is why we can't just use split(","): the description and the tags
+        // both have commas in them.
         String line = "MINOR_UX,UX Minor,MINOR,Dept,\"Offered through X, built around UX.\","
                     + "\"DESIGN,TECH\",3.0";
         List<String> fields = CsvReader.splitCsvLine(line);

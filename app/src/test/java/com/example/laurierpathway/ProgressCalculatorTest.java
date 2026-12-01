@@ -48,7 +48,7 @@ public class ProgressCalculatorTest {
     private static final Map<String, List<RequirementGroup>> groupsByProgram = new HashMap<>();
     private static final Map<String, List<String>> groupCourses = new HashMap<>();
 
-    // Loading
+    // Loading the data
 
     private static InputStream asset(String name) throws IOException {
         for (String path : new String[]{"src/main/assets/" + name, "app/src/main/assets/" + name}) {
@@ -114,7 +114,7 @@ public class ProgressCalculatorTest {
         return n;
     }
 
-    // Data shape
+    // How much data there is
 
     private static boolean isMajor(String programId) {
         return programId.startsWith("MAJ_");
@@ -131,11 +131,11 @@ public class ProgressCalculatorTest {
         for (Map.Entry<String, List<String>> e : groupCourses.entrySet()) {
             if (e.getKey().startsWith("G")) minorRows += e.getValue().size();
         }
-        // minors, options and concentrations: the planner spec's 44 + the Physics Minor
+        // minors and options: the 44 from the planner plan, plus the Physics Minor
         assertEquals(161, minorGroups);
         assertEquals(452, minorRows);
         assertEquals(45, minorPrograms);
-        // honours majors parsed from the calendar's program pages
+        // honours majors, taken from the calendar's program pages
         assertEquals(80, majorPrograms);
         assertTrue(majorGroups > 1000);
         assertEquals(2365, courses.size());
@@ -196,7 +196,7 @@ public class ProgressCalculatorTest {
 
     @Test
     public void yearElectivesPreferCoursesOfTheirOwnYear() {
-        // CP202 is a 200-level CP course the major does not require.
+        // CP202 is a 200 level CP course the major doesn't require.
         ProgramProgress p = calc(CS_MAJOR, set("CP202"));
         RequirementGroup y2 = electiveOfYear(CS_MAJOR, 2);
         assertEquals(Collections.singletonList("CP202"), progressOf(p, y2.groupId).satisfiedBy);
@@ -321,7 +321,7 @@ public class ProgressCalculatorTest {
         assertTrue(p.unusedCompleted.size() >= 3);
     }
 
-    // Other shapes
+    // Other kinds of programs
 
     @Test
     public void uxMinorIsSevenRequiredCourses() {
@@ -363,7 +363,7 @@ public class ProgressCalculatorTest {
 
     @Test
     public void psychologyCreditsWithoutTheDistributionCountTwoNotThree() {
-        // 3.0 credits held, but four are brain-area: social and applied breadth stay empty.
+        // 3.0 credits done, but four are brain courses, so the social and applied groups stay empty.
         ProgramProgress p = calc("MINOR_PSYCHOLOGY",
                 set("PS101", "PS102", "PS260", "PS261", "PS262", "PS263"));
         assertTrue(g(p, 2).isComplete);
@@ -516,9 +516,9 @@ public class ProgressCalculatorTest {
     // Checks that run on every program
 
     /**
-     * For every program: tick every explicitly listed course, then check credits counted
-     * never exceed credits actually held, never exceed the program total, and no course
-     * is allocated twice.
+     * For every program: tick every course it names, then check that the credits counted are
+     * never more than the student really has, never more than the program total, and that no
+     * course is used twice.
      */
     @Test
     public void globalInvariantHoldsForEveryProgram() {
@@ -541,7 +541,7 @@ public class ProgressCalculatorTest {
         assertEquals(45 + 80, checked);
     }
 
-    /** Every group can be filled from the catalogue (needs the MUMI/DMJN course additions). */
+    /** Every group can be filled with real courses (this needed the extra MUMI and DMJN courses). */
     @Test
     public void everyRequirementGroupIsReachable() {
         List<String> unreachable = new ArrayList<>();
@@ -563,8 +563,8 @@ public class ProgressCalculatorTest {
             }
         }
         assertTrue("unreachable groups: " + unreachable, unreachable.isEmpty());
-        // Of the spec's 12 "phantom" codes, 8 are real 2026/27 courses now in the catalogue;
-        // only these 4 have no calendar page at all.
+        // Of the 12 course codes the plan wasn't sure about, 8 turned out to be real 2026/27
+        // courses and are now in the catalogue. Only these 4 have no calendar page at all.
         assertEquals(new TreeSet<>(Arrays.asList("CP114", "MB300", "HI384", "HI101")), phantom);
     }
 }

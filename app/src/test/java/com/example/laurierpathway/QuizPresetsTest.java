@@ -19,7 +19,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Random;
 
-/** Tests for the demo-fill presets on the quiz screen. */
+/** Tests for the Demo fill presets on the quiz screen. */
 public class QuizPresetsTest {
 
     @Test

@@ -3,12 +3,14 @@ package com.example.laurierpathway.data.repository;
 import android.os.Handler;
 import android.os.Looper;
 
+import com.example.laurierpathway.controller.EnrollmentStats;
 import com.example.laurierpathway.controller.ProgressCalculator;
 import com.example.laurierpathway.controller.QuizInsightsCalculator;
 import com.example.laurierpathway.data.db.AnalyticsDao;
 import com.example.laurierpathway.data.db.AppDatabase;
 import com.example.laurierpathway.data.db.CourseDao;
 import com.example.laurierpathway.data.db.DatabaseSeeder;
+import com.example.laurierpathway.data.db.EnrollmentDao;
 import com.example.laurierpathway.data.db.ProgramDao;
 import com.example.laurierpathway.data.db.QuizAttemptDao;
 import com.example.laurierpathway.data.db.RequirementDao;
@@ -16,8 +18,11 @@ import com.example.laurierpathway.data.model.AnalyticsSummary;
 import com.example.laurierpathway.data.model.CareerOutcome;
 import com.example.laurierpathway.data.model.Course;
 import com.example.laurierpathway.data.model.CourseRequirements;
+import com.example.laurierpathway.data.model.EnrollmentOverview;
+import com.example.laurierpathway.data.model.MinorPairing;
 import com.example.laurierpathway.data.model.PlannerData;
 import com.example.laurierpathway.data.model.Program;
+import com.example.laurierpathway.data.model.ProgramEnrollment;
 import com.example.laurierpathway.data.model.ProgramNote;
 import com.example.laurierpathway.data.model.ProgramProgress;
 import com.example.laurierpathway.data.model.ProgramWithDetails;
@@ -27,6 +32,7 @@ import com.example.laurierpathway.data.model.RequirementGroup;
 import com.example.laurierpathway.data.model.RequirementGroupCourse;
 import com.example.laurierpathway.data.model.StudentBookmark;
 import com.example.laurierpathway.data.model.StudentCourseProgress;
+import com.example.laurierpathway.data.model.SubjectRegistration;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -59,12 +65,16 @@ public class RoomPathwaysRepository implements PathwaysRepository {
     private final AnalyticsDao analyticsDao;
     private final RequirementDao requirementDao;
     private final QuizAttemptDao quizAttemptDao;   // null in some older tests
+    private final EnrollmentDao enrollmentDao;     // null in some older tests
 
     private final Executor ioExecutor;     // runs database work in the background
     private final Executor mainExecutor;   // runs callbacks on the main thread
 
     /** True once we have checked that the planner requirements are loaded. */
     private volatile boolean requirementsChecked;
+
+    /** True once we have checked that the enrollment numbers are loaded. */
+    private volatile boolean enrollmentChecked;
 
     /** Prerequisites for every course. Read from assets the first time they are needed. */
     private volatile Map<String, CourseRequirements> courseRequirements;
@@ -79,6 +89,7 @@ public class RoomPathwaysRepository implements PathwaysRepository {
                 db.analyticsDao(),
                 db.requirementDao(),
                 db.quizAttemptDao(),
+                db.enrollmentDao(),
                 Executors.newSingleThreadExecutor(),
                 new MainThreadExecutor());
     }
@@ -100,6 +111,19 @@ public class RoomPathwaysRepository implements PathwaysRepository {
                                   QuizAttemptDao quizAttemptDao,
                                   Executor ioExecutor,
                                   Executor mainExecutor) {
+        this(programDao, courseDao, analyticsDao, requirementDao, quizAttemptDao, null,
+                ioExecutor, mainExecutor);
+    }
+
+    public RoomPathwaysRepository(ProgramDao programDao,
+                                  CourseDao courseDao,
+                                  AnalyticsDao analyticsDao,
+                                  RequirementDao requirementDao,
+                                  QuizAttemptDao quizAttemptDao,
+                                  EnrollmentDao enrollmentDao,
+                                  Executor ioExecutor,
+                                  Executor mainExecutor) {
+        this.enrollmentDao = enrollmentDao;
         this.programDao = programDao;
         this.courseDao = courseDao;
         this.analyticsDao = analyticsDao;
@@ -116,9 +140,29 @@ public class RoomPathwaysRepository implements PathwaysRepository {
         if (programDao.getProgramCount() == 0) {
             DatabaseSeeder.seedAll(programDao, courseDao, analyticsDao, requirementDao);
             requirementsChecked = true;
+        } else {
+            ensureRequirementsSync();
+        }
+        ensureEnrollmentSync();
+    }
+
+    /**
+     * Loads the enrollment numbers if their tables are empty (the first run, or after
+     * an upgrade from database version 4). Checked once each time the app runs.
+     * If it fails, the rest of the app still works without the numbers.
+     */
+    private void ensureEnrollmentSync() {
+        if (enrollmentDao == null || enrollmentChecked) {
             return;
         }
-        ensureRequirementsSync();
+        enrollmentChecked = true;
+        try {
+            if (enrollmentDao.countFaculties() == 0) {
+                DatabaseSeeder.seedEnrollment(enrollmentDao, DatabaseSeeder.getCatalogSource());
+            }
+        } catch (Exception e) {
+            LOG.log(Level.WARNING, "Could not load enrollment numbers", e);
+        }
     }
 
     /**
@@ -344,6 +388,69 @@ public class RoomPathwaysRepository implements PathwaysRepository {
         });
     }
 
+    // Enrollment numbers
+
+    @Override
+    public void getEnrollmentOverview(DataCallback<EnrollmentOverview> callback) {
+        ioExecutor.execute(() -> {
+            try {
+                if (enrollmentDao == null) {
+                    throw new IllegalStateException("no enrollment tables");
+                }
+                ensureSeededSync();
+                EnrollmentOverview overview = EnrollmentStats.buildOverview(
+                        DatabaseSeeder.ENROLLMENT_TERM,
+                        enrollmentDao.getFacultiesSync(),
+                        enrollmentDao.getAllProgramsSync(),
+                        programDao.getAllProgramsSync(),
+                        5);
+                sendSuccess(callback, overview);
+            } catch (Exception e) {
+                sendError(callback, e);
+            }
+        });
+    }
+
+    @Override
+    public void getProgramStudentCounts(DataCallback<Map<String, Integer>> callback) {
+        ioExecutor.execute(() -> {
+            try {
+                ensureSeededSync();
+                sendSuccess(callback, programStudentCountsSync());
+            } catch (Exception e) {
+                sendError(callback, e);
+            }
+        });
+    }
+
+    @Override
+    public void getMinorPairings(String majorId, DataCallback<List<MinorPairing>> callback) {
+        ioExecutor.execute(() -> {
+            try {
+                ensureSeededSync();
+                List<MinorPairing> pairings = new ArrayList<>();
+                if (enrollmentDao != null) {
+                    pairings = enrollmentDao.getPairingsForMajorSync(majorId);
+                }
+                sendSuccess(callback, pairings);
+            } catch (Exception e) {
+                sendError(callback, e);
+            }
+        });
+    }
+
+    /** Program id to number of students. Empty if there is no enrollment data. */
+    private Map<String, Integer> programStudentCountsSync() {
+        Map<String, Integer> counts = new HashMap<>();
+        if (enrollmentDao == null) {
+            return counts;
+        }
+        for (ProgramEnrollment enrollment : enrollmentDao.getAllProgramsSync()) {
+            counts.put(enrollment.programId, enrollment.students);
+        }
+        return counts;
+    }
+
     // Degree path planner
 
     @Override
@@ -514,6 +621,17 @@ public class RoomPathwaysRepository implements PathwaysRepository {
         List<ProgramNote> notes = programNotesSync().get(programId);
         if (notes != null) {
             data.programNotes.addAll(notes);
+        }
+
+        // Enrollment numbers for the planner screen.
+        Integer students = programStudentCountsSync().get(programId);
+        if (students != null) {
+            data.programStudents = students;
+        }
+        if (enrollmentDao != null) {
+            for (SubjectRegistration subject : enrollmentDao.getAllSubjectsSync()) {
+                data.subjectRegistrations.put(subject.subject, subject.registrations);
+            }
         }
         return data;
     }

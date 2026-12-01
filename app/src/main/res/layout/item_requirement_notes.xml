@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Calendar lines that are not checklist rules (GPA rules, regulations, free-text requirements). -->
+<!-- Notes from the calendar that aren't checklist rules, like GPA rules. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
