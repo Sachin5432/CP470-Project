@@ -3,7 +3,7 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
 
-    <!-- The app's colours -->
+    <!-- Academic Wireframe Clean (Stitch Design Tokens) -->
     <color name="laurier_purple">#FF421269</color>
     <color name="laurier_purple_container">#FF5A2D81</color>
     <color name="laurier_purple_fixed">#FFF1DAFF</color>

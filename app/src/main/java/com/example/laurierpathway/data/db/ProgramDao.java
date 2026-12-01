@@ -28,13 +28,6 @@ public interface ProgramDao {
     @Query("SELECT * FROM programs WHERE programId = :programId LIMIT 1")
     Program getProgramByIdSync(String programId);
 
-    /**
-     * Changes one program's total credits. This uses UPDATE instead of replacing the row,
-     * because replacing a program would also delete its bookmarks and course links.
-     */
-    @Query("UPDATE programs SET totalCreditsRequired = :total WHERE programId = :programId")
-    void updateTotalCredits(String programId, double total);
-
     @Query("SELECT c.* FROM courses c " +
            "INNER JOIN program_course_cross_ref ref ON c.courseCode = ref.courseCode " +
            "WHERE ref.programId = :programId ORDER BY c.courseCode ASC")
@@ -59,14 +52,6 @@ public interface ProgramDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     void insertPrograms(List<Program> programs);
-
-    /** Adds programs that are not in the database yet. Existing programs are left alone. */
-    @Insert(onConflict = OnConflictStrategy.IGNORE)
-    void insertProgramsIfAbsent(List<Program> programs);
-
-    /** Adds program and course links that are not in the database yet. */
-    @Insert(onConflict = OnConflictStrategy.IGNORE)
-    void insertCrossRefsIfAbsent(List<ProgramCourseCrossRef> crossRefs);
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     void insertCrossRefs(List<ProgramCourseCrossRef> crossRefs);

@@ -19,15 +19,9 @@ public class ProgramWithDetails {
                               Set<String> completedCourseCodes,
                               boolean isBookmarked) {
         this.program = program;
+        this.courses = courses != null ? courses : new ArrayList<>();
+        this.careerOutcomes = careerOutcomes != null ? careerOutcomes : new ArrayList<>();
+        this.completedCourseCodes = completedCourseCodes != null ? completedCourseCodes : new HashSet<>();
         this.isBookmarked = isBookmarked;
-        if (courses != null) {
-            this.courses = courses;
-        }
-        if (careerOutcomes != null) {
-            this.careerOutcomes = careerOutcomes;
-        }
-        if (completedCourseCodes != null) {
-            this.completedCourseCodes = completedCourseCodes;
-        }
     }
 }

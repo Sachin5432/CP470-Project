@@ -1,13 +1,12 @@
 <resources>
     <string name="app_name">Laurier Pathways</string>
 
-    <!-- Tab bar -->
+    <!-- Shared Navigation -->
     <string name="nav_home">Home</string>
+    <string name="nav_explore">Explore</string>
     <string name="nav_quiz">Quiz</string>
-    <string name="nav_planner">Planner</string>
-    <string name="nav_back">Back</string>
 
-    <!-- Welcome screen -->
+    <!-- Welcome & Role Gate -->
     <string name="welcome_kicker">WILFRID LAURIER UNIVERSITY</string>
     <string name="welcome_title">Laurier Pathways</string>
     <string name="welcome_subtitle">Discover minors, options, and concentrations aligned with your courses and career goals.</string>
@@ -17,161 +16,10 @@
     <string name="welcome_admin_btn">Enter Admin Dashboard</string>
     <string name="welcome_invalid_pin">Invalid Department PIN. Please try again.</string>
 
-    <!-- Admin dashboard -->
+    <!-- Admin Analytics -->
     <string name="admin_title">Department Interest Analytics</string>
     <string name="admin_reset_demo">Reset Demo Data</string>
     <string name="admin_reset_success">Demo data reset to baseline Laurier state.</string>
     <string name="admin_unauthorized">Unauthorized: Admin access required.</string>
-    <string name="admin_quiz_heading">QUIZ INSIGHTS</string>
-    <string name="admin_quiz_loading">Loading quiz results…</string>
-    <string name="admin_quiz_empty">No quizzes taken yet. Results appear here once a student finishes the quiz.</string>
-    <string name="admin_quiz_total">Quizzes taken: %1$d (%2$d used Demo fill)</string>
-    <string name="admin_quiz_last">Last quiz: %1$s</string>
-    <string name="admin_quiz_top_interest">Most common top interest: %1$s (%2$d of %3$d)</string>
-    <string name="admin_quiz_top_program">Most often matched #1: %1$s (%2$d of %3$d)</string>
-    <string name="admin_quiz_averages_heading">Average interest score across all quizzes</string>
-    <string name="admin_quiz_error">Could not load quiz results.</string>
-    <string name="admin_percent">%1$d%%</string>
     <string name="admin_logout">Switch Role</string>
-    <!-- Program Discovery Quiz (Issue #4 / #5) -->
-    <string name="quiz_title">Program Discovery Quiz</string>
-    <string name="quiz_stem">How much would you like to do each of these?</string>
-    <string name="quiz_stem_subjects">How strong were you in each of these subjects, in high school or university?</string>
-    <string name="quiz_strength_low">Struggled</string>
-    <string name="quiz_strength_high">One of my best</string>
-    <string name="quiz_not_taken">I didn\'t take this subject</string>
-    <string name="quiz_scale_low">Strongly dislike</string>
-    <string name="quiz_scale_high">Strongly like</string>
-    <string name="quiz_status_format">Page %1$d of %2$d &#183; %3$d of %4$d answered</string>
-    <string name="quiz_back">Back</string>
-    <string name="quiz_next">Next</string>
-    <string name="quiz_finish">See my matches</string>
-    <string name="quiz_answer_all">Answer every item on this page to continue.</string>
-    <string name="quiz_error_no_programs">No programs found, so the quiz cannot be scored. Try resetting the demo data.</string>
-    <string name="quiz_enrolled_question">Are you already a Laurier student?</string>
-    <string name="quiz_enrolled_no">No, I am thinking about coming to Laurier</string>
-    <string name="quiz_enrolled_yes">Yes, I am already enrolled in a program</string>
-    <string name="quiz_enrolled_pick">Which program are you in?</string>
-    <string name="quiz_enrolled_choose">Choose your program</string>
-    <string name="quiz_demo_fill">Demo fill</string>
-    <string name="quiz_demo_fill_description">Fill the quiz automatically from an interest preset, for demos and testing</string>
-    <string name="quiz_demo_title">Fill the quiz as a student interested in…</string>
-    <string name="quiz_demo_filled">Filled as \"%1$s\". Tap See my matches, or go Back to review the answers.</string>
-    <string name="quiz_error_scoring">Could not score the quiz. Please try again.</string>
-
-    <string name="quiz_results_title">Your Matches</string>
-    <string name="quiz_results_subtitle">Based on your subject strengths and the activities you rated.</string>
-    <string name="quiz_results_strengths_heading">YOUR STRONGEST INTERESTS</string>
-    <string name="quiz_results_subjects_heading">YOUR STRONGEST SUBJECTS</string>
-    <string name="quiz_results_no_strong_subjects">None rated Strong or better.</string>
-    <string name="quiz_results_majors_heading">MAJORS THAT MATCH YOUR INTERESTS</string>
-    <string name="quiz_results_minors_heading">MINORS AND OPTIONS THAT MATCH YOUR INTERESTS</string>
-    <string name="quiz_results_popular_heading">POPULAR WITH STUDENTS IN YOUR MAJOR</string>
-    <string name="quiz_results_popular_note">%1$s students in your major take this</string>
-    <string name="quiz_results_enrolled_note">%1$s students enrolled (%2$s)</string>
-    <string name="quiz_results_for_major">For a student in %1$s, based on your subject strengths and the activities you rated.</string>
-    <string name="quiz_results_courses_heading">COURSES YOU MIGHT LIKE</string>
-    <string name="quiz_results_retake">Retake the quiz</string>
-    <string name="quiz_results_empty">Take the quiz to see your matches.</string>
-    <string name="quiz_results_no_courses">No course list available for this program yet.</string>
-    <string name="quiz_results_all_done">You have already completed every course in this program.</string>
-    <string name="quiz_match_percent">%1$d%%</string>
-    <string name="quiz_match_reason">Covers your interest in %1$s</string>
-    <string name="quiz_save">Save</string>
-    <string name="quiz_saved">Saved</string>
-    <string name="quiz_error_results">Could not load your matches. Please try again.</string>
-    <string name="quiz_error_bookmark">Could not save that program.</string>
-
-    <!-- Degree Path Planner (course checklist) -->
-    <!-- Home screen: enrollment numbers from the Registrar Report -->
-    <string name="home_enrollment_heading">LAURIER ENROLLMENT</string>
-    <string name="home_enrollment_heading_term">LAURIER ENROLLMENT · %1$s</string>
-    <string name="home_loading">Loading…</string>
-    <string name="home_error">Enrollment numbers are not available.</string>
-    <string name="home_total">%1$s students</string>
-    <string name="home_breakdown">%1$s undergraduate · %2$s graduate\n%3$s full-time and %4$s part-time undergraduates</string>
-    <string name="home_faculties_heading">Students by faculty</string>
-    <string name="home_popular_majors_heading">Most popular majors</string>
-    <string name="home_popular_minors_heading">Most popular minors and options</string>
-    <string name="home_source">Source: Laurier Registrar Report, %1$s.</string>
-
-    <!-- Program detail screen -->
-    <string name="detail_bookmark">Bookmark</string>
-    <string name="detail_bookmarked">Bookmarked</string>
-    <string name="detail_bookmark_added">Added to your bookmarks.</string>
-    <string name="detail_bookmark_removed">Removed from your bookmarks.</string>
-    <string name="detail_bookmark_error">Could not change the bookmark. Please try again.</string>
-    <string name="detail_careers_heading">Career outcomes</string>
-    <string name="detail_careers_empty">No career paths listed for this program yet.</string>
-
-    <string name="planner_heading">DEGREE PATH PLANNER</string>
-    <string name="planner_view_checklist">View checklist</string>
-    <string name="planner_detail_type">%1$s  ·  %2$s credits</string>
-    <string name="planner_type_with_students">%1$s  ·  %2$s credits  ·  %3$s students</string>
-    <string name="planner_students">%1$s students in this program (%2$s)</string>
-    <string name="planner_subject_registrations">This term: %1$s</string>
-    <string name="planner_detail_summary">%1$s of %2$s credits  ·  %3$d%%</string>
-    <string name="planner_credits_format">%1$s of %2$s credits</string>
-    <string name="planner_percent_format">%1$d%%</string>
-    <string name="planner_groups_format">%1$d of %2$d requirements met · %3$s credits left</string>
-    <string name="planner_complete">All requirements met. This program is complete.</string>
-    <string name="planner_unverified">Requirements for this program aren\'t in the app yet.</string>
-    <string name="planner_disclaimer">Unofficial: confirm with your academic advisor. Minimum grades, caps and residency rules are not checked.</string>
-    <string name="planner_group_credits">%1$s / %2$s</string>
-    <string name="planner_group_done">Done: %1$s</string>
-    <string name="planner_group_need">Still need %1$s: %2$s</string>
-    <string name="planner_group_need_only">Still need %1$s credits</string>
-    <string name="planner_show_courses">Show courses (%1$d)</string>
-    <string name="planner_hide_courses">Hide courses (%1$d)</string>
-    <string name="planner_course_format">%1$s  ·  %2$s  (%3$s)</string>
-    <string name="planner_counted_elsewhere">Counts toward: %1$s</string>
-    <string name="planner_not_needed_here">Completed, not needed here</string>
-    <string name="planner_unused_heading">NOT COUNTED TOWARD THIS PROGRAM</string>
-    <string name="planner_unused_hint">Completed courses that no remaining requirement here can use.</string>
-    <string name="planner_a11y_met">requirement met</string>
-    <string name="planner_a11y_open">not yet met</string>
-    <string name="planner_error_load">Could not load this program.</string>
-    <string name="planner_error_save">Could not save that change.</string>
-
-    <!-- Degree Path Planner: year filter and course requirements -->
-    <string name="planner_year_all">All years</string>
-    <string name="planner_year_1">Year 1</string>
-    <string name="planner_year_2">Year 2</string>
-    <string name="planner_year_3">Year 3</string>
-    <string name="planner_year_4">Year 4</string>
-    <plurals name="planner_year_hint">
-        <item quantity="one">Year %1$d (%1$d00-level) courses, for %2$d requirement.</item>
-        <item quantity="other">Year %1$d (%1$d00-level) courses, for %2$d requirements.</item>
-    </plurals>
-    <string name="planner_year_none">No courses in this program are Year %1$d courses.</string>
-    <string name="planner_year_courses">Year %1$d courses (%2$d)</string>
-    <string name="planner_req_prereq">Prerequisites: %1$s</string>
-    <string name="planner_req_coreq">Co-requisites: %1$s</string>
-    <string name="planner_req_exclusions">Exclusions: %1$s</string>
-    <string name="planner_req_none">No prerequisites listed in the calendar</string>
-    <string name="planner_year_n">Year %1$d</string>
-    <string name="planner_section_any_year">Any year</string>
-    <string name="planner_section_year_required">Year %1$d major courses</string>
-    <string name="planner_section_year_electives">Year %1$d electives (related courses not required by the major)</string>
-    <string name="planner_section_year_any">Any-year requirements with Year %1$d courses</string>
-    <string name="planner_year_electives_count">Related Year %1$d electives (%2$d)</string>
-    <string name="planner_required_by_program">Also required by this program</string>
-    <string name="planner_notes_heading">FROM THE CALENDAR</string>
-    <string name="planner_notes_hint">Rules the checklist can\'t track (GPA, caps, free-text requirements). Read these too.</string>
-
-    <!-- Degree Path Planner: program picker -->
-    <string name="picker_title">Degree Path Planner</string>
-    <string name="picker_subtitle">Choose an honours major, minor or option to see its credit requirements and courses by year.</string>
-    <string name="picker_search_hint">Search programs or departments</string>
-    <string name="picker_type_all">All</string>
-    <string name="picker_type_major">Majors</string>
-    <string name="picker_type_minor">Minors</string>
-    <string name="picker_type_option">Options</string>
-    <string name="picker_type_concentration">Concentrations</string>
-    <string name="picker_progress">%1$s of %2$s credits  ·  %3$d of %4$d requirements met</string>
-    <string name="picker_no_checklist">Requirements not in the app yet</string>
-    <plurals name="picker_count">
-        <item quantity="one">%d program</item>
-        <item quantity="other">%d programs</item>
-    </plurals>
 </resources>

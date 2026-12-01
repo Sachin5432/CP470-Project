@@ -13,14 +13,8 @@ public class AnalyticsSummary {
     public AnalyticsSummary(List<Program> mostViewed,
                             List<Program> mostRecommended,
                             List<Program> mostBookmarked) {
-        if (mostViewed != null) {
-            this.mostViewed = mostViewed;
-        }
-        if (mostRecommended != null) {
-            this.mostRecommended = mostRecommended;
-        }
-        if (mostBookmarked != null) {
-            this.mostBookmarked = mostBookmarked;
-        }
+        this.mostViewed = mostViewed != null ? mostViewed : new ArrayList<>();
+        this.mostRecommended = mostRecommended != null ? mostRecommended : new ArrayList<>();
+        this.mostBookmarked = mostBookmarked != null ? mostBookmarked : new ArrayList<>();
     }
 }

@@ -28,7 +28,7 @@ public class WelcomeActivity extends AppCompatActivity {
         BottomNavHelper.applySystemBarInsets(this);
 
         roleManager = new SessionRoleManager(this);
-        // Start loading the database in the background so it is ready sooner.
+        // Warm up repository & initial database seed asynchronously
         PathwaysApp.getRepository(this).getAllPrograms(null);
 
         Button studentBtn = findViewById(R.id.btn_continue_student);
@@ -42,10 +42,7 @@ public class WelcomeActivity extends AppCompatActivity {
         });
 
         adminBtn.setOnClickListener(v -> {
-            String pin = "";
-            if (pinInput.getText() != null) {
-                pin = pinInput.getText().toString();
-            }
+            String pin = pinInput.getText() != null ? pinInput.getText().toString() : "";
             if (roleManager.authenticateAdmin(pin)) {
                 Log.d(TAG, "Admin PIN verified; entering AdminAnalyticsActivity");
                 pinInput.setText("");

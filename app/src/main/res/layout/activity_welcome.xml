@@ -12,7 +12,7 @@
         android:orientation="vertical"
         android:padding="24dp">
 
-        <!-- Laurier name at the top -->
+        <!-- Brand Kicker -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -42,7 +42,7 @@
             android:textColor="@color/on_surface_variant"
             android:textSize="15sp" />
 
-        <!-- Card for students -->
+        <!-- Student Entry Card -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -79,7 +79,7 @@
                 android:textStyle="bold" />
         </LinearLayout>
 
-        <!-- Card for admins (needs the PIN) -->
+        <!-- Admin PIN Gate Card -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
