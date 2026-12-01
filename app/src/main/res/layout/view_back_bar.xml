@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The thin bar with the back arrow. BackNav.install() adds it to the top of each screen. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/back_bar"
+    android:layout_width="match_parent"
+    android:layout_height="48dp"
+    android:background="@color/surface_bg"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="4dp">
+
+    <ImageButton
+        android:id="@+id/btn_nav_back"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/nav_back"
+        android:src="@drawable/ic_arrow_back"
+        android:tint="@color/on_surface" />
+
+</LinearLayout>

@@ -11,7 +11,7 @@ import org.junit.runner.RunWith;
 import static org.junit.Assert.*;
 
 /**
- * Instrumented test, which will execute on an Android device.
+ * A test that runs on an Android phone or emulator.
  *
  * @see <a href="http://d.android.com/tools/testing">Testing documentation</a>
  */
