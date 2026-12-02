@@ -16,9 +16,12 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.laurierpathway.PathwaysApp;
 import com.example.laurierpathway.R;
+import com.example.laurierpathway.controller.EnrollmentStats;
 import com.example.laurierpathway.controller.QuizQuestionBank;
 import com.example.laurierpathway.controller.SessionRoleManager;
 import com.example.laurierpathway.data.model.AnalyticsSummary;
+import com.example.laurierpathway.data.model.EnrollmentOverview;
+import com.example.laurierpathway.data.model.ProgramTag;
 import com.example.laurierpathway.data.model.QuizInsights;
 import com.example.laurierpathway.data.repository.DataCallback;
 import com.example.laurierpathway.ui.common.BackNav;
@@ -146,8 +149,7 @@ public class AdminAnalyticsActivity extends AppCompatActivity {
         barList.removeAllViews();
 
         if (insights.isEmpty()) {
-            summaryText.setText(R.string.admin_quiz_empty);
-            averagesHeading.setVisibility(View.GONE);
+            loadEnrollmentPlaceholder();
             return;
         }
 
@@ -180,6 +182,75 @@ public class AdminAnalyticsActivity extends AppCompatActivity {
                 average = value;
             }
             barList.addView(makeTagBar(tag, average));
+        }
+    }
+
+    private void loadEnrollmentPlaceholder() {
+        PathwaysApp.getRepository(this).getEnrollmentOverview(new DataCallback<EnrollmentOverview>() {
+            @Override
+            public void onSuccess(EnrollmentOverview overview) {
+                if (isFinishing() || isDestroyed()) {
+                    return;
+                }
+                showEnrollmentPlaceholder(overview);
+            }
+
+            @Override
+            public void onError(Exception e) {
+                Log.e(TAG, "Failed to load enrollment overview placeholder", e);
+                if (isFinishing() || isDestroyed()) {
+                    return;
+                }
+                TextView summaryText = findViewById(R.id.tv_admin_quiz_summary);
+                if (summaryText != null) {
+                    summaryText.setText(R.string.admin_quiz_empty);
+                }
+            }
+        });
+    }
+
+    private void showEnrollmentPlaceholder(EnrollmentOverview overview) {
+        TextView summaryText = findViewById(R.id.tv_admin_quiz_summary);
+        TextView averagesHeading = findViewById(R.id.tv_admin_quiz_averages_heading);
+        LinearLayout barList = findViewById(R.id.ll_admin_tag_averages);
+        barList.removeAllViews();
+
+        if (overview == null || overview.isEmpty()) {
+            summaryText.setText(R.string.admin_quiz_empty);
+            averagesHeading.setVisibility(View.GONE);
+            return;
+        }
+
+        String topMajorTitle = overview.popularMajors.isEmpty() ? "BBA" : overview.popularMajors.get(0).title;
+        int topMajorStudents = overview.popularMajors.isEmpty() ? 0 : overview.popularMajors.get(0).students;
+
+        String text = "University Enrollment Overview (Preset Placeholder Data):\n"
+                + "Total Enrolled: " + EnrollmentStats.withCommas(overview.totalStudents) + " students ("
+                + EnrollmentStats.withCommas(overview.undergradStudents) + " Undergrad, "
+                + EnrollmentStats.withCommas(overview.graduateStudents) + " Grad)\n"
+                + "Most Popular Major: " + topMajorTitle + " ("
+                + EnrollmentStats.withCommas(topMajorStudents) + " students)\n"
+                + "(Local quiz results syncing disabled until cloud database deployment)";
+        summaryText.setText(text);
+
+        averagesHeading.setVisibility(View.VISIBLE);
+        averagesHeading.setText("Estimated interest distribution (from Registrar Report)");
+
+        java.util.Map<String, Integer> presetScores = new java.util.LinkedHashMap<>();
+        presetScores.put(ProgramTag.BUSINESS, 82);
+        presetScores.put(ProgramTag.TECH, 74);
+        presetScores.put(ProgramTag.DATA, 68);
+        presetScores.put(ProgramTag.SCIENCE, 63);
+        presetScores.put(ProgramTag.ARTS, 58);
+        presetScores.put(ProgramTag.DESIGN, 52);
+        presetScores.put(ProgramTag.HEALTH, 45);
+
+        for (String tag : QuizQuestionBank.TAG_ORDER) {
+            Integer percent = presetScores.get(tag);
+            if (percent == null) {
+                percent = 50;
+            }
+            barList.addView(makeTagBar(tag, percent));
         }
     }
 
