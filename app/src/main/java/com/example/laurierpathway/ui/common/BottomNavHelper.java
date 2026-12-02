@@ -12,92 +12,78 @@ import androidx.core.view.WindowInsetsCompat;
 
 import com.example.laurierpathway.R;
 import com.example.laurierpathway.ui.dashboard.DashboardActivity;
-import com.example.laurierpathway.ui.planner.ProgramPickerActivity;
+import com.example.laurierpathway.ui.explore.ExploreActivity;
 import com.example.laurierpathway.ui.quiz.QuizActivity;
 
-/** Sets up the bottom tab bar (Home, Quiz, Planner) on a screen. */
 public final class BottomNavHelper {
 
-    public static final int TAB_HOME    = 0;
-    public static final int TAB_QUIZ    = 2;
+    public static final int TAB_HOME = 0;
+    public static final int TAB_EXPLORE = 1;
+    public static final int TAB_QUIZ = 2;
+
+    /** Kept for source compatibility with the retired program picker screen. */
+    @Deprecated
     public static final int TAB_PLANNER = 3;
 
-    private BottomNavHelper() {
-        // Only static methods, so no objects are needed.
-    }
-
-    /** The colour for a tab's label: purple if it is the current tab, grey if not. */
-    private static int tabColor(int activeTab, int tab, int activeColor, int inactiveColor) {
-        if (activeTab == tab) {
-            return activeColor;
-        }
-        return inactiveColor;
-    }
+    private BottomNavHelper() { }
 
     public static void applySystemBarInsets(Activity activity) {
         View content = activity.findViewById(android.R.id.content);
         if (content == null) {
             return;
         }
-        ViewCompat.setOnApplyWindowInsetsListener(content, (v, windowInsets) -> {
+        ViewCompat.setOnApplyWindowInsetsListener(content, (view, windowInsets) -> {
             Insets bars = windowInsets.getInsets(
-                    WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout()
-            );
-            v.setPadding(bars.left, bars.top, bars.right, bars.bottom);
+                    WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
+            view.setPadding(bars.left, bars.top, bars.right, bars.bottom);
             return WindowInsetsCompat.CONSUMED;
         });
     }
 
-    public static void setup(final Activity activity, int activeTab) {
+    public static void setup(Activity activity, int activeTab) {
         applySystemBarInsets(activity);
-        View tabHome = activity.findViewById(R.id.nav_tab_home);
-        View tabQuiz = activity.findViewById(R.id.nav_tab_quiz);
 
-        TextView labelHome = activity.findViewById(R.id.nav_label_home);
-        TextView labelQuiz = activity.findViewById(R.id.nav_label_quiz);
-        View tabPlanner = activity.findViewById(R.id.nav_tab_planner);
-        TextView labelPlanner = activity.findViewById(R.id.nav_label_planner);
+        View home = activity.findViewById(R.id.nav_tab_home);
+        View explore = activity.findViewById(R.id.nav_tab_explore);
+        View quiz = activity.findViewById(R.id.nav_tab_quiz);
+        TextView homeLabel = activity.findViewById(R.id.nav_label_home);
+        TextView exploreLabel = activity.findViewById(R.id.nav_label_explore);
+        TextView quizLabel = activity.findViewById(R.id.nav_label_quiz);
 
-        if (tabHome == null || tabQuiz == null) {
+        if (home == null || explore == null || quiz == null) {
             return;
         }
 
         int activeColor = ContextCompat.getColor(activity, R.color.laurier_purple);
         int inactiveColor = ContextCompat.getColor(activity, R.color.on_surface_variant);
+        setLabelColor(homeLabel, activeTab == TAB_HOME, activeColor, inactiveColor);
+        setLabelColor(exploreLabel, activeTab == TAB_EXPLORE, activeColor, inactiveColor);
+        setLabelColor(quizLabel, activeTab == TAB_QUIZ, activeColor, inactiveColor);
 
-        if (labelHome != null) {
-            labelHome.setTextColor(tabColor(activeTab, TAB_HOME, activeColor, inactiveColor));
-        }
-        if (labelQuiz != null) {
-            labelQuiz.setTextColor(tabColor(activeTab, TAB_QUIZ, activeColor, inactiveColor));
-        }
-        if (labelPlanner != null) {
-            labelPlanner.setTextColor(tabColor(activeTab, TAB_PLANNER, activeColor, inactiveColor));
-        }
-
-        tabHome.setOnClickListener(v -> {
+        home.setOnClickListener(view -> {
             if (activeTab != TAB_HOME) {
-                navigateWithoutStackThrashing(activity, DashboardActivity.class);
+                navigate(activity, DashboardActivity.class);
             }
         });
-
-        tabQuiz.setOnClickListener(v -> {
+        explore.setOnClickListener(view -> {
+            if (activeTab != TAB_EXPLORE) {
+                navigate(activity, ExploreActivity.class);
+            }
+        });
+        quiz.setOnClickListener(view -> {
             if (activeTab != TAB_QUIZ) {
-                navigateWithoutStackThrashing(activity, QuizActivity.class);
+                navigate(activity, QuizActivity.class);
             }
         });
+    }
 
-        // The Planner tab opens the program list, so the quiz is not needed first.
-        if (tabPlanner != null) {
-            tabPlanner.setOnClickListener(v -> {
-                if (activeTab != TAB_PLANNER) {
-                    navigateWithoutStackThrashing(activity, ProgramPickerActivity.class);
-                }
-            });
+    private static void setLabelColor(TextView label, boolean active, int activeColor, int inactiveColor) {
+        if (label != null) {
+            label.setTextColor(active ? activeColor : inactiveColor);
         }
     }
 
-    private static void navigateWithoutStackThrashing(Activity current, Class<? extends Activity> target) {
+    private static void navigate(Activity current, Class<? extends Activity> target) {
         Intent intent = new Intent(current, target);
         intent.addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT);
         current.startActivity(intent);

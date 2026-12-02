@@ -89,6 +89,15 @@ public class ExploreActivity extends AppCompatActivity {
         loadPrograms();
     }
 
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        activeType = normalizeType(intent.getStringExtra(NavContract.EXTRA_INITIAL_TYPE));
+        filterChipGroup.check(chipIdForType(activeType));
+        applyFilters();
+    }
+
     private void loadPrograms() {
         PathwaysRepository repository = PathwaysApp.getRepository(this);
         repository.getAllPrograms(new DataCallback<List<Program>>() {
