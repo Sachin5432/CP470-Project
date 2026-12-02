@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/admin_root_layout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/surface_bg"
@@ -36,14 +37,42 @@
                 android:textSize="12sp" />
         </LinearLayout>
 
-        <TextView
-            android:id="@+id/tv_admin_summary"
+        <EditText
+            android:id="@+id/edit_admin_filter"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:background="@color/surface_card"
+            android:hint="@string/admin_filter_hint"
+            android:padding="12dp"
+            android:textColor="@color/on_surface"
+            android:textColorHint="@color/on_surface_variant"
+            android:textSize="14sp" />
+
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:text="Loading department interest analytics..."
-            android:textColor="@color/on_surface_variant"
-            android:textSize="14sp" />
+            android:background="@color/surface_card"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/admin_analytics_heading"
+                android:textColor="@color/laurier_purple"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <ListView
+                android:id="@+id/lv_admin_analytics"
+                android:layout_width="match_parent"
+                android:layout_height="220dp"
+                android:layout_marginTop="8dp"
+                android:divider="@null"
+                android:dividerHeight="4dp" />
+        </LinearLayout>
 
         <!-- Quiz insights: built from the saved quiz_attempts table. -->
         <LinearLayout

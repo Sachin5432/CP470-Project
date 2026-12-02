@@ -111,26 +111,12 @@ public class AdminAnalyticsTest {
     }
 
     @Test
-    public void appendRankedPrograms_formatsUpTo3ProgramsPerCategoryAndHandlesEmpty() {
-        StringBuilder emptySb = new StringBuilder();
-        AdminAnalyticsActivity.appendRankedPrograms(emptySb, Collections.emptyList(), "views", 1);
-        assertEquals("  • None recorded", emptySb.toString());
-
-        StringBuilder sb = new StringBuilder();
-        List<Program> list = Arrays.asList(
-                new Program("P1", "Program One", "MAJOR", "Dept", "", "", 20.0, 100, 50, 20),
-                new Program("P2", "Program Two", "MAJOR", "Dept", "", "", 20.0, 80, 40, 15),
-                new Program("P3", "Program Three", "MAJOR", "Dept", "", "", 20.0, 60, 30, 10),
-                new Program("P4", "Program Four", "MAJOR", "Dept", "", "", 20.0, 40, 20, 5)
-        );
-
-        AdminAnalyticsActivity.appendRankedPrograms(sb, list, "views", 1);
-        String result = sb.toString();
-
-        assertTrue(result.contains("1. Program One: 100 views"));
-        assertTrue(result.contains("2. Program Two: 80 views"));
-        assertTrue(result.contains("3. Program Three: 60 views"));
-        assertFalse(result.contains("4. Program Four"));
+    public void analyticsItem_constructsAndFormatsStringRepresentation() {
+        AdminAnalyticsActivity.AnalyticsItem item = new AdminAnalyticsActivity.AnalyticsItem("1. Program One", "TOP VIEWED · 100 views");
+        assertEquals("1. Program One", item.title);
+        assertEquals("TOP VIEWED · 100 views", item.subtitle);
+        assertTrue(item.toString().contains("Program One"));
+        assertTrue(item.toString().contains("100 views"));
     }
 
     // Role Guarding Tests

@@ -3,15 +3,24 @@ package com.example.laurierpathway.ui.admin;
 import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.util.Log;
 import android.view.Gravity;
+import android.view.LayoutInflater;
 import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ArrayAdapter;
 import android.widget.Button;
+import android.widget.EditText;
 import android.widget.LinearLayout;
+import android.widget.ListView;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.laurierpathway.PathwaysApp;
@@ -25,20 +34,41 @@ import com.example.laurierpathway.data.repository.DataCallback;
 import com.example.laurierpathway.ui.common.BackNav;
 import com.example.laurierpathway.ui.common.BottomNavHelper;
 import com.example.laurierpathway.ui.welcome.WelcomeActivity;
+import com.google.android.material.snackbar.Snackbar;
 
 import java.text.DateFormat;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
 /**
  * The admin dashboard. Only admins can open it (checked first thing in onCreate).
  *
- * It shows the most viewed, recommended and bookmarked programs, and a
- * "Quiz insights" section built from saved quiz attempts.
+ * It shows ranked lists of most viewed, recommended and bookmarked programs,
+ * interactive filter searching, reset demo data with Snackbar notifications,
+ * and a "Quiz insights" section built from saved quiz attempts.
  */
 public class AdminAnalyticsActivity extends AppCompatActivity {
 
     private static final String TAG = AdminAnalyticsActivity.class.getSimpleName();
+
+    private ArrayAdapter<AnalyticsItem> analyticsAdapter;
+    private final List<AnalyticsItem> analyticsItemList = new ArrayList<>();
+
+    public static class AnalyticsItem {
+        public final String title;
+        public final String subtitle;
+
+        public AnalyticsItem(String title, String subtitle) {
+            this.title = title;
+            this.subtitle = subtitle;
+        }
+
+        @Override
+        public String toString() {
+            return title + " " + subtitle;
+        }
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -60,6 +90,9 @@ public class AdminAnalyticsActivity extends AppCompatActivity {
         BackNav.install(this);
         BottomNavHelper.applySystemBarInsets(this);
 
+        setupAnalyticsListView();
+        setupFilterEditText();
+
         Button resetButton = findViewById(R.id.btn_admin_reset_demo);
         if (resetButton != null) {
             resetButton.setOnClickListener(v -> resetDemoData());
@@ -80,12 +113,68 @@ public class AdminAnalyticsActivity extends AppCompatActivity {
         loadQuizInsights();
     }
 
+    private void setupAnalyticsListView() {
+        ListView listView = findViewById(R.id.lv_admin_analytics);
+        if (listView == null) {
+            return;
+        }
+
+        analyticsAdapter = new ArrayAdapter<AnalyticsItem>(this, R.layout.item_admin_analytics_row, analyticsItemList) {
+            @NonNull
+            @Override
+            public View getView(int position, @Nullable View convertView, @NonNull ViewGroup parent) {
+                if (convertView == null) {
+                    convertView = LayoutInflater.from(getContext()).inflate(R.layout.item_admin_analytics_row, parent, false);
+                }
+                AnalyticsItem item = getItem(position);
+                if (item != null) {
+                    TextView title = convertView.findViewById(R.id.tv_admin_item_title);
+                    TextView subtitle = convertView.findViewById(R.id.tv_admin_item_subtitle);
+                    if (title != null) {
+                        title.setText(item.title);
+                    }
+                    if (subtitle != null) {
+                        subtitle.setText(item.subtitle);
+                    }
+                }
+                return convertView;
+            }
+        };
+        listView.setAdapter(analyticsAdapter);
+    }
+
+    private void setupFilterEditText() {
+        EditText filterInput = findViewById(R.id.edit_admin_filter);
+        if (filterInput == null) {
+            return;
+        }
+
+        filterInput.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+                if (analyticsAdapter != null) {
+                    analyticsAdapter.getFilter().filter(s);
+                }
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {}
+        });
+    }
+
     private void resetDemoData() {
         PathwaysApp.getRepository(this).resetDemoData(new DataCallback<Void>() {
             @Override
             public void onSuccess(Void result) {
-                Toast.makeText(AdminAnalyticsActivity.this,
-                        R.string.admin_reset_success, Toast.LENGTH_SHORT).show();
+                View root = findViewById(R.id.admin_root_layout);
+                if (root != null) {
+                    Snackbar.make(root, R.string.admin_reset_success, Snackbar.LENGTH_SHORT).show();
+                } else {
+                    Toast.makeText(AdminAnalyticsActivity.this, R.string.admin_reset_success, Toast.LENGTH_SHORT).show();
+                }
                 loadSummary();
                 loadQuizInsights();
             }
@@ -93,19 +182,18 @@ public class AdminAnalyticsActivity extends AppCompatActivity {
             @Override
             public void onError(Exception e) {
                 Log.e(TAG, "Error resetting demo data", e);
-                Toast.makeText(AdminAnalyticsActivity.this,
-                        R.string.admin_reset_error, Toast.LENGTH_SHORT).show();
+                View root = findViewById(R.id.admin_root_layout);
+                if (root != null) {
+                    Snackbar.make(root, R.string.admin_reset_error, Snackbar.LENGTH_SHORT).show();
+                } else {
+                    Toast.makeText(AdminAnalyticsActivity.this, R.string.admin_reset_error, Toast.LENGTH_SHORT).show();
+                }
             }
         });
     }
 
     /** Ranked lists of top viewed, recommended and bookmarked programs. */
     private void loadSummary() {
-        TextView summaryText = findViewById(R.id.tv_admin_summary);
-        if (summaryText == null) {
-            return;
-        }
-
         PathwaysApp.getRepository(this).getAnalyticsSummary(new DataCallback<AnalyticsSummary>() {
             @Override
             public void onSuccess(AnalyticsSummary result) {
@@ -118,53 +206,31 @@ public class AdminAnalyticsActivity extends AppCompatActivity {
             @Override
             public void onError(Exception e) {
                 Log.e(TAG, "Failed to load analytics summary", e);
-                if (isFinishing() || isDestroyed()) {
-                    return;
-                }
-                summaryText.setText(R.string.admin_summary_empty);
             }
         });
     }
 
     private void showSummary(AnalyticsSummary summary) {
-        TextView summaryText = findViewById(R.id.tv_admin_summary);
-        if (summaryText == null) {
-            return;
+        analyticsItemList.clear();
+
+        if (summary != null) {
+            appendCategoryItems(analyticsItemList, getString(R.string.admin_top_viewed_heading), summary.mostViewed, getString(R.string.admin_views_unit), 1);
+            appendCategoryItems(analyticsItemList, getString(R.string.admin_top_recommended_heading), summary.mostRecommended, getString(R.string.admin_recs_unit), 2);
+            appendCategoryItems(analyticsItemList, getString(R.string.admin_top_bookmarked_heading), summary.mostBookmarked, getString(R.string.admin_bookmarks_unit), 3);
         }
 
-        if (summary == null || (isEmptyList(summary.mostViewed) && isEmptyList(summary.mostRecommended) && isEmptyList(summary.mostBookmarked))) {
-            summaryText.setText(R.string.admin_summary_empty);
-            return;
+        if (analyticsAdapter != null) {
+            analyticsAdapter.notifyDataSetChanged();
         }
-
-        StringBuilder sb = new StringBuilder();
-
-        sb.append(getString(R.string.admin_top_viewed_heading)).append("\n");
-        appendRankedPrograms(sb, summary.mostViewed, getString(R.string.admin_views_unit), 1);
-
-        sb.append("\n\n").append(getString(R.string.admin_top_recommended_heading)).append("\n");
-        appendRankedPrograms(sb, summary.mostRecommended, getString(R.string.admin_recs_unit), 2);
-
-        sb.append("\n\n").append(getString(R.string.admin_top_bookmarked_heading)).append("\n");
-        appendRankedPrograms(sb, summary.mostBookmarked, getString(R.string.admin_bookmarks_unit), 3);
-
-        summaryText.setText(sb.toString());
     }
 
-    private static boolean isEmptyList(List<?> list) {
-        return list == null || list.isEmpty();
-    }
-
-    public static void appendRankedPrograms(StringBuilder sb, List<Program> list, String unitLabel, int metricType) {
+    private void appendCategoryItems(List<AnalyticsItem> dest, String heading, List<Program> list, String unitLabel, int metricType) {
         if (list == null || list.isEmpty()) {
-            sb.append("  • None recorded");
+            dest.add(new AnalyticsItem(heading, getString(R.string.admin_none_recorded)));
             return;
         }
         int count = Math.min(list.size(), 3);
         for (int i = 0; i < count; i++) {
-            if (i > 0) {
-                sb.append("\n");
-            }
             Program p = list.get(i);
             int countValue;
             if (metricType == 1) {
@@ -174,7 +240,9 @@ public class AdminAnalyticsActivity extends AppCompatActivity {
             } else {
                 countValue = p.bookmarkCount;
             }
-            sb.append(i + 1).append(". ").append(p.title).append(": ").append(countValue).append(" ").append(unitLabel);
+            String title = (i + 1) + ". " + p.title;
+            String subtitle = heading + " · " + countValue + " " + unitLabel;
+            dest.add(new AnalyticsItem(title, subtitle));
         }
     }
 

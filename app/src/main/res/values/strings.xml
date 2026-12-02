@@ -23,8 +23,11 @@
     <string name="admin_reset_success">Demo data reset to baseline Laurier state.</string>
     <string name="admin_reset_error">Could not reset demo data. Please try again.</string>
     <string name="admin_unauthorized">Unauthorized: Admin access required.</string>
+    <string name="admin_filter_hint">Filter analytics by program or department…</string>
+    <string name="admin_analytics_heading">DEPARTMENT PATHWAYS ENGAGEMENT</string>
     <string name="admin_summary_loading">Loading department engagement analytics…</string>
     <string name="admin_summary_empty">No engagement analytics available yet.</string>
+    <string name="admin_none_recorded">&#183; None recorded</string>
     <string name="admin_top_viewed_heading">TOP VIEWED PATHWAYS</string>
     <string name="admin_top_recommended_heading">TOP RECOMMENDED PATHWAYS</string>
     <string name="admin_top_bookmarked_heading">TOP BOOKMARKED PATHWAYS</string>
