@@ -112,7 +112,8 @@ public class AdminAnalyticsTest {
 
     @Test
     public void analyticsItem_constructsAndFormatsStringRepresentation() {
-        AdminAnalyticsActivity.AnalyticsItem item = new AdminAnalyticsActivity.AnalyticsItem("1. Program One", "TOP VIEWED · 100 views");
+        AdminAnalyticsActivity.AnalyticsItem item = new AdminAnalyticsActivity.AnalyticsItem("MAJ_BBA", "1. Program One", "TOP VIEWED · 100 views");
+        assertEquals("MAJ_BBA", item.programId);
         assertEquals("1. Program One", item.title);
         assertEquals("TOP VIEWED · 100 views", item.subtitle);
         assertTrue(item.toString().contains("Program One"));

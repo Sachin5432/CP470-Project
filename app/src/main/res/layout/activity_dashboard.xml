@@ -28,7 +28,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="Student Dashboard"
+                    android:text="@string/home_catalog_title"
                     android:textColor="@color/on_surface"
                     android:textSize="22sp"
                     android:textStyle="bold" />
@@ -48,8 +48,20 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:text="Loading Laurier Pathways catalog..."
+                android:text="@string/home_catalog_subtitle"
                 android:textColor="@color/on_surface_variant"
+                android:textSize="14sp" />
+
+            <EditText
+                android:id="@+id/edit_home_search"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@color/surface_card"
+                android:hint="@string/home_search_hint"
+                android:padding="12dp"
+                android:textColor="@color/on_surface"
+                android:textColorHint="@color/on_surface_variant"
                 android:textSize="14sp" />
 
             <!-- Enrollment numbers from Laurier's Registrar's Report. -->

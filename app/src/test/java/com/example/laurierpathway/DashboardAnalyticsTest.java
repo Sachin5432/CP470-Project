@@ -4,9 +4,6 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.when;
 
 import com.example.laurierpathway.controller.EnrollmentStats;
 import com.example.laurierpathway.data.model.EnrollmentOverview;
@@ -14,6 +11,7 @@ import com.example.laurierpathway.data.model.FacultyEnrollment;
 import com.example.laurierpathway.data.model.Program;
 import com.example.laurierpathway.data.model.ProgramEnrollment;
 import com.example.laurierpathway.data.model.RequirementGroup;
+import com.example.laurierpathway.ui.dashboard.DashboardActivity;
 
 import org.junit.Test;
 
@@ -24,7 +22,7 @@ import java.util.List;
 
 /**
  * Unit tests for Teammate E's Dashboard component (#9), covering enrollment stats calculation,
- * program popularity ranking, faculty total aggregations, and formatting.
+ * program popularity ranking, faculty total aggregations, search filtering, and formatting.
  */
 public class DashboardAnalyticsTest {
 
@@ -132,5 +130,36 @@ public class DashboardAnalyticsTest {
         assertEquals("1,000", EnrollmentStats.withCommas(1000));
         assertEquals("24,163", EnrollmentStats.withCommas(24163));
         assertEquals("1,234,567", EnrollmentStats.withCommas(1234567));
+    }
+
+    @Test
+    public void filterProgramCounts_filtersByTitleCaseInsensitively() {
+        List<EnrollmentOverview.ProgramCount> list = Arrays.asList(
+                new EnrollmentOverview.ProgramCount("MAJ_BBA", "Business Administration", 3000),
+                new EnrollmentOverview.ProgramCount("MAJ_CS", "Computer Science", 1200),
+                new EnrollmentOverview.ProgramCount("MIN_ECON", "Economics Minor", 782)
+        );
+
+        List<EnrollmentOverview.ProgramCount> filtered = DashboardActivity.filterProgramCounts(list, "computer");
+        assertEquals(1, filtered.size());
+        assertEquals("MAJ_CS", filtered.get(0).programId);
+
+        List<EnrollmentOverview.ProgramCount> emptyFilter = DashboardActivity.filterProgramCounts(list, "");
+        assertEquals(3, emptyFilter.size());
+
+        List<EnrollmentOverview.ProgramCount> noMatchFilter = DashboardActivity.filterProgramCounts(list, "biology");
+        assertTrue(noMatchFilter.isEmpty());
+    }
+
+    @Test
+    public void numberedList_formatsProgramListAndHandlesEmpty() {
+        assertEquals("• None found", DashboardActivity.numberedList(null));
+        assertEquals("• None found", DashboardActivity.numberedList(Collections.emptyList()));
+
+        List<EnrollmentOverview.ProgramCount> list = Collections.singletonList(
+                new EnrollmentOverview.ProgramCount("MAJ_BBA", "Business Administration", 3467)
+        );
+        String formatted = DashboardActivity.numberedList(list);
+        assertTrue(formatted.contains("1. Business Administration: 3,467 students"));
     }
 }

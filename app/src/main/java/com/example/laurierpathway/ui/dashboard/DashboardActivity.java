@@ -3,9 +3,12 @@ package com.example.laurierpathway.ui.dashboard;
 import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.util.Log;
 import android.view.Gravity;
 import android.widget.Button;
+import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.TextView;
@@ -22,17 +25,23 @@ import com.example.laurierpathway.data.repository.DataCallback;
 import com.example.laurierpathway.ui.common.BackNav;
 import com.example.laurierpathway.ui.common.BottomNavHelper;
 import com.example.laurierpathway.ui.welcome.WelcomeActivity;
+import com.google.android.material.snackbar.Snackbar;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 /**
  * The home screen. It shows the student's saved programs and Laurier's enrollment
  * numbers from the Registrar's Report: total students, students in each faculty,
- * and the most popular majors and minors.
+ * and the most popular majors and minors. Includes real-time search filtering
+ * and Snackbar user notifications.
  */
 public class DashboardActivity extends AppCompatActivity {
 
     private static final String TAG = DashboardActivity.class.getSimpleName();
+
+    private EnrollmentOverview cachedOverview;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -52,7 +61,63 @@ public class DashboardActivity extends AppCompatActivity {
             });
         }
 
+        setupSearchEditText();
         loadEnrollment();
+    }
+
+    private void setupSearchEditText() {
+        EditText searchInput = findViewById(R.id.edit_home_search);
+        if (searchInput == null) {
+            return;
+        }
+
+        searchInput.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+                filterPrograms(s != null ? s.toString() : "");
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {}
+        });
+    }
+
+    private void filterPrograms(String query) {
+        if (cachedOverview == null) {
+            return;
+        }
+
+        TextView majorsText = findViewById(R.id.tv_home_popular_majors);
+        TextView minorsText = findViewById(R.id.tv_home_popular_minors);
+
+        if (majorsText != null) {
+            majorsText.setText(numberedList(filterProgramCounts(cachedOverview.popularMajors, query)));
+        }
+        if (minorsText != null) {
+            minorsText.setText(numberedList(filterProgramCounts(cachedOverview.popularMinors, query)));
+        }
+    }
+
+    public static List<EnrollmentOverview.ProgramCount> filterProgramCounts(
+            List<EnrollmentOverview.ProgramCount> list, String query) {
+        if (list == null) {
+            return new ArrayList<>();
+        }
+        if (query == null || query.trim().isEmpty()) {
+            return list;
+        }
+
+        String lowerQuery = query.trim().toLowerCase(Locale.US);
+        List<EnrollmentOverview.ProgramCount> filtered = new ArrayList<>();
+        for (EnrollmentOverview.ProgramCount item : list) {
+            if (item != null && item.title != null && item.title.toLowerCase(Locale.US).contains(lowerQuery)) {
+                filtered.add(item);
+            }
+        }
+        return filtered;
     }
 
     @Override
@@ -84,7 +149,9 @@ public class DashboardActivity extends AppCompatActivity {
                 if (isFinishing() || isDestroyed()) {
                     return;
                 }
+                cachedOverview = overview;
                 showEnrollment(overview);
+                Snackbar.make(findViewById(android.R.id.content), R.string.home_welcome_snackbar, Snackbar.LENGTH_SHORT).show();
             }
 
             @Override
@@ -94,7 +161,9 @@ public class DashboardActivity extends AppCompatActivity {
                     return;
                 }
                 TextView totalText = findViewById(R.id.tv_home_total);
-                totalText.setText(R.string.home_error);
+                if (totalText != null) {
+                    totalText.setText(R.string.home_error);
+                }
             }
         });
     }
@@ -108,49 +177,67 @@ public class DashboardActivity extends AppCompatActivity {
         TextView minorsText = findViewById(R.id.tv_home_popular_minors);
         TextView sourceText = findViewById(R.id.tv_home_source);
 
-        if (overview.isEmpty()) {
-            totalText.setText(R.string.home_error);
+        if (overview == null || overview.isEmpty()) {
+            if (totalText != null) {
+                totalText.setText(R.string.home_error);
+            }
             return;
         }
 
-        heading.setText(getString(R.string.home_enrollment_heading_term, overview.term.toUpperCase()));
-        totalText.setText(getString(R.string.home_total,
-                EnrollmentStats.withCommas(overview.totalStudents)));
-        breakdownText.setText(getString(R.string.home_breakdown,
-                EnrollmentStats.withCommas(overview.undergradStudents),
-                EnrollmentStats.withCommas(overview.graduateStudents),
-                EnrollmentStats.withCommas(overview.undergradFullTime),
-                EnrollmentStats.withCommas(overview.undergradPartTime)));
+        if (heading != null) {
+            heading.setText(getString(R.string.home_enrollment_heading_term, overview.term.toUpperCase()));
+        }
+        if (totalText != null) {
+            totalText.setText(getString(R.string.home_total, EnrollmentStats.withCommas(overview.totalStudents)));
+        }
+        if (breakdownText != null) {
+            breakdownText.setText(getString(R.string.home_breakdown,
+                    EnrollmentStats.withCommas(overview.undergradStudents),
+                    EnrollmentStats.withCommas(overview.graduateStudents),
+                    EnrollmentStats.withCommas(overview.undergradFullTime),
+                    EnrollmentStats.withCommas(overview.undergradPartTime)));
+        }
 
         // One bar for each faculty. The biggest faculty fills the whole bar.
-        facultyBars.removeAllViews();
-        int biggest = 1;
-        for (FacultyEnrollment faculty : overview.faculties) {
-            if (faculty.total > biggest) {
-                biggest = faculty.total;
+        if (facultyBars != null) {
+            facultyBars.removeAllViews();
+            int biggest = 1;
+            for (FacultyEnrollment faculty : overview.faculties) {
+                if (faculty.total > biggest) {
+                    biggest = faculty.total;
+                }
+            }
+            for (FacultyEnrollment faculty : overview.faculties) {
+                facultyBars.addView(makeFacultyBar(faculty, biggest));
             }
         }
-        for (FacultyEnrollment faculty : overview.faculties) {
-            facultyBars.addView(makeFacultyBar(faculty, biggest));
-        }
 
-        majorsText.setText(numberedList(overview.popularMajors));
-        minorsText.setText(numberedList(overview.popularMinors));
-        sourceText.setText(getString(R.string.home_source, overview.term));
+        if (majorsText != null) {
+            majorsText.setText(numberedList(overview.popularMajors));
+        }
+        if (minorsText != null) {
+            minorsText.setText(numberedList(overview.popularMinors));
+        }
+        if (sourceText != null) {
+            sourceText.setText(getString(R.string.home_source, overview.term));
+        }
     }
 
     /** "1. Honours Business Administration BBA: 3,467 students", one per line. */
-    private String numberedList(List<EnrollmentOverview.ProgramCount> programs) {
-        String text = "";
+    public static String numberedList(List<EnrollmentOverview.ProgramCount> programs) {
+        if (programs == null || programs.isEmpty()) {
+            return "• None found";
+        }
+        StringBuilder sb = new StringBuilder();
         for (int i = 0; i < programs.size(); i++) {
             EnrollmentOverview.ProgramCount program = programs.get(i);
             if (i > 0) {
-                text = text + "\n";
+                sb.append("\n");
             }
-            text = text + (i + 1) + ". " + program.title + ": "
-                    + EnrollmentStats.withCommas(program.students) + " students";
+            sb.append(i + 1).append(". ").append(program.title).append(": ")
+                    .append(EnrollmentStats.withCommas(program.students)).append(" students");
         }
-        return text;
+        return sb.toString();
     }
 
     /** One row: the faculty name, then a bar, then the number of students. */

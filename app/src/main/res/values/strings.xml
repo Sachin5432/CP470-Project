@@ -22,6 +22,10 @@
     <string name="admin_reset_demo">Reset Demo Data</string>
     <string name="admin_reset_success">Demo data reset to baseline Laurier state.</string>
     <string name="admin_reset_error">Could not reset demo data. Please try again.</string>
+    <string name="admin_reset_dialog_title">Reset Demo Data</string>
+    <string name="admin_reset_dialog_message">Are you sure you want to reset all saved quiz attempts, student course progress, and restore baseline Laurier catalog state?</string>
+    <string name="admin_reset_dialog_confirm">Confirm Reset</string>
+    <string name="admin_reset_dialog_cancel">Cancel</string>
     <string name="admin_unauthorized">Unauthorized: Admin access required.</string>
     <string name="admin_filter_hint">Filter analytics by program or department…</string>
     <string name="admin_analytics_heading">DEPARTMENT PATHWAYS ENGAGEMENT</string>
@@ -108,6 +112,8 @@
     <string name="home_catalog_title">Student Dashboard</string>
     <string name="home_catalog_subtitle">Explore Laurier degree pathways, minor pairings, and enrollment statistics.</string>
     <string name="home_saved_pathways_subtitle">Saved Pathways: %1$d</string>
+    <string name="home_search_hint">Search majors, minors, or faculties…</string>
+    <string name="home_welcome_snackbar">Laurier Pathways Dashboard loaded.</string>
     <string name="home_source">Source: Laurier Registrar Report, %1$s.</string>
 
     <!-- Program detail screen -->
