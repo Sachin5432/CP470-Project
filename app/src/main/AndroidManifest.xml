@@ -13,7 +13,6 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.LaurierPathway">
 
-        <!-- First screen: pick student or admin (Issues #1 and #3) -->
         <activity
             android:name=".ui.welcome.WelcomeActivity"
             android:exported="true"
@@ -24,38 +23,24 @@
             </intent-filter>
         </activity>
 
-        <!-- Student screens (Issues #4, #5, #7, #8, #9) -->
         <activity
             android:name=".ui.dashboard.DashboardActivity"
             android:exported="false" />
-
+        <activity
+            android:name=".ui.explore.ExploreActivity"
+            android:exported="false" />
         <activity
             android:name=".ui.quiz.QuizActivity"
             android:exported="false" />
-
         <activity
             android:name=".ui.quiz.QuizResultsActivity"
             android:exported="false" />
-
         <activity
             android:name=".ui.detail.MinorDetailActivity"
             android:exported="false" />
-
-        <!-- Degree Path Planner: the course checklist for one program -->
-        <activity
-            android:name=".ui.planner.PlannerActivity"
-            android:exported="false" />
-
-        <!-- The Planner tab: the list of every program -->
-        <activity
-            android:name=".ui.planner.ProgramPickerActivity"
-            android:exported="false" />
-
-        <!-- Admin dashboard, only for admins (Issue #9) -->
         <activity
             android:name=".ui.admin.AdminAnalyticsActivity"
             android:exported="false" />
 
     </application>
-
 </manifest>

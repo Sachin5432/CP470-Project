@@ -1,6 +1,5 @@
 package com.example.laurierpathway.ui.detail;
 
-import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
@@ -15,10 +14,13 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.laurierpathway.PathwaysApp;
 import com.example.laurierpathway.R;
+import com.example.laurierpathway.controller.DegreeProgressCalculator;
 import com.example.laurierpathway.controller.EnrollmentStats;
 import com.example.laurierpathway.controller.RequirementText;
 import com.example.laurierpathway.data.db.DatabaseSeeder;
 import com.example.laurierpathway.data.model.CareerOutcome;
+import com.example.laurierpathway.data.model.Course;
+import com.example.laurierpathway.data.model.PlannerData;
 import com.example.laurierpathway.data.model.Program;
 import com.example.laurierpathway.data.model.ProgramProgress;
 import com.example.laurierpathway.data.model.ProgramWithDetails;
@@ -27,29 +29,26 @@ import com.example.laurierpathway.data.repository.PathwaysRepository;
 import com.example.laurierpathway.ui.common.BackNav;
 import com.example.laurierpathway.ui.common.BottomNavHelper;
 import com.example.laurierpathway.ui.common.NavContract;
-import com.example.laurierpathway.ui.planner.PlannerActivity;
 
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
-/**
- * The detail screen for one program. It shows:
- *   what the program is, with a Bookmark button,
- *   how far the student is through it, with a button that opens the full checklist,
- *   example jobs the program can lead to (career outcomes).
- *
- * The progress is loaded again in onResume, so it is up to date when the student
- * comes back from the checklist.
- */
-public class MinorDetailActivity extends AppCompatActivity {
+/** Detail screen with bookmarking, the Degree Path Planner checklist, and career outcomes. */
+public class MinorDetailActivity extends AppCompatActivity
+        implements CourseChecklistAdapter.Listener {
 
     private static final String TAG = MinorDetailActivity.class.getSimpleName();
 
     private PathwaysRepository repository;
     private String programId;
+    private PlannerData plannerData;
 
     private Button bookmarkButton;
     private CareerOutcomeAdapter careerAdapter;
+    private CourseChecklistAdapter checklistAdapter;
+    private final Set<String> pendingCourseUpdates = new HashSet<>();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -60,44 +59,33 @@ public class MinorDetailActivity extends AppCompatActivity {
 
         repository = PathwaysApp.getRepository(this);
         programId = getIntent().getStringExtra(NavContract.EXTRA_PROGRAM_ID);
-
-        if (programId == null) {
+        if (programId == null || programId.trim().isEmpty()) {
             Log.w(TAG, "Opened without a program id");
             Toast.makeText(this, R.string.planner_error_load, Toast.LENGTH_LONG).show();
             finish();
             return;
         }
 
-        Button checklistButton = findViewById(R.id.btn_view_checklist);
-        checklistButton.setOnClickListener(v -> {
-            Intent intent = new Intent(this, PlannerActivity.class);
-            intent.putExtra(NavContract.EXTRA_PROGRAM_ID, programId);
-            startActivity(intent);
-        });
-
         bookmarkButton = findViewById(R.id.btn_detail_bookmark);
-        bookmarkButton.setOnClickListener(v -> toggleBookmark());
+        bookmarkButton.setOnClickListener(view -> toggleBookmark());
 
-        // The career outcomes list.
-        careerAdapter = new CareerOutcomeAdapter();
+        RecyclerView checklist = findViewById(R.id.rv_detail_course_checklist);
+        checklist.setLayoutManager(new LinearLayoutManager(this));
+        checklist.setNestedScrollingEnabled(false);
+        checklistAdapter = new CourseChecklistAdapter(this);
+        checklist.setAdapter(checklistAdapter);
+
         RecyclerView careerList = findViewById(R.id.rv_career_outcomes);
         careerList.setLayoutManager(new LinearLayoutManager(this));
+        careerList.setNestedScrollingEnabled(false);
+        careerAdapter = new CareerOutcomeAdapter();
         careerList.setAdapter(careerAdapter);
 
-        // Count one view per visit. savedInstanceState is only set after a rotation,
-        // so this stops a rotation from counting as a second view.
         if (savedInstanceState == null) {
             repository.incrementViewCount(programId);
         }
         loadProgram();
-    }
-
-    @Override
-    protected void onResume() {
-        super.onResume();
-        if (programId != null) {
-            loadProgress();
-        }
+        loadPlannerData();
     }
 
     private void loadProgram() {
@@ -130,14 +118,23 @@ public class MinorDetailActivity extends AppCompatActivity {
         });
     }
 
-    private void loadProgress() {
-        repository.getProgramProgress(programId, new DataCallback<ProgramProgress>() {
+    private void loadPlannerData() {
+        repository.getPlannerData(programId, new DataCallback<PlannerData>() {
             @Override
-            public void onSuccess(ProgramProgress progress) {
+            public void onSuccess(PlannerData result) {
                 if (isFinishing() || isDestroyed()) {
                     return;
                 }
-                showProgress(progress);
+                if (result == null || result.program == null) {
+                    showChecklistEmpty();
+                    return;
+                }
+                plannerData = result;
+                List<Course> courses = DegreeProgressCalculator.checklistCourses(result);
+                checklistAdapter.submitData(courses, result.completed);
+                TextView empty = findViewById(R.id.tv_detail_checklist_empty);
+                empty.setVisibility(courses.isEmpty() ? View.VISIBLE : View.GONE);
+                refreshProgress();
             }
 
             @Override
@@ -145,9 +142,45 @@ public class MinorDetailActivity extends AppCompatActivity {
                 if (isFinishing() || isDestroyed()) {
                     return;
                 }
-                Log.e(TAG, "Failed to load progress for " + programId, e);
+                Log.e(TAG, "Failed to load planner data for " + programId, e);
+                showChecklistEmpty();
             }
         });
+    }
+
+    private void showChecklistEmpty() {
+        findViewById(R.id.tv_detail_checklist_empty).setVisibility(View.VISIBLE);
+        findViewById(R.id.rv_detail_course_checklist).setVisibility(View.GONE);
+        findViewById(R.id.tv_detail_progress).setVisibility(View.GONE);
+        findViewById(R.id.pb_detail_progress).setVisibility(View.GONE);
+    }
+
+    private void refreshProgress() {
+        if (plannerData == null) {
+            return;
+        }
+        ProgramProgress progress = DegreeProgressCalculator.calculate(plannerData);
+        TextView summary = findViewById(R.id.tv_detail_progress);
+        ProgressBar progressBar = findViewById(R.id.pb_detail_progress);
+        TextView remaining = findViewById(R.id.tv_detail_groups);
+
+        if (!progress.requirementsVerified) {
+            summary.setVisibility(View.GONE);
+            progressBar.setVisibility(View.GONE);
+            remaining.setText(R.string.planner_unverified);
+            return;
+        }
+
+        summary.setVisibility(View.VISIBLE);
+        progressBar.setVisibility(View.VISIBLE);
+        String earned = RequirementText.credits(progress.creditsEarned);
+        String required = RequirementText.credits(progress.creditsRequired);
+        summary.setText(getString(R.string.planner_detail_summary,
+                earned, required, progress.percent()));
+        progressBar.setProgress(progress.percent());
+        remaining.setText(getString(R.string.detail_remaining_courses,
+                DegreeProgressCalculator.estimateRemainingCourses(plannerData, progress),
+                RequirementText.credits(progress.creditsRemaining())));
     }
 
     /** Shows the program's type, title, department and description. */
@@ -157,68 +190,17 @@ public class MinorDetailActivity extends AppCompatActivity {
         TextView departmentText = findViewById(R.id.tv_detail_department);
         TextView descriptionText = findViewById(R.id.tv_detail_description);
 
-        String type = "";
-        if (program.type != null) {
-            type = program.type;
-        }
+        String type = program.type == null ? "" : program.type;
         String credits = RequirementText.credits(program.totalCreditsRequired);
         typeText.setText(getString(R.string.planner_detail_type, type, credits));
-
-        if (program.title != null) {
-            titleText.setText(program.title);
-        } else {
-            titleText.setText(program.programId);
-        }
-
-        if (program.department != null) {
-            departmentText.setText(program.department);
-        } else {
-            departmentText.setText("");
-        }
+        titleText.setText(program.title == null ? program.programId : program.title);
+        departmentText.setText(program.department == null ? "" : program.department);
 
         boolean hasDescription = program.description != null && !program.description.isEmpty();
-        if (hasDescription) {
-            descriptionText.setText(program.description);
-            descriptionText.setVisibility(View.VISIBLE);
-        } else {
-            descriptionText.setText("");
-            descriptionText.setVisibility(View.GONE);
-        }
+        descriptionText.setText(hasDescription ? program.description : "");
+        descriptionText.setVisibility(hasDescription ? View.VISIBLE : View.GONE);
     }
 
-    /** Shows how far the student is through the program. */
-    private void showProgress(ProgramProgress progress) {
-        TextView summaryText = findViewById(R.id.tv_detail_progress);
-        ProgressBar progressBar = findViewById(R.id.pb_detail_progress);
-        TextView groupsText = findViewById(R.id.tv_detail_groups);
-
-        if (!progress.requirementsVerified) {
-            summaryText.setVisibility(View.GONE);
-            progressBar.setVisibility(View.GONE);
-            groupsText.setText(R.string.planner_unverified);
-            return;
-        }
-
-        summaryText.setVisibility(View.VISIBLE);
-        progressBar.setVisibility(View.VISIBLE);
-
-        String earned = RequirementText.credits(progress.creditsEarned);
-        String required = RequirementText.credits(progress.creditsRequired);
-        summaryText.setText(getString(R.string.planner_detail_summary, earned, required, progress.percent()));
-        progressBar.setProgress(progress.percent());
-
-        if (progress.isComplete()) {
-            groupsText.setText(getString(R.string.planner_complete));
-        } else {
-            String remaining = RequirementText.credits(progress.creditsRemaining());
-            groupsText.setText(getString(R.string.planner_groups_format,
-                    progress.groupsComplete, progress.groupsTotal, remaining));
-        }
-    }
-
-    // Number of students
-
-    /** Adds "1,166 students in this program (Fall 2026)" under the department. */
     private void loadStudentCount() {
         repository.getProgramStudentCounts(new DataCallback<Map<String, Integer>>() {
             @Override
@@ -226,7 +208,7 @@ public class MinorDetailActivity extends AppCompatActivity {
                 if (isFinishing() || isDestroyed()) {
                     return;
                 }
-                Integer students = counts.get(programId);
+                Integer students = counts == null ? null : counts.get(programId);
                 if (students == null || students <= 0) {
                     return;
                 }
@@ -243,21 +225,12 @@ public class MinorDetailActivity extends AppCompatActivity {
         });
     }
 
-    // Bookmark
-
-    /** Sets the button text to "Bookmark" or "Bookmarked". */
     private void showBookmark(boolean isBookmarked) {
-        if (isBookmarked) {
-            bookmarkButton.setText(R.string.detail_bookmarked);
-        } else {
-            bookmarkButton.setText(R.string.detail_bookmark);
-        }
+        bookmarkButton.setText(isBookmarked ? R.string.detail_bookmarked : R.string.detail_bookmark);
     }
 
-    /** Adds or removes the bookmark when the button is pressed. */
     private void toggleBookmark() {
-        bookmarkButton.setEnabled(false);   // stops a double tap while saving
-
+        bookmarkButton.setEnabled(false);
         repository.toggleBookmark(programId, new DataCallback<Boolean>() {
             @Override
             public void onSuccess(Boolean isBookmarked) {
@@ -267,12 +240,9 @@ public class MinorDetailActivity extends AppCompatActivity {
                 bookmarkButton.setEnabled(true);
                 boolean saved = isBookmarked != null && isBookmarked;
                 showBookmark(saved);
-
-                int message = R.string.detail_bookmark_removed;
-                if (saved) {
-                    message = R.string.detail_bookmark_added;
-                }
-                Toast.makeText(MinorDetailActivity.this, message, Toast.LENGTH_SHORT).show();
+                Toast.makeText(MinorDetailActivity.this,
+                        saved ? R.string.detail_bookmark_added : R.string.detail_bookmark_removed,
+                        Toast.LENGTH_SHORT).show();
             }
 
             @Override
@@ -288,21 +258,59 @@ public class MinorDetailActivity extends AppCompatActivity {
         });
     }
 
-    // Career outcomes
-
-    /** Shows the job cards, or a message if the program has none. */
     private void showCareers(List<CareerOutcome> outcomes) {
         TextView emptyText = findViewById(R.id.tv_detail_careers_empty);
         RecyclerView careerList = findViewById(R.id.rv_career_outcomes);
-
         careerAdapter.setData(outcomes);
 
-        if (outcomes == null || outcomes.isEmpty()) {
-            emptyText.setVisibility(View.VISIBLE);
-            careerList.setVisibility(View.GONE);
+        boolean isEmpty = outcomes == null || outcomes.isEmpty();
+        emptyText.setVisibility(isEmpty ? View.VISIBLE : View.GONE);
+        careerList.setVisibility(isEmpty ? View.GONE : View.VISIBLE);
+    }
+
+    @Override
+    public void onCourseChecked(String courseCode, boolean completed) {
+        if (plannerData == null) {
+            return;
+        }
+        if (!pendingCourseUpdates.add(courseCode)) {
+            checklistAdapter.setCourseCompleted(courseCode,
+                    plannerData.completed.contains(courseCode));
+            return;
+        }
+
+        boolean wasCompleted = plannerData.completed.contains(courseCode);
+        setCourseCompleted(courseCode, completed);
+        checklistAdapter.setCourseCompleted(courseCode, completed);
+        refreshProgress();
+
+        repository.toggleCourseCompletion(courseCode, completed, new DataCallback<Void>() {
+            @Override
+            public void onSuccess(Void ignored) {
+                pendingCourseUpdates.remove(courseCode);
+            }
+
+            @Override
+            public void onError(Exception e) {
+                if (isFinishing() || isDestroyed()) {
+                    return;
+                }
+                pendingCourseUpdates.remove(courseCode);
+                setCourseCompleted(courseCode, wasCompleted);
+                checklistAdapter.setCourseCompleted(courseCode, wasCompleted);
+                refreshProgress();
+                Log.e(TAG, "Could not save course progress for " + courseCode, e);
+                Toast.makeText(MinorDetailActivity.this, R.string.planner_error_save,
+                        Toast.LENGTH_SHORT).show();
+            }
+        });
+    }
+
+    private void setCourseCompleted(String courseCode, boolean completed) {
+        if (completed) {
+            plannerData.completed.add(courseCode);
         } else {
-            emptyText.setVisibility(View.GONE);
-            careerList.setVisibility(View.VISIBLE);
+            plannerData.completed.remove(courseCode);
         }
     }
 }
