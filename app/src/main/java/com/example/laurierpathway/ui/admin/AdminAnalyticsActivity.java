@@ -16,12 +16,10 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.laurierpathway.PathwaysApp;
 import com.example.laurierpathway.R;
-import com.example.laurierpathway.controller.EnrollmentStats;
 import com.example.laurierpathway.controller.QuizQuestionBank;
 import com.example.laurierpathway.controller.SessionRoleManager;
 import com.example.laurierpathway.data.model.AnalyticsSummary;
-import com.example.laurierpathway.data.model.EnrollmentOverview;
-import com.example.laurierpathway.data.model.ProgramTag;
+import com.example.laurierpathway.data.model.Program;
 import com.example.laurierpathway.data.model.QuizInsights;
 import com.example.laurierpathway.data.repository.DataCallback;
 import com.example.laurierpathway.ui.common.BackNav;
@@ -30,12 +28,13 @@ import com.example.laurierpathway.ui.welcome.WelcomeActivity;
 
 import java.text.DateFormat;
 import java.util.Date;
+import java.util.List;
 
 /**
  * The admin dashboard. Only admins can open it (checked first thing in onCreate).
  *
  * It shows the most viewed, recommended and bookmarked programs, and a
- * "Quiz insights" section built from the saved quiz attempts.
+ * "Quiz insights" section built from saved quiz attempts.
  */
 public class AdminAnalyticsActivity extends AppCompatActivity {
 
@@ -62,16 +61,20 @@ public class AdminAnalyticsActivity extends AppCompatActivity {
         BottomNavHelper.applySystemBarInsets(this);
 
         Button resetButton = findViewById(R.id.btn_admin_reset_demo);
-        resetButton.setOnClickListener(v -> resetDemoData());
+        if (resetButton != null) {
+            resetButton.setOnClickListener(v -> resetDemoData());
+        }
 
         Button logoutButton = findViewById(R.id.btn_admin_logout);
-        logoutButton.setOnClickListener(v -> {
-            roleManager.setRole(SessionRoleManager.ROLE_STUDENT);
-            Intent intent = new Intent(this, WelcomeActivity.class);
-            intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
-            startActivity(intent);
-            finish();
-        });
+        if (logoutButton != null) {
+            logoutButton.setOnClickListener(v -> {
+                roleManager.setRole(SessionRoleManager.ROLE_STUDENT);
+                Intent intent = new Intent(this, WelcomeActivity.class);
+                intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+                startActivity(intent);
+                finish();
+            });
+        }
 
         loadSummary();
         loadQuizInsights();
@@ -90,38 +93,99 @@ public class AdminAnalyticsActivity extends AppCompatActivity {
             @Override
             public void onError(Exception e) {
                 Log.e(TAG, "Error resetting demo data", e);
+                Toast.makeText(AdminAnalyticsActivity.this,
+                        R.string.admin_reset_error, Toast.LENGTH_SHORT).show();
             }
         });
     }
 
-    /** The top viewed, recommended and bookmarked programs. */
+    /** Ranked lists of top viewed, recommended and bookmarked programs. */
     private void loadSummary() {
         TextView summaryText = findViewById(R.id.tv_admin_summary);
+        if (summaryText == null) {
+            return;
+        }
+
         PathwaysApp.getRepository(this).getAnalyticsSummary(new DataCallback<AnalyticsSummary>() {
             @Override
             public void onSuccess(AnalyticsSummary result) {
-                if (result.mostViewed.isEmpty()) {
+                if (isFinishing() || isDestroyed()) {
                     return;
                 }
-                summaryText.setText("Top Viewed: " + result.mostViewed.get(0).title
-                        + " (" + result.mostViewed.get(0).viewCount + " views)\n"
-                        + "Top Recommended: " + result.mostRecommended.get(0).title
-                        + " (" + result.mostRecommended.get(0).recommendCount + " recs)\n"
-                        + "Top Bookmarked: " + result.mostBookmarked.get(0).title
-                        + " (" + result.mostBookmarked.get(0).bookmarkCount + " saves)");
+                showSummary(result);
             }
 
             @Override
             public void onError(Exception e) {
                 Log.e(TAG, "Failed to load analytics summary", e);
+                if (isFinishing() || isDestroyed()) {
+                    return;
+                }
+                summaryText.setText(R.string.admin_summary_empty);
             }
         });
+    }
+
+    private void showSummary(AnalyticsSummary summary) {
+        TextView summaryText = findViewById(R.id.tv_admin_summary);
+        if (summaryText == null) {
+            return;
+        }
+
+        if (summary == null || (isEmptyList(summary.mostViewed) && isEmptyList(summary.mostRecommended) && isEmptyList(summary.mostBookmarked))) {
+            summaryText.setText(R.string.admin_summary_empty);
+            return;
+        }
+
+        StringBuilder sb = new StringBuilder();
+
+        sb.append(getString(R.string.admin_top_viewed_heading)).append("\n");
+        appendRankedPrograms(sb, summary.mostViewed, getString(R.string.admin_views_unit), 1);
+
+        sb.append("\n\n").append(getString(R.string.admin_top_recommended_heading)).append("\n");
+        appendRankedPrograms(sb, summary.mostRecommended, getString(R.string.admin_recs_unit), 2);
+
+        sb.append("\n\n").append(getString(R.string.admin_top_bookmarked_heading)).append("\n");
+        appendRankedPrograms(sb, summary.mostBookmarked, getString(R.string.admin_bookmarks_unit), 3);
+
+        summaryText.setText(sb.toString());
+    }
+
+    private static boolean isEmptyList(List<?> list) {
+        return list == null || list.isEmpty();
+    }
+
+    public static void appendRankedPrograms(StringBuilder sb, List<Program> list, String unitLabel, int metricType) {
+        if (list == null || list.isEmpty()) {
+            sb.append("  • None recorded");
+            return;
+        }
+        int count = Math.min(list.size(), 3);
+        for (int i = 0; i < count; i++) {
+            if (i > 0) {
+                sb.append("\n");
+            }
+            Program p = list.get(i);
+            int countValue;
+            if (metricType == 1) {
+                countValue = p.viewCount;
+            } else if (metricType == 2) {
+                countValue = p.recommendCount;
+            } else {
+                countValue = p.bookmarkCount;
+            }
+            sb.append(i + 1).append(". ").append(p.title).append(": ").append(countValue).append(" ").append(unitLabel);
+        }
     }
 
     // Quiz insights
 
     private void loadQuizInsights() {
         TextView summaryText = findViewById(R.id.tv_admin_quiz_summary);
+        if (summaryText == null) {
+            return;
+        }
+
         PathwaysApp.getRepository(this).getQuizInsights(new DataCallback<QuizInsights>() {
             @Override
             public void onSuccess(QuizInsights insights) {
@@ -146,10 +210,18 @@ public class AdminAnalyticsActivity extends AppCompatActivity {
         TextView summaryText = findViewById(R.id.tv_admin_quiz_summary);
         TextView averagesHeading = findViewById(R.id.tv_admin_quiz_averages_heading);
         LinearLayout barList = findViewById(R.id.ll_admin_tag_averages);
-        barList.removeAllViews();
 
-        if (insights.isEmpty()) {
-            loadEnrollmentPlaceholder();
+        if (barList != null) {
+            barList.removeAllViews();
+        }
+
+        if (insights == null || insights.isEmpty()) {
+            if (summaryText != null) {
+                summaryText.setText(R.string.admin_quiz_empty);
+            }
+            if (averagesHeading != null) {
+                averagesHeading.setVisibility(View.GONE);
+            }
             return;
         }
 
@@ -171,86 +243,23 @@ public class AdminAnalyticsActivity extends AppCompatActivity {
                     insights.mostCommonTopProgramTitle,
                     insights.mostCommonTopProgramCount, insights.totalAttempts);
         }
-        summaryText.setText(text);
+        if (summaryText != null) {
+            summaryText.setText(text);
+        }
 
         // One bar for each interest tag.
-        averagesHeading.setVisibility(View.VISIBLE);
-        for (String tag : QuizQuestionBank.TAG_ORDER) {
-            int average = 0;
-            Integer value = insights.averageTagScores.get(tag);
-            if (value != null) {
-                average = value;
-            }
-            barList.addView(makeTagBar(tag, average));
+        if (averagesHeading != null) {
+            averagesHeading.setVisibility(View.VISIBLE);
         }
-    }
-
-    private void loadEnrollmentPlaceholder() {
-        PathwaysApp.getRepository(this).getEnrollmentOverview(new DataCallback<EnrollmentOverview>() {
-            @Override
-            public void onSuccess(EnrollmentOverview overview) {
-                if (isFinishing() || isDestroyed()) {
-                    return;
+        if (barList != null) {
+            for (String tag : QuizQuestionBank.TAG_ORDER) {
+                int average = 0;
+                Integer value = insights.averageTagScores.get(tag);
+                if (value != null) {
+                    average = value;
                 }
-                showEnrollmentPlaceholder(overview);
+                barList.addView(makeTagBar(tag, average));
             }
-
-            @Override
-            public void onError(Exception e) {
-                Log.e(TAG, "Failed to load enrollment overview placeholder", e);
-                if (isFinishing() || isDestroyed()) {
-                    return;
-                }
-                TextView summaryText = findViewById(R.id.tv_admin_quiz_summary);
-                if (summaryText != null) {
-                    summaryText.setText(R.string.admin_quiz_empty);
-                }
-            }
-        });
-    }
-
-    private void showEnrollmentPlaceholder(EnrollmentOverview overview) {
-        TextView summaryText = findViewById(R.id.tv_admin_quiz_summary);
-        TextView averagesHeading = findViewById(R.id.tv_admin_quiz_averages_heading);
-        LinearLayout barList = findViewById(R.id.ll_admin_tag_averages);
-        barList.removeAllViews();
-
-        if (overview == null || overview.isEmpty()) {
-            summaryText.setText(R.string.admin_quiz_empty);
-            averagesHeading.setVisibility(View.GONE);
-            return;
-        }
-
-        String topMajorTitle = overview.popularMajors.isEmpty() ? "BBA" : overview.popularMajors.get(0).title;
-        int topMajorStudents = overview.popularMajors.isEmpty() ? 0 : overview.popularMajors.get(0).students;
-
-        String text = "University Enrollment Overview (Preset Placeholder Data):\n"
-                + "Total Enrolled: " + EnrollmentStats.withCommas(overview.totalStudents) + " students ("
-                + EnrollmentStats.withCommas(overview.undergradStudents) + " Undergrad, "
-                + EnrollmentStats.withCommas(overview.graduateStudents) + " Grad)\n"
-                + "Most Popular Major: " + topMajorTitle + " ("
-                + EnrollmentStats.withCommas(topMajorStudents) + " students)\n"
-                + "(Local quiz results syncing disabled until cloud database deployment)";
-        summaryText.setText(text);
-
-        averagesHeading.setVisibility(View.VISIBLE);
-        averagesHeading.setText("Estimated interest distribution (from Registrar Report)");
-
-        java.util.Map<String, Integer> presetScores = new java.util.LinkedHashMap<>();
-        presetScores.put(ProgramTag.BUSINESS, 82);
-        presetScores.put(ProgramTag.TECH, 74);
-        presetScores.put(ProgramTag.DATA, 68);
-        presetScores.put(ProgramTag.SCIENCE, 63);
-        presetScores.put(ProgramTag.ARTS, 58);
-        presetScores.put(ProgramTag.DESIGN, 52);
-        presetScores.put(ProgramTag.HEALTH, 45);
-
-        for (String tag : QuizQuestionBank.TAG_ORDER) {
-            Integer percent = presetScores.get(tag);
-            if (percent == null) {
-                percent = 50;
-            }
-            barList.addView(makeTagBar(tag, percent));
         }
     }
 
@@ -293,7 +302,7 @@ public class AdminAnalyticsActivity extends AppCompatActivity {
     }
 
     /** Turns "TECH" into "Tech". */
-    private static String tagName(String tag) {
+    public static String tagName(String tag) {
         if (tag == null || tag.isEmpty()) {
             return "";
         }

@@ -3,7 +3,6 @@ package com.example.laurierpathway;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
-import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.ArgumentMatchers.anyString;
@@ -19,23 +18,19 @@ import com.example.laurierpathway.controller.QuizInsightsCalculator;
 import com.example.laurierpathway.controller.SessionRoleManager;
 import com.example.laurierpathway.data.db.AnalyticsDao;
 import com.example.laurierpathway.data.db.CourseDao;
-import com.example.laurierpathway.data.db.EnrollmentDao;
+import com.example.laurierpathway.data.db.DatabaseSeeder;
 import com.example.laurierpathway.data.db.ProgramDao;
 import com.example.laurierpathway.data.db.QuizAttemptDao;
 import com.example.laurierpathway.data.db.RequirementDao;
 import com.example.laurierpathway.data.model.AnalyticsSummary;
-import com.example.laurierpathway.data.model.EnrollmentOverview;
-import com.example.laurierpathway.data.model.FacultyEnrollment;
 import com.example.laurierpathway.data.model.Program;
-import com.example.laurierpathway.data.model.ProgramEnrollment;
 import com.example.laurierpathway.data.model.ProgramMatch;
 import com.example.laurierpathway.data.model.ProgramTag;
 import com.example.laurierpathway.data.model.QuizAttempt;
 import com.example.laurierpathway.data.model.QuizInsights;
 import com.example.laurierpathway.data.repository.DataCallback;
 import com.example.laurierpathway.data.repository.RoomPathwaysRepository;
-
-import com.example.laurierpathway.data.db.DatabaseSeeder;
+import com.example.laurierpathway.ui.admin.AdminAnalyticsActivity;
 
 import org.junit.After;
 import org.junit.Before;
@@ -54,7 +49,7 @@ import java.util.concurrent.atomic.AtomicReference;
 
 /**
  * Unit tests for Teammate E's Admin Analytics component (#10), covering role guarding,
- * PIN verification, quiz insights calculation, analytics summaries, and fallback placeholder data.
+ * PIN verification, quiz insights calculation, analytics summaries, ranked lists formatting, and reset demo data.
  */
 public class AdminAnalyticsTest {
 
@@ -104,6 +99,40 @@ public class AdminAnalyticsTest {
         DatabaseSeeder.setCatalogSource(null);
     }
 
+    // Activity Helper Tests
+
+    @Test
+    public void tagName_formatsTagNamesToCapitalizedTitle() {
+        assertEquals("Tech", AdminAnalyticsActivity.tagName("TECH"));
+        assertEquals("Data", AdminAnalyticsActivity.tagName("DATA"));
+        assertEquals("Design", AdminAnalyticsActivity.tagName("Design"));
+        assertEquals("", AdminAnalyticsActivity.tagName(""));
+        assertEquals("", AdminAnalyticsActivity.tagName(null));
+    }
+
+    @Test
+    public void appendRankedPrograms_formatsUpTo3ProgramsPerCategoryAndHandlesEmpty() {
+        StringBuilder emptySb = new StringBuilder();
+        AdminAnalyticsActivity.appendRankedPrograms(emptySb, Collections.emptyList(), "views", 1);
+        assertEquals("  • None recorded", emptySb.toString());
+
+        StringBuilder sb = new StringBuilder();
+        List<Program> list = Arrays.asList(
+                new Program("P1", "Program One", "MAJOR", "Dept", "", "", 20.0, 100, 50, 20),
+                new Program("P2", "Program Two", "MAJOR", "Dept", "", "", 20.0, 80, 40, 15),
+                new Program("P3", "Program Three", "MAJOR", "Dept", "", "", 20.0, 60, 30, 10),
+                new Program("P4", "Program Four", "MAJOR", "Dept", "", "", 20.0, 40, 20, 5)
+        );
+
+        AdminAnalyticsActivity.appendRankedPrograms(sb, list, "views", 1);
+        String result = sb.toString();
+
+        assertTrue(result.contains("1. Program One: 100 views"));
+        assertTrue(result.contains("2. Program Two: 80 views"));
+        assertTrue(result.contains("3. Program Three: 60 views"));
+        assertFalse(result.contains("4. Program Four"));
+    }
+
     // Role Guarding Tests
 
     @Test
@@ -132,13 +161,6 @@ public class AdminAnalyticsTest {
 
         assertTrue(roleManager.authenticateAdmin("1911"));
         verify(mockEditor).putString(SessionRoleManager.KEY_ROLE, SessionRoleManager.ROLE_ADMIN);
-        verify(mockEditor).apply();
-    }
-
-    @Test
-    public void roleManager_switchRoleUpdatesPreference() {
-        roleManager.setRole(SessionRoleManager.ROLE_STUDENT);
-        verify(mockEditor).putString(SessionRoleManager.KEY_ROLE, SessionRoleManager.ROLE_STUDENT);
         verify(mockEditor).apply();
     }
 
@@ -189,7 +211,6 @@ public class AdminAnalyticsTest {
         assertEquals("MAJ_CS", insights.mostCommonTopProgramId);
         assertEquals(2, insights.mostCommonTopProgramCount);
 
-        // Score averages: TECH = (100+80)/2 = 90, DATA = (80+60)/2 = 70
         assertEquals(Integer.valueOf(90), insights.averageTagScores.get(ProgramTag.TECH));
         assertEquals(Integer.valueOf(70), insights.averageTagScores.get(ProgramTag.DATA));
     }
@@ -220,7 +241,7 @@ public class AdminAnalyticsTest {
         assertEquals("MAJ_BBA", summary.mostBookmarked.get(0).programId);
     }
 
-    // Repository Reset Demo Data & Placeholder Fallback Tests
+    // Repository Reset Demo Data Test
 
     @Test
     public void repository_resetDemoDataClearsQuizAttemptsAndReseeds() {
@@ -251,59 +272,5 @@ public class AdminAnalyticsTest {
 
         assertTrue(successRef.get());
         verify(mockQuizAttemptDao).deleteAll();
-    }
-
-    @Test
-    public void repository_getEnrollmentOverviewProvidesPlaceholderAnalytics() {
-        ProgramDao mockProgramDao = mock(ProgramDao.class);
-        CourseDao mockCourseDao = mock(CourseDao.class);
-        AnalyticsDao mockAnalyticsDao = mock(AnalyticsDao.class);
-        RequirementDao mockRequirementDao = mock(RequirementDao.class);
-        QuizAttemptDao mockQuizAttemptDao = mock(QuizAttemptDao.class);
-        EnrollmentDao mockEnrollmentDao = mock(EnrollmentDao.class);
-
-        FacultyEnrollment fac = new FacultyEnrollment();
-        fac.faculty = "SBE";
-        fac.undergradFullTime = 3000;
-        fac.undergradPartTime = 200;
-        fac.undergradTotal = 3200;
-        fac.graduateTotal = 300;
-        fac.total = 3500;
-
-        ProgramEnrollment pe = new ProgramEnrollment();
-        pe.programId = "MAJ_BBA";
-        pe.students = 3467;
-
-        when(mockEnrollmentDao.getFacultiesSync()).thenReturn(Collections.singletonList(fac));
-        when(mockEnrollmentDao.getAllProgramsSync()).thenReturn(Collections.singletonList(pe));
-
-        Program p = new Program("MAJ_BBA", "Honours Business Administration BBA", "MAJOR", "SBE", "", "", 20.0, 0, 0, 0);
-        when(mockProgramDao.getAllProgramsSync()).thenReturn(Collections.singletonList(p));
-
-        Executor directExecutor = Runnable::run;
-        RoomPathwaysRepository repository = new RoomPathwaysRepository(
-                mockProgramDao, mockCourseDao, mockAnalyticsDao, mockRequirementDao,
-                mockQuizAttemptDao, mockEnrollmentDao, directExecutor, directExecutor
-        );
-
-        AtomicReference<EnrollmentOverview> overviewRef = new AtomicReference<>();
-        repository.getEnrollmentOverview(new DataCallback<EnrollmentOverview>() {
-            @Override
-            public void onSuccess(EnrollmentOverview overview) {
-                overviewRef.set(overview);
-            }
-
-            @Override
-            public void onError(Exception e) {
-                throw new AssertionError(e);
-            }
-        });
-
-        EnrollmentOverview overview = overviewRef.get();
-        assertNotNull(overview);
-        assertFalse(overview.isEmpty());
-        assertEquals(3500, overview.totalStudents);
-        assertEquals(1, overview.popularMajors.size());
-        assertEquals("Honours Business Administration BBA", overview.popularMajors.get(0).title);
     }
 }

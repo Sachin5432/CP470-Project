@@ -21,7 +21,16 @@
     <string name="admin_title">Department Interest Analytics</string>
     <string name="admin_reset_demo">Reset Demo Data</string>
     <string name="admin_reset_success">Demo data reset to baseline Laurier state.</string>
+    <string name="admin_reset_error">Could not reset demo data. Please try again.</string>
     <string name="admin_unauthorized">Unauthorized: Admin access required.</string>
+    <string name="admin_summary_loading">Loading department engagement analytics…</string>
+    <string name="admin_summary_empty">No engagement analytics available yet.</string>
+    <string name="admin_top_viewed_heading">TOP VIEWED PATHWAYS</string>
+    <string name="admin_top_recommended_heading">TOP RECOMMENDED PATHWAYS</string>
+    <string name="admin_top_bookmarked_heading">TOP BOOKMARKED PATHWAYS</string>
+    <string name="admin_views_unit">views</string>
+    <string name="admin_recs_unit">recs</string>
+    <string name="admin_bookmarks_unit">saves</string>
     <string name="admin_quiz_heading">QUIZ INSIGHTS</string>
     <string name="admin_quiz_loading">Loading quiz results…</string>
     <string name="admin_quiz_empty">No quizzes taken yet. Results appear here once a student finishes the quiz.</string>
@@ -93,6 +102,9 @@
     <string name="home_faculties_heading">Students by faculty</string>
     <string name="home_popular_majors_heading">Most popular majors</string>
     <string name="home_popular_minors_heading">Most popular minors and options</string>
+    <string name="home_catalog_title">Student Dashboard</string>
+    <string name="home_catalog_subtitle">Explore Laurier degree pathways, minor pairings, and enrollment statistics.</string>
+    <string name="home_saved_pathways_subtitle">Saved Pathways: %1$d</string>
     <string name="home_source">Source: Laurier Registrar Report, %1$s.</string>
 
     <!-- Program detail screen -->

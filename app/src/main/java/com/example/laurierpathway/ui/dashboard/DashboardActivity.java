@@ -63,9 +63,8 @@ public class DashboardActivity extends AppCompatActivity {
         PathwaysApp.getRepository(this).getBookmarkedPrograms(new DataCallback<List<Program>>() {
             @Override
             public void onSuccess(List<Program> result) {
-                if (subtitle != null) {
-                    subtitle.setText("Saved Pathways: " + result.size()
-                            + " (Pre-seeded: 3 CS courses completed, Data Analytics Minor saved)");
+                if (subtitle != null && result != null) {
+                    subtitle.setText(getString(R.string.home_saved_pathways_subtitle, result.size()));
                 }
             }
 
