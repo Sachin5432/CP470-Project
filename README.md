@@ -134,7 +134,7 @@ Laurier Pathways adheres to the textbook **3-Tier MVC + Multi-Activity** pattern
 ### Package & Directory Structure
 
 ```text
-LaurierPathway2/
+LaurierPathway/
 ├── app/src/main/
 │   ├── AndroidManifest.xml                  # Registers PathwaysApp + all 8 Activities
 │   ├── assets/                              # 12 CSV datasets (2026/27 Calendar & Fall 2026 Registrar)
@@ -223,24 +223,6 @@ Shared across `DatabaseSeeder`, `QuizQuestionBank`, `QuizScorer`, `QuizPresets`,
 | **Milestone 1: Foundation** | Nov 22 | Issues `#1`–`#3`: Gradle/Room setup, Manifest, `NavContract`, `DatabaseSeeder`, `RoomPathwaysRepository`, `SessionRoleManager`, `WelcomeActivity` | **Complete** |
 | **Milestone 2: Core Features (E2E)** | Nov 27 | Issues `#4`–`#9`: Quiz & Results, Program Catalog/Planner, Detail Checklist & Careers, Dashboard & Admin Analytics | **Complete** |
 | **Milestone 3: QA, Polish & Feature Freeze** | Dec 5 | Issues `#10`–`#12`: Unit test suite, error/empty-state polish, E2E QA & Demo Walkthrough Script | **Near Complete** (`#10`–`#11` complete; `#12` walkthrough script pending) |
-| **Final Demo Recording** | Dec 7 | Under-3-minute E2E Student → Admin → Reset Demo walkthrough | **Ready for Verification** |
-
-### Complete 12-Issue Backlog Tracker
-
-| Issue | Milestone | Owner | Deliverable | Status | Current Implementation Notes |
-|---|---|---|---|---|---|
-| **#1** | M1 | Teammate A | Project Setup, Manifest, `NavContract` & Shared UI Chrome | **Done** | Gradle dependencies, Laurier Purple/Gold tokens, 8 Activities in Manifest, `NavContract`, `BottomNavHelper`, `BackNav`. |
-| **#2** | M1 | Teammate A | Room Schema, `ProgramTag`, DAOs & Laurier Seed Data | **Done** | Expanded to 13 entities (`v5`), 6 DAOs, 4 migrations, and 12 CSV datasets (125 real programs + Fall 2026 enrollment). |
-| **#3** | M1 | Teammate A | Async Repository & Role Session Guard | **Done** | `RoomPathwaysRepository` (single-thread `ExecutorService`, deterministic `ensureSeeded()`, `resetDemoData()`), `SessionRoleManager`, `WelcomeActivity`. |
-| **#4** | M2 | Teammate B | Pure Java Quiz Engine & Rotation-Safe Quiz UI | **Done** | Expanded to 35-question, 5-page `QuizActivity` with `onSaveInstanceState`, `QuizQuestionBank`, `QuizScorer`, `QuizPresets` demo fill. |
-| **#5** | M2 | Teammate B | Quiz Summary Results & Recommendation Tracking | **Done** | `QuizResultsActivity` & `QuizRecommender` (future vs. current student tracks, minor pairings, course suggestions, `recommendCount` + `QuizAttempt` persistence). |
-| **#6** | M2 | Teammate C | Program Catalog Search & Filter Chips | **Done (Evolved)** | Consolidated into `ProgramPickerActivity` (Planner tab: search bar, Major/Minor/Option chips, progress per program) + `DashboardActivity` search filter. |
-| **#7** | M2 | Teammate D | Degree Progress Calculator & Course Checklist | **Done** | `ProgressCalculator`, `MinorDetailActivity`, and `PlannerActivity` (year filter chips, non-overlapping credit allocation, live Room updates). |
-| **#8** | M2 | Teammate D | Career Outcome Explorer Section | **Done** | `CareerOutcomeAdapter` + `item_career_outcome.xml` inside `MinorDetailActivity` backed by 135 career outcomes. |
-| **#9** | M2 | Teammate E | Student Dashboard, Admin Analytics & Demo Reset | **Done** | `DashboardActivity` (enrollment overview + saved programs) & `AdminAnalyticsActivity` (role guard, ranked `ListView`, filter, Quiz Insights, custom Reset dialog). |
-| **#10** | M3 | Teammate E | JUnit 4 & Mockito Unit Test Suite | **Done** | **17 unit test files (183 `@Test` methods)** + **2 instrumented test files (3 `@Test` methods)** covering scoring, progress, seeding, repository, migrations, role guard, dashboard, and admin analytics. |
-| **#11** | M3 | Teammate C | Error Handling, Empty States & Input Validation | **Done** | Empty-state handling, `Snackbar`/`Toast` error feedback, PIN validation, null-safety guards, and rotation safety across Activities. |
-| **#12** | M3 | Teammate A | End-to-End QA & Demo Walkthrough Script | **In Progress** | Project Charter consolidated in `README.md`; `docs/demo_script.md` and final <3-min emulator dry-run remaining. |
 
 ---
 
@@ -253,17 +235,6 @@ Aligned with *Android for Java Programmers* (Chapters 3, 4, 5, 8, 11):
 - **Consistent Logging & User Feedback (Ch. 3.4 & 4.3):** Every Activity defines `TAG = ActivityName.class.getSimpleName()` and surfaces validation/repository errors via `Snackbar` or `Toast`.
 - **Configuration Change Survival (Ch. 5.3.4):** `QuizActivity` preserves answers, page index, preset, student type, and major across rotation; `PlannerActivity` preserves expanded group, year chip, and scroll position; `MinorDetailActivity` guards `incrementViewCount()` with `savedInstanceState == null`.
 - **Automated Testing (Ch. 4.4):** 183 JUnit 4 / Mockito unit tests across 17 suites runnable offline via `./gradlew test`.
-
-### Risk Register
-
-| Risk | Impact | Mitigation |
-|---|---|---|
-| **Parallel merge conflicts across 5 teammates** | Medium | Standalone Activity per screen, `NavContract` constants, and screen-prefixed `strings.xml` keys. |
-| **Database seeding race condition on cold launch** | High | Single-thread `ExecutorService` in `RoomPathwaysRepository` executes deterministic `ensureSeeded()` before any query. |
-| **Schema upgrades wiping student progress** | Medium | Explicit `MIGRATION_1_2` through `MIGRATION_4_5` registered in `AppDatabase` and covered by `PlannerDatabaseTest`. |
-| **Unauthorized student entry to Admin Analytics** | High | `SessionRoleManager.isAdmin()` enforced at the top of `AdminAnalyticsActivity.onCreate()` before `setContentView()`. |
-| **Dirty state between live demo takes** | Low | One-tap **Reset Demo Data** action in `AdminAnalyticsActivity` + **Demo Fill** presets in `QuizActivity`. |
-| **Stale enrollment statistics in future academic years** | Low | Repeatable Python generator (`tools/build_enrollment_data.py <YEAR>`) pulls official Laurier Registrar CSVs. |
 
 ---
 
