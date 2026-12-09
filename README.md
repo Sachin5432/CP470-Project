@@ -1,4 +1,4 @@
-# Laurier Pathways — Project Charter & Engineering Guide
+# Laurier Pathways — Project Charter
 
 > **Course / Term:** CP470 · Fall 2026  
 > **Institution:** Wilfrid Laurier University  
