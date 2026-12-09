@@ -1,6 +1,6 @@
 # Laurier Pathways — Project Charter & Engineering Guide
 
-> **Course / Term:** CP470 — Mobile System Design & Engineering · Fall 2026  
+> **Course / Term:** CP470 · Fall 2026  
 > **Institution:** Wilfrid Laurier University  
 > **Package / Namespace:** `com.example.laurierpathway`
 
